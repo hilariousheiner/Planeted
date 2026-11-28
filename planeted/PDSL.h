@@ -54,7 +54,7 @@ namespace Planeted
 
         void DefineIntrinsicFunction(std::string name, BuiltinFunction::BuiltinFunctionPtr fn);
         void DefineFunction(std::string name, const std::vector<PLTypeInfo*> &argumentTypes, BuiltinFunction::BuiltinFunctionPtr fn);
-        Value CallFunction(std::string &name, std::vector<Value> &args);
+        Value CallFunction(std::string name, const std::vector<Value> &args);
 
         void DumpEnvironment();
 
@@ -86,7 +86,7 @@ namespace Planeted
 
         std::unordered_map<std::string, BuiltinFunction::BuiltinFunctionPtr> intrinsicFunctionsTable;
         std::unordered_map<std::string, std::vector<std::unique_ptr<AFunction>>> functionsTable;
-        AFunction *findMatchingFunction(const std::string &name, const std::vector<Value> &arguments);
+        AFunction *findMatchingFunction(const std::string name, const std::vector<Value> &arguments);
     };
 }
 #endif

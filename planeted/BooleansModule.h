@@ -2,6 +2,7 @@
 #define PLANETED_BOOLEANSMODULE_H
 
 #include "PLTypeInfo.h"
+#include "PDSL_Value.h"
 
 namespace Planeted
 {
@@ -14,7 +15,13 @@ namespace Planeted
 
         PLTypeInfo *GetBooleanTypeInfo() const;
 
+        bool ToBool(const Value &operand);
+
+        inline static const std::string ToBoolFunctionName = "toBool";
+
     private:
+        PDSL_Runtime &runtime;
+
         PLTypeInfo *booleanTypeInfo;
     };
 }
