@@ -18,6 +18,8 @@ namespace Planeted
         Import,
         Return,
 
+        Not,
+
         Equals,
         Semicolon,
         LParen,
@@ -66,6 +68,9 @@ namespace Planeted
             break;
         case TokenTypeEnum::Return:
             result = "Return";
+            break;
+        case TokenTypeEnum::Not:
+            result = "Not";
             break;
         case TokenTypeEnum::Equals:
             result = "Equals";

@@ -8,6 +8,7 @@ namespace Planeted
     {
         {"true", TokenTypeEnum::BoolLiteral},
         {"false", TokenTypeEnum::BoolLiteral},
+        {"not", TokenTypeEnum::Not},
         {"null", TokenTypeEnum::NullLiteral},
         {"import", TokenTypeEnum::Import},
         {"return", TokenTypeEnum::Return},
