@@ -68,6 +68,16 @@ namespace Planeted
         return Value(std::move(listValue));
     }
 
+    NotExpression::NotExpression(std::unique_ptr<Expression> operand)
+        : operand(std::move(operand))
+    {}
+
+    Value NotExpression::eval(PDSL_Runtime &runtime)
+    {
+        Value val = this->operand->eval(runtime);
+        return Value(!runtime.BooleansMod->ToBool(val));
+    }
+
     UnaryExpression::UnaryExpression(TokenTypeEnum op, std::unique_ptr<Expression> operand)
         : op(op), operand(std::move(operand))
     {}
