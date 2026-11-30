@@ -88,6 +88,34 @@ namespace Planeted
         return runtime.OperatorsMod->UnaryOperator(op, val);
     }
 
+    LogicalBinaryExpression::LogicalBinaryExpression(TokenTypeEnum op, std::unique_ptr<Expression> left, std::unique_ptr<Expression> right)
+        : op(op), left(std::move(left)), right(std::move(right))
+    {}
+
+    Value LogicalBinaryExpression::eval(PDSL_Runtime &runtime)
+    {
+        Value leftVal = this->left->eval(runtime);
+        bool leftBool = runtime.BooleansMod->ToBool(leftVal);
+
+        if(this->op == TokenTypeEnum::And)
+        {
+            if(leftBool == false)
+            {
+                return leftVal;
+            }
+            return this->right->eval(runtime);
+        }
+        if(this->op == TokenTypeEnum::Or)
+        {
+            if(leftBool == true)
+            {
+                return leftVal;
+            }
+            return this->right->eval(runtime);
+        }
+        throw std::runtime_error("undefined binary logical operator: " + TokenTypeToString(this->op));
+    }
+
     BinaryExpression::BinaryExpression(TokenTypeEnum op, std::unique_ptr<Expression> left, std::unique_ptr<Expression> right)
         : op(op), left(std::move(left)), right(std::move(right))
     {}
