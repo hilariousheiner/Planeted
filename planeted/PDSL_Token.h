@@ -18,6 +18,8 @@ namespace Planeted
         Import,
         Return,
 
+        Or,
+        And,
         Not,
 
         Equals,
@@ -68,6 +70,12 @@ namespace Planeted
             break;
         case TokenTypeEnum::Return:
             result = "Return";
+            break;
+        case TokenTypeEnum::Or:
+            result = "Or";
+            break;
+        case TokenTypeEnum::And:
+            result = "And";
             break;
         case TokenTypeEnum::Not:
             result = "Not";
