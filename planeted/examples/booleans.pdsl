@@ -1,3 +1,4 @@
 log("boolean tests:");
 log(true);
-log(not false);
+log(false and true);
+log(false or true);
