@@ -102,7 +102,39 @@ namespace Planeted
 
     std::unique_ptr<Expression> Parser::parseExpression()
     {
-        return this->parseSumExpression();
+        return this->parseLogicalOrExpression();
+    }
+
+    std::unique_ptr<Expression> Parser::parseLogicalOrExpression()
+    {
+        std::unique_ptr<Expression> result = this->parseLogicalAndExpression();
+
+        while(this->currentToken.TokenType == TokenTypeEnum::Or)
+        {
+            TokenTypeEnum op = TokenTypeEnum::Or;
+            this->advance();
+
+            std::unique_ptr<Expression> rhs = this->parseLogicalAndExpression();
+
+            result = std::make_unique<LogicalBinaryExpression>(op, std::move(result), std::move(rhs));
+        }
+        return result;
+    }
+
+    std::unique_ptr<Expression> Parser::parseLogicalAndExpression()
+    {
+        std::unique_ptr<Expression> result = this->parseSumExpression();
+
+        while(this->currentToken.TokenType == TokenTypeEnum::And)
+        {
+            TokenTypeEnum op = TokenTypeEnum::And;
+            this->advance();
+
+            std::unique_ptr<Expression> rhs = this->parseSumExpression();
+
+            result = std::make_unique<LogicalBinaryExpression>(op, std::move(result), std::move(rhs));
+        }
+        return result;
     }
 
     std::unique_ptr<Expression> Parser::parseSumExpression()
