@@ -139,12 +139,18 @@ namespace Planeted
 
     std::unique_ptr<Expression> Parser::parseUnaryExpression()
     {
-        if(this->currentToken.TokenType == TokenTypeEnum::Minus)
+        if( (this->currentToken.TokenType == TokenTypeEnum::Minus) || (this->currentToken.TokenType == TokenTypeEnum::Not) )
         {
+            TokenTypeEnum op = this->currentToken.TokenType;
             this->advance();
 
             std::unique_ptr<Expression> operand = this->parseUnaryExpression();
-            return std::make_unique<UnaryExpression>(TokenTypeEnum::Minus, std::move(operand));
+
+            if(op == TokenTypeEnum::Not)
+            {
+                return std::make_unique<NotExpression>(std::move(operand));
+            }
+            return std::make_unique<UnaryExpression>(op, std::move(operand));
         }
         return this->parsePrimaryExpression();
     }
