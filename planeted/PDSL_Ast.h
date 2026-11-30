@@ -62,6 +62,14 @@ namespace Planeted
         std::vector<std::unique_ptr<Expression>> elements;
     };
 
+    struct NotExpression : Expression
+    {
+        NotExpression(std::unique_ptr<Expression> operand);
+
+        Value eval(PDSL_Runtime &runtime) override;
+
+        std::unique_ptr<Expression> operand;
+    };
     struct UnaryExpression : Expression
     {
         UnaryExpression(TokenTypeEnum op, std::unique_ptr<Expression> operand);
