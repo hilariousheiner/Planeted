@@ -1,0 +1,3 @@
+log("boolean tests:");
+log(true);
+log(not false);
