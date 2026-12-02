@@ -42,27 +42,12 @@ namespace Planeted
         return Value(typeInfo->ToString());
     }
 
-    // move the below to floats and integer modules once they are available:
-    static Value builtin_negateFloat(PDSL_Runtime &runtime, const std::vector<Value> &args)
-    {
-        float operand = GetFloatArg(args, 0, OperatorsModule::NEGATE);
-
-        return Value(-operand);
-    }
+    // move the below to integer module once that's available:
     static Value builtin_negateInt(PDSL_Runtime &runtime, const std::vector<Value> &args)
     {
         int operand = GetIntArg(args, 0, OperatorsModule::NEGATE);
 
         return Value(-operand);
-    }
-
-
-    static Value builtin_addFloats(PDSL_Runtime &runtime, const std::vector<Value> &args)
-    {
-        float leftOp = GetFloatArg(args, 0, OperatorsModule::ADD);
-        float rightOp = GetFloatArg(args, 1, OperatorsModule::ADD);
-
-        return Value(leftOp + rightOp);
     }
     static Value builtin_addInts(PDSL_Runtime &runtime, const std::vector<Value> &args)
     {
@@ -70,13 +55,6 @@ namespace Planeted
         int rightOp = GetIntArg(args, 1, OperatorsModule::ADD);
 
         return Value(leftOp + rightOp);
-    }
-    static Value builtin_mulFloats(PDSL_Runtime &runtime, const std::vector<Value> &args)
-    {
-        float leftOp = GetFloatArg(args, 0, OperatorsModule::MULTIPLY);
-        float rightOp = GetFloatArg(args, 1, OperatorsModule::MULTIPLY);
-
-        return Value(leftOp * rightOp);
     }
     static Value builtin_mulInts(PDSL_Runtime &runtime, const std::vector<Value> &args)
     {
@@ -112,10 +90,6 @@ namespace Planeted
         this->listTypeInfo = this->DefineType("List", ValueTypeEnum::List, nullptr);
         this->stringTypeInfo = this->DefineType("String", ValueTypeEnum::String, nullptr);
         this->tupleTypeInfo = this->DefineType("Tuple", ValueTypeEnum::Tuple, nullptr);
-
-        this->DefineFunction(OperatorsModule::NEGATE, {this->FloatsMod->GetFloatTypeInfo()}, builtin_negateFloat);
-        this->DefineFunction(OperatorsModule::ADD, {this->FloatsMod->GetFloatTypeInfo(), this->FloatsMod->GetFloatTypeInfo()}, builtin_addFloats);
-        this->DefineFunction(OperatorsModule::MULTIPLY, {this->FloatsMod->GetFloatTypeInfo(), this->FloatsMod->GetFloatTypeInfo()}, builtin_mulFloats);
 
         this->DefineFunction(OperatorsModule::NEGATE, {this->integerTypeInfo}, builtin_negateInt);
         this->DefineFunction(OperatorsModule::ADD, {this->integerTypeInfo, this->integerTypeInfo}, builtin_addInts);
