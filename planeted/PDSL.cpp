@@ -106,6 +106,7 @@ namespace Planeted
         this->OperatorsMod = std::make_unique<OperatorsModule>(*this);
 
         this->BooleansMod = std::make_unique<BooleansModule>(*this);
+        this->FloatsMod = std::make_unique<FloatsModule>(*this);
 
         this->floatTypeInfo = this->DefineType("Float", ValueTypeEnum::Float, nullptr);
         this->integerTypeInfo = this->DefineType("Integer", ValueTypeEnum::Int, nullptr);
