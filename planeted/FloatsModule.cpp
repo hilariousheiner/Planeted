@@ -10,4 +10,9 @@ namespace Planeted
 
         //runtime.DefineFunction(BooleansModule::ToBoolFunctionName, {this->booleanTypeInfo}, builtin_toBool);
     }
+
+    PLTypeInfo *FloatsModule::GetFloatTypeInfo() const
+    {
+        return this->floatTypeInfo;
+    }
 }

@@ -108,19 +108,18 @@ namespace Planeted
         this->BooleansMod = std::make_unique<BooleansModule>(*this);
         this->FloatsMod = std::make_unique<FloatsModule>(*this);
 
-        this->floatTypeInfo = this->DefineType("Float", ValueTypeEnum::Float, nullptr);
         this->integerTypeInfo = this->DefineType("Integer", ValueTypeEnum::Int, nullptr);
         this->listTypeInfo = this->DefineType("List", ValueTypeEnum::List, nullptr);
         this->stringTypeInfo = this->DefineType("String", ValueTypeEnum::String, nullptr);
         this->tupleTypeInfo = this->DefineType("Tuple", ValueTypeEnum::Tuple, nullptr);
 
-        this->DefineFunction(OperatorsModule::NEGATE, {this->floatTypeInfo}, builtin_negateFloat);
-        this->DefineFunction(OperatorsModule::NEGATE, {this->integerTypeInfo}, builtin_negateInt);
+        this->DefineFunction(OperatorsModule::NEGATE, {this->FloatsMod->GetFloatTypeInfo()}, builtin_negateFloat);
+        this->DefineFunction(OperatorsModule::ADD, {this->FloatsMod->GetFloatTypeInfo(), this->FloatsMod->GetFloatTypeInfo()}, builtin_addFloats);
+        this->DefineFunction(OperatorsModule::MULTIPLY, {this->FloatsMod->GetFloatTypeInfo(), this->FloatsMod->GetFloatTypeInfo()}, builtin_mulFloats);
 
-        this->DefineFunction(OperatorsModule::ADD, {this->floatTypeInfo, this->floatTypeInfo}, builtin_addFloats);
+        this->DefineFunction(OperatorsModule::NEGATE, {this->integerTypeInfo}, builtin_negateInt);
         this->DefineFunction(OperatorsModule::ADD, {this->integerTypeInfo, this->integerTypeInfo}, builtin_addInts);
 
-        this->DefineFunction(OperatorsModule::MULTIPLY, {this->floatTypeInfo, this->floatTypeInfo}, builtin_mulFloats);
         this->DefineFunction(OperatorsModule::MULTIPLY, {this->integerTypeInfo, this->integerTypeInfo}, builtin_mulInts);
 
         this->DefineFunction(OperatorsModule::ADD, {this->stringTypeInfo, this->stringTypeInfo}, builtin_addStrings);
@@ -136,10 +135,6 @@ namespace Planeted
         this->IOMod = std::make_unique<IOModule>(*this);
     }
 
-    PLTypeInfo *PDSL_Runtime::GetFloatTypeInfo() const
-    {
-        return this->floatTypeInfo;
-    }
     PLTypeInfo *PDSL_Runtime::GetIntegerTypeInfo() const
     {
         return this->integerTypeInfo;
@@ -200,7 +195,7 @@ namespace Planeted
             }
             break;
         case ValueTypeEnum::Float:
-            return this->GetFloatTypeInfo();
+            return this->FloatsMod->GetFloatTypeInfo();
             break;
         case ValueTypeEnum::Int:
             return this->GetIntegerTypeInfo();

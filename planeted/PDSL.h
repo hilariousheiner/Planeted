@@ -44,7 +44,6 @@ namespace Planeted
         PLTypeInfo *FindType(std::string name) const;
         PLTypeInfo *GetTypeInfo(const Value &value) const;
 
-        PLTypeInfo *GetFloatTypeInfo() const;
         PLTypeInfo *GetIntegerTypeInfo() const;
         PLTypeInfo *GetListTypeInfo() const;
         PLTypeInfo *GetStringTypeInfo() const;
@@ -78,7 +77,6 @@ namespace Planeted
     private:
         std::unordered_map<std::string, PLTypeInfo*> typeInfoTable;
 
-        PLTypeInfo *floatTypeInfo;
         PLTypeInfo *integerTypeInfo;
         PLTypeInfo *listTypeInfo;
         PLTypeInfo *stringTypeInfo;

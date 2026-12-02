@@ -3,6 +3,7 @@
 
 #include "PLTypeInfo.h"
 #include "PDSL_Value.h"
+
 namespace Planeted
 {
     struct PDSL_Runtime;
@@ -11,6 +12,8 @@ namespace Planeted
     {
     public:
         FloatsModule(PDSL_Runtime &runtime);
+
+        PLTypeInfo *GetFloatTypeInfo() const;
 
     private:
 

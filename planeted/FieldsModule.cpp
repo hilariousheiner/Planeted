@@ -568,7 +568,7 @@ namespace Planeted
 
         PLTypeInfo *integerTypeInfo = runtime.GetIntegerTypeInfo();
         PLTypeInfo *stringTypeInfo = runtime.GetStringTypeInfo();
-        PLTypeInfo *floatTypeInfo = runtime.GetFloatTypeInfo();
+        PLTypeInfo *floatTypeInfo = runtime.FloatsMod->GetFloatTypeInfo();
         PLTypeInfo *boolTypeInfo = runtime.BooleansMod->GetBooleanTypeInfo();
 
         runtime.DefineFunction("setSeed", {this->fieldTypeInfo, integerTypeInfo}, builtin_setSeedFromInteger);

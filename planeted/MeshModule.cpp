@@ -76,7 +76,7 @@ namespace Planeted
 
         PLTypeInfo *intTypeInfo = runtime.GetIntegerTypeInfo();
         PLTypeInfo *tupleTypeInfo = runtime.GetTupleTypeInfo();
-        PLTypeInfo *floatTypeInfo = runtime.GetFloatTypeInfo();
+        PLTypeInfo *floatTypeInfo = runtime.FloatsMod->GetFloatTypeInfo();
         PLTypeInfo *field3TypeInfo = runtime.FieldsMod->GetField3TypeInfo();
 
         runtime.DefineFunction("displace", {this->meshTypeInfo, field3TypeInfo, floatTypeInfo}, builtin_displaceNormal);
