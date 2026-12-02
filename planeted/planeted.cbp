@@ -51,6 +51,8 @@
 			<Option compilerVar="CC" />
 		</Unit>
 		<Unit filename="FieldsModule.h" />
+		<Unit filename="FloatsModule.cpp" />
+		<Unit filename="FloatsModule.h" />
 		<Unit filename="IOModule.cpp" />
 		<Unit filename="IOModule.h" />
 		<Unit filename="ISeedable.h" />

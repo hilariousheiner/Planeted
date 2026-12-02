@@ -1,0 +1,9 @@
+#ifndef PLANETED_FLOATSMODULE_H
+#define PLANETED_FLOATSMODULE_H
+
+namespace Planeted
+{
+
+}
+
+#endif // PLANETED_FLOATSMODULEH
