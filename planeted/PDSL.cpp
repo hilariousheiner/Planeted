@@ -42,28 +42,6 @@ namespace Planeted
         return Value(typeInfo->ToString());
     }
 
-    // move the below to integer module once that's available:
-    static Value builtin_negateInt(PDSL_Runtime &runtime, const std::vector<Value> &args)
-    {
-        int operand = GetIntArg(args, 0, OperatorsModule::NEGATE);
-
-        return Value(-operand);
-    }
-    static Value builtin_addInts(PDSL_Runtime &runtime, const std::vector<Value> &args)
-    {
-        int leftOp = GetIntArg(args, 0, OperatorsModule::ADD);
-        int rightOp = GetIntArg(args, 1, OperatorsModule::ADD);
-
-        return Value(leftOp + rightOp);
-    }
-    static Value builtin_mulInts(PDSL_Runtime &runtime, const std::vector<Value> &args)
-    {
-        int leftOp = GetIntArg(args, 0, OperatorsModule::MULTIPLY);
-        int rightOp = GetIntArg(args, 1, OperatorsModule::MULTIPLY);
-
-        return Value(leftOp * rightOp);
-    }
-
     // move the below to the string module, once that is available:
     static Value builtin_addStrings(PDSL_Runtime &runtime, const std::vector<Value> &args)
     {
@@ -90,10 +68,6 @@ namespace Planeted
         this->listTypeInfo = this->DefineType("List", ValueTypeEnum::List, nullptr);
         this->stringTypeInfo = this->DefineType("String", ValueTypeEnum::String, nullptr);
         this->tupleTypeInfo = this->DefineType("Tuple", ValueTypeEnum::Tuple, nullptr);
-
-        this->DefineFunction(OperatorsModule::NEGATE, {this->IntsMod->GetIntegerTypeInfo()}, builtin_negateInt);
-        this->DefineFunction(OperatorsModule::ADD, {this->IntsMod->GetIntegerTypeInfo(), this->IntsMod->GetIntegerTypeInfo()}, builtin_addInts);
-        this->DefineFunction(OperatorsModule::MULTIPLY, {this->IntsMod->GetIntegerTypeInfo(), this->IntsMod->GetIntegerTypeInfo()}, builtin_mulInts);
 
         this->DefineFunction(OperatorsModule::ADD, {this->stringTypeInfo, this->stringTypeInfo}, builtin_addStrings);
         this->DefineIntrinsicFunction("str", intrinsic_toString);
