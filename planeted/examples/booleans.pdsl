@@ -4,3 +4,5 @@ log(false and true);
 log(false or true);
 log("toBool(0.0) = " + str(toBool(0.0)));
 log("toBool(1.0) = " + str(toBool(1.0)));
+log("toBool(0) = " + str(toBool(0)));
+log("toBool(1) = " + str(toBool(1)));
