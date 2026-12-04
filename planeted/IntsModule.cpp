@@ -26,6 +26,13 @@ namespace Planeted
         return Value(leftOp * rightOp);
     }
 
+    static Value builtin_intToBool(PDSL_Runtime &runtime, const std::vector<Value> &args)
+    {
+        int op = GetIntArg(args, 0, BooleansModule::ToBoolFunctionName);
+
+        return Value(op != 0);
+    }
+
     IntsModule::IntsModule(PDSL_Runtime &runtime)
     {
         this->integerTypeInfo = runtime.DefineType("Integer", ValueTypeEnum::Int, nullptr);
@@ -33,6 +40,8 @@ namespace Planeted
         runtime.DefineFunction(OperatorsModule::NEGATE, {this->integerTypeInfo}, builtin_negateInt);
         runtime.DefineFunction(OperatorsModule::ADD, {this->integerTypeInfo, this->integerTypeInfo}, builtin_addInts);
         runtime.DefineFunction(OperatorsModule::MULTIPLY, {this->integerTypeInfo, this->integerTypeInfo}, builtin_mulInts);
+
+        runtime.DefineFunction(BooleansModule::ToBoolFunctionName, {this->integerTypeInfo}, builtin_intToBool);
     }
 
     PLTypeInfo *IntsModule::GetIntegerTypeInfo() const
