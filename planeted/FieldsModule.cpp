@@ -566,7 +566,7 @@ namespace Planeted
         this->whiteNoise2TypeInfo = runtime.DefineType("WhiteNoise2", ValueTypeEnum::Field, this->field2TypeInfo);
         this->whiteNoise3TypeInfo = runtime.DefineType("WhiteNoise3", ValueTypeEnum::Field, this->field3TypeInfo);
 
-        PLTypeInfo *integerTypeInfo = runtime.GetIntegerTypeInfo();
+        PLTypeInfo *integerTypeInfo = runtime.IntsMod->GetIntegerTypeInfo();
         PLTypeInfo *stringTypeInfo = runtime.GetStringTypeInfo();
         PLTypeInfo *floatTypeInfo = runtime.FloatsMod->GetFloatTypeInfo();
         PLTypeInfo *boolTypeInfo = runtime.BooleansMod->GetBooleanTypeInfo();

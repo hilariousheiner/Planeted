@@ -74,7 +74,7 @@ namespace Planeted
     {
         this->meshTypeInfo = runtime.DefineType("Mesh", ValueTypeEnum::Mesh, nullptr);
 
-        PLTypeInfo *intTypeInfo = runtime.GetIntegerTypeInfo();
+        PLTypeInfo *intTypeInfo = runtime.IntsMod->GetIntegerTypeInfo();
         PLTypeInfo *tupleTypeInfo = runtime.GetTupleTypeInfo();
         PLTypeInfo *floatTypeInfo = runtime.FloatsMod->GetFloatTypeInfo();
         PLTypeInfo *field3TypeInfo = runtime.FieldsMod->GetField3TypeInfo();

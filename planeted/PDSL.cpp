@@ -87,15 +87,13 @@ namespace Planeted
         this->FloatsMod = std::make_unique<FloatsModule>(*this);
         this->IntsMod = std::make_unique<IntsModule>(*this);
 
-        this->integerTypeInfo = this->DefineType("Integer", ValueTypeEnum::Int, nullptr);
         this->listTypeInfo = this->DefineType("List", ValueTypeEnum::List, nullptr);
         this->stringTypeInfo = this->DefineType("String", ValueTypeEnum::String, nullptr);
         this->tupleTypeInfo = this->DefineType("Tuple", ValueTypeEnum::Tuple, nullptr);
 
-        this->DefineFunction(OperatorsModule::NEGATE, {this->integerTypeInfo}, builtin_negateInt);
-        this->DefineFunction(OperatorsModule::ADD, {this->integerTypeInfo, this->integerTypeInfo}, builtin_addInts);
-
-        this->DefineFunction(OperatorsModule::MULTIPLY, {this->integerTypeInfo, this->integerTypeInfo}, builtin_mulInts);
+        this->DefineFunction(OperatorsModule::NEGATE, {this->IntsMod->GetIntegerTypeInfo()}, builtin_negateInt);
+        this->DefineFunction(OperatorsModule::ADD, {this->IntsMod->GetIntegerTypeInfo(), this->IntsMod->GetIntegerTypeInfo()}, builtin_addInts);
+        this->DefineFunction(OperatorsModule::MULTIPLY, {this->IntsMod->GetIntegerTypeInfo(), this->IntsMod->GetIntegerTypeInfo()}, builtin_mulInts);
 
         this->DefineFunction(OperatorsModule::ADD, {this->stringTypeInfo, this->stringTypeInfo}, builtin_addStrings);
         this->DefineIntrinsicFunction("str", intrinsic_toString);
@@ -110,10 +108,6 @@ namespace Planeted
         this->IOMod = std::make_unique<IOModule>(*this);
     }
 
-    PLTypeInfo *PDSL_Runtime::GetIntegerTypeInfo() const
-    {
-        return this->integerTypeInfo;
-    }
     PLTypeInfo *PDSL_Runtime::GetListTypeInfo() const
     {
         return this->listTypeInfo;
@@ -173,7 +167,7 @@ namespace Planeted
             return this->FloatsMod->GetFloatTypeInfo();
             break;
         case ValueTypeEnum::Int:
-            return this->GetIntegerTypeInfo();
+            return this->IntsMod->GetIntegerTypeInfo();
             break;
         case ValueTypeEnum::List:
             return this->GetListTypeInfo();

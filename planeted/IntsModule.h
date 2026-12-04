@@ -12,6 +12,11 @@ namespace Planeted
     {
     public:
         IntsModule(PDSL_Runtime &runtime);
+
+        PLTypeInfo *GetIntegerTypeInfo() const;
+
+    private:
+        PLTypeInfo *integerTypeInfo;
     };
 }
 
