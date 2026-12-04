@@ -103,7 +103,7 @@
 		<Unit filename="STL.h" />
 		<Unit filename="Seed.cpp" />
 		<Unit filename="Seed.h" />
-		<Unit filename="StringModule.cpp" />
+		<Unit filename="StringsModule.cpp" />
 		<Unit filename="StringsModule.h" />
 		<Unit filename="Utils.h" />
 		<Unit filename="ValueNoise.cpp" />
