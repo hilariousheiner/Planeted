@@ -42,21 +42,6 @@ namespace Planeted
         return Value(typeInfo->ToString());
     }
 
-    // move the below to the string module, once that is available:
-    static Value builtin_addStrings(PDSL_Runtime &runtime, const std::vector<Value> &args)
-    {
-        std::string leftOp = GetStringArg(args, 0, OperatorsModule::ADD);
-        std::string rightOp = GetStringArg(args, 1, OperatorsModule::ADD);
-
-        return Value(leftOp + rightOp);
-    }
-
-    static Value intrinsic_toString(PDSL_Runtime &runtime, const std::vector<Value> &args)
-    {
-        ExpectArgsCount(args, 1, "toString");
-        return Value(args[0].ToString());
-    }
-
     PDSL_Runtime::PDSL_Runtime()
     {
         this->OperatorsMod = std::make_unique<OperatorsModule>(*this);
@@ -68,9 +53,6 @@ namespace Planeted
 
         this->listTypeInfo = this->DefineType("List", ValueTypeEnum::List, nullptr);
         this->tupleTypeInfo = this->DefineType("Tuple", ValueTypeEnum::Tuple, nullptr);
-
-        this->DefineFunction(OperatorsModule::ADD, {this->StringsMod->GetStringTypeInfo(), this->StringsMod->GetStringTypeInfo()}, builtin_addStrings);
-        this->DefineIntrinsicFunction("str", intrinsic_toString);
 
         this->DefineIntrinsicFunction("setDebugFlag", intrinsic_setDebugFlag);
         this->DefineIntrinsicFunction("log", intrinsic_log);
