@@ -67,10 +67,9 @@ namespace Planeted
         this->StringsMod = std::make_unique<StringsModule>(*this);
 
         this->listTypeInfo = this->DefineType("List", ValueTypeEnum::List, nullptr);
-        this->stringTypeInfo = this->DefineType("String", ValueTypeEnum::String, nullptr);
         this->tupleTypeInfo = this->DefineType("Tuple", ValueTypeEnum::Tuple, nullptr);
 
-        this->DefineFunction(OperatorsModule::ADD, {this->stringTypeInfo, this->stringTypeInfo}, builtin_addStrings);
+        this->DefineFunction(OperatorsModule::ADD, {this->StringsMod->GetStringTypeInfo(), this->StringsMod->GetStringTypeInfo()}, builtin_addStrings);
         this->DefineIntrinsicFunction("str", intrinsic_toString);
 
         this->DefineIntrinsicFunction("setDebugFlag", intrinsic_setDebugFlag);
@@ -86,10 +85,6 @@ namespace Planeted
     PLTypeInfo *PDSL_Runtime::GetListTypeInfo() const
     {
         return this->listTypeInfo;
-    }
-    PLTypeInfo *PDSL_Runtime::GetStringTypeInfo() const
-    {
-        return this->stringTypeInfo;
     }
     PLTypeInfo *PDSL_Runtime::GetTupleTypeInfo() const
     {
@@ -151,7 +146,7 @@ namespace Planeted
             return this->MeshMod->GetMeshTypeInfo();
             break;
         case ValueTypeEnum::String:
-            result = this->GetStringTypeInfo();
+            result = this->StringsMod->GetStringTypeInfo();
             break;
         case ValueTypeEnum::Tuple:
             result = this->GetTupleTypeInfo();

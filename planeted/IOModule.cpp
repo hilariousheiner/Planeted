@@ -49,7 +49,7 @@ namespace Planeted
         PLTypeInfo *field2TypeInfo = runtime.FieldsMod->GetField2TypeInfo();
         PLTypeInfo *field3TypeInfo = runtime.FieldsMod->GetField3TypeInfo();
 
-        PLTypeInfo *stringTypeInfo = runtime.GetStringTypeInfo();
+        PLTypeInfo *stringTypeInfo = runtime.StringsMod->GetStringTypeInfo();
 
         runtime.DefineFunction("savePGM", {field1TypeInfo, stringTypeInfo}, builtin_savePGM1);
         runtime.DefineFunction("savePGM", {field2TypeInfo, stringTypeInfo}, builtin_savePGM2);
