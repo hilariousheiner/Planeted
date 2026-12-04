@@ -19,12 +19,21 @@ namespace Planeted
         return Value(args[0].ToString());
     }
 
+    static Value builtin_stringToBool(PDSL_Runtime &runtime, const std::vector<Value> &args)
+    {
+        std::string op = GetStringArg(args, 0, BooleansModule::ToBoolFunctionName);
+
+        return Value(op.length() != 0);
+    }
+
     StringsModule::StringsModule(PDSL_Runtime &runtime)
     {
         this->stringTypeInfo = runtime.DefineType("String", ValueTypeEnum::String, nullptr);
 
         runtime.DefineFunction(OperatorsModule::ADD, {this->stringTypeInfo, this->stringTypeInfo}, builtin_addStrings);
         runtime.DefineIntrinsicFunction("str", intrinsic_toString);
+
+        runtime.DefineFunction(BooleansModule::ToBoolFunctionName, {this->stringTypeInfo}, builtin_stringToBool);
     }
 
     PLTypeInfo *StringsModule::GetStringTypeInfo() const
