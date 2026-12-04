@@ -85,6 +85,7 @@ namespace Planeted
 
         this->BooleansMod = std::make_unique<BooleansModule>(*this);
         this->FloatsMod = std::make_unique<FloatsModule>(*this);
+        this->IntsMod = std::make_unique<IntsModule>(*this);
 
         this->integerTypeInfo = this->DefineType("Integer", ValueTypeEnum::Int, nullptr);
         this->listTypeInfo = this->DefineType("List", ValueTypeEnum::List, nullptr);

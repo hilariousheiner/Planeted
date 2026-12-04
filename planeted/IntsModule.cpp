@@ -2,5 +2,7 @@
 
 namespace Planeted
 {
-
+    IntsModule::IntsModule(PDSL_Runtime &runtime)
+    {
+    }
 }
