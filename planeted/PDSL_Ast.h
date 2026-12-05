@@ -13,6 +13,9 @@ namespace Planeted
     class PLAST
     {
     public:
+
+        void Run(PDSL_Runtime &runtime);
+
         std::vector<std::unique_ptr<Statement>> Statements;
     };
 
