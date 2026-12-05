@@ -7,6 +7,15 @@
 
 namespace Planeted
 {
+    struct Statement;
+
+    // Planeted Abstract Syntax Tree:
+    class PLAST
+    {
+    public:
+        std::vector<std::unique_ptr<Statement>> Statements;
+    };
+
     // Expressions:
 
     struct Expression

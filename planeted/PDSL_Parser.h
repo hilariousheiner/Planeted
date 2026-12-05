@@ -8,12 +8,6 @@
 
 namespace Planeted
 {
-    class PLAST
-    {
-    public:
-        std::vector<std::unique_ptr<Statement>> Statements;
-    };
-
     class Parser
     {
     public:
