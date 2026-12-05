@@ -232,20 +232,12 @@ namespace Planeted
         return NormalizePath(dir + filename);
     }
 
-    static void run(const PLAST &plAST, PDSL_Runtime &runtime)
-    {
-        for(const std::unique_ptr<Statement> &stmt : plAST.Statements)
-        {
-            stmt->execute(runtime);
-        }
-    }
-
     void PDSL_Run(const std::string &code, PDSL_Runtime &runtime)
     {
         Lexer lexer(code);
         Parser parser(lexer);
         PLAST plAST = parser.Parse();
-        run(plAST, runtime);
+        plAST.Run(runtime);
     }
 
     void PDSL_RunFile(const std::string &filename, PDSL_Runtime &runtime)
