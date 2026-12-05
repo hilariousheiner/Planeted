@@ -8,8 +8,9 @@
 
 namespace Planeted
 {
-    struct PLAST
+    class PLAST
     {
+    public:
         std::vector<std::unique_ptr<Statement>> Statements;
     };
 
