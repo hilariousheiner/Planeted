@@ -8,7 +8,7 @@
 
 namespace Planeted
 {
-    struct Program
+    struct PLAST
     {
         std::vector<std::unique_ptr<Statement>> statements;
     };
@@ -18,7 +18,7 @@ namespace Planeted
     public:
         Parser(Lexer &lexer);
 
-        Program Parse();
+        PLAST Parse();
 
     private:
 
