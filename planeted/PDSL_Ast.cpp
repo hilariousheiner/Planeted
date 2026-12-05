@@ -3,6 +3,14 @@
 
 namespace Planeted
 {
+    void PLAST::Run(PDSL_Runtime &runtime)
+    {
+        for(const std::unique_ptr<Statement> &stmt : this->Statements)
+        {
+            stmt->execute(runtime);
+        }
+    }
+
     // Expressions:
 
     ConstantExpression::ConstantExpression(Value value)
