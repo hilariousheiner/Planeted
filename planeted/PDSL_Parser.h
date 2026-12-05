@@ -10,7 +10,7 @@ namespace Planeted
 {
     struct PLAST
     {
-        std::vector<std::unique_ptr<Statement>> statements;
+        std::vector<std::unique_ptr<Statement>> Statements;
     };
 
     class Parser

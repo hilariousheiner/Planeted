@@ -234,7 +234,7 @@ namespace Planeted
 
     static void run(const PLAST &plAST, PDSL_Runtime &runtime)
     {
-        for(const std::unique_ptr<Statement> &stmt : plAST.statements)
+        for(const std::unique_ptr<Statement> &stmt : plAST.Statements)
         {
             stmt->execute(runtime);
         }

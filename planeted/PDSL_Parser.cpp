@@ -15,7 +15,7 @@ namespace Planeted
 
         while(this->currentToken.TokenType != TokenTypeEnum::End)
         {
-            result.statements.push_back(this->parseStatement());
+            result.Statements.push_back(this->parseStatement());
         }
         return result;
     }
