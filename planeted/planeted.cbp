@@ -105,6 +105,8 @@
 		<Unit filename="Seed.h" />
 		<Unit filename="StringsModule.cpp" />
 		<Unit filename="StringsModule.h" />
+		<Unit filename="TuplesModule.cpp" />
+		<Unit filename="TuplesModule.h" />
 		<Unit filename="Utils.h" />
 		<Unit filename="ValueNoise.cpp" />
 		<Unit filename="ValueNoise.h" />

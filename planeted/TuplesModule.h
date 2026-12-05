@@ -1,0 +1,9 @@
+#ifndef PLANETED_TUPLESMODULE_H
+#define PLANETED_TUPLESMODULE_H
+
+namespace Planeted
+{
+
+}
+
+#endif // PLANETED_TUPLESMODULE_H
