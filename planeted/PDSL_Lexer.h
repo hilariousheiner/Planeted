@@ -28,6 +28,7 @@ namespace Planeted
         char peek() const;
         char peekNext() const;
         char advance();
+        bool advanceIf(char expected);
 
         std::string source;
         size_t pos;

@@ -68,7 +68,32 @@ namespace Planeted
         switch(c)
         {
         case '=':
+            if(this->advanceIf('='))
+            {
+                return {TokenTypeEnum::EqualEqual, "=="};
+            }
             return {TokenTypeEnum::Equals, "="};
+            break;
+        case '!':
+            if(this->advanceIf('='))
+            {
+                return {TokenTypeEnum::BangEqual, "!="};
+            }
+            return {TokenTypeEnum::Bang, "!"};
+            break;
+        case '>':
+            if(this->advanceIf('='))
+            {
+                return {TokenTypeEnum::GreaterEqual, ">="};
+            }
+            return {TokenTypeEnum::Greater, ">"};
+            break;
+        case '<':
+            if(this->advanceIf('='))
+            {
+                return {TokenTypeEnum::LessEqual, "<="};
+            }
+            return {TokenTypeEnum::Less, "<"};
             break;
         case ';':
             return {TokenTypeEnum::Semicolon, ";"};
@@ -229,5 +254,19 @@ namespace Planeted
             return '\0';
         }
         return this->source[this->pos++];
+    }
+
+    bool Lexer::advanceIf(char expected)
+    {
+        if (this->pos >= this->source.size())
+        {
+            return false;
+        }
+        if (this->source[this->pos] != expected)
+        {
+            return false;
+        }
+        this->pos++;
+        return true;
     }
 }

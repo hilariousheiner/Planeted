@@ -26,6 +26,7 @@ namespace Planeted
         Not,
 
         Equals,
+        Bang,
         Semicolon,
         LParen,
         RParen,
@@ -35,6 +36,13 @@ namespace Planeted
         Minus,
         Plus,
         Star,
+
+        EqualEqual,
+        BangEqual,
+        Greater,
+        Less,
+        GreaterEqual,
+        LessEqual,
 
         End
     };
@@ -86,6 +94,9 @@ namespace Planeted
         case TokenTypeEnum::Equals:
             result = "Equals";
             break;
+        case TokenTypeEnum::Bang:
+            result = "!";
+            break;
         case TokenTypeEnum::Semicolon:
             result = "Semicolon";
             break;
@@ -112,6 +123,24 @@ namespace Planeted
             break;
         case TokenTypeEnum::Star:
             result = "*";
+            break;
+        case TokenTypeEnum::EqualEqual:
+            result = "==";
+            break;
+        case TokenTypeEnum::BangEqual:
+            result = "!=";
+            break;
+        case TokenTypeEnum::Greater:
+            result = ">";
+            break;
+        case TokenTypeEnum::Less:
+            result = "<";
+            break;
+        case TokenTypeEnum::GreaterEqual:
+            result = ">=";
+            break;
+        case TokenTypeEnum::LessEqual:
+            result = "<=";
             break;
         case TokenTypeEnum::End:
             result = "End";

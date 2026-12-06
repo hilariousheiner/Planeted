@@ -53,7 +53,6 @@ namespace Planeted
         this->StringsMod = std::make_unique<StringsModule>(*this);
         this->TuplesMod = std::make_unique<TuplesModule>(*this);
 
-
         this->listTypeInfo = this->DefineType("List", ValueTypeEnum::List, nullptr);
 
         this->DefineIntrinsicFunction("setDebugFlag", intrinsic_setDebugFlag);
