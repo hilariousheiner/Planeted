@@ -3,6 +3,7 @@
 
 #include <string>
 #include <unordered_map>
+#include <vector>
 
 #include "PDSL_Token.h"
 #include "ITokenStream.h"
@@ -14,6 +15,8 @@ namespace Planeted
     public:
         Lexer(const std::string &source);
         Token Next() override;
+
+        std::vector<Token> Tokenize();
 
     private:
         void readWhitespaceAndComments();

@@ -20,6 +20,25 @@ namespace Planeted
         source(source), pos(0)
     { }
 
+    std::vector<Token> Lexer::Tokenize()
+    {
+        std::vector<Token> result;
+
+        Token current = this->Next();
+
+        while(true)
+        {
+            current = this->Next();
+            result.push_back(current);
+
+            if(current.TokenType == TokenTypeEnum::End)
+            {
+                break;
+            }
+        }
+        return result;
+    }
+
     Token Lexer::Next()
     {
         this->readWhitespaceAndComments();
