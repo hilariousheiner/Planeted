@@ -37,6 +37,9 @@ namespace Planeted
         case TokenTypeEnum::Plus:
             return OperatorsModule::ADD;
             break;
+        case TokenTypeEnum::EqualEqual:
+            return OperatorsModule::EQUAL;
+            break;
         default:
             throw std::runtime_error("unknown binary operator");
             break;

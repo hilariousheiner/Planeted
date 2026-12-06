@@ -22,6 +22,13 @@ namespace Planeted
         inline static const std::string DIVIDE = "div";
         inline static const std::string NEGATE = "neg";
 
+        inline static const std::string EQUAL = "eq";
+        inline static const std::string NOTEQUAL = "ne";
+        inline static const std::string GREATER = "gt";
+        inline static const std::string LESS = "lt";
+        inline static const std::string GREATEROREQUAL = "ge";
+        inline static const std::string LESSOREQUAL = "le";
+
     private:
         PDSL_Runtime &runtime;
     };
