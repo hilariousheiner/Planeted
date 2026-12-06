@@ -1,7 +1,10 @@
 #ifndef PLANETED_PDSL_TOKEN_H
 #define PLANETED_PDSL_TOKEN_H
 
+#include <iostream>
+#include <iomanip>
 #include <string>
+#include <vector>
 
 namespace Planeted
 {
@@ -117,6 +120,24 @@ namespace Planeted
             break;
         }
         return result;
+    }
+
+    inline void PrintTokens(const std::vector<Token>& tokens)
+    {
+        std::cout << std::left
+              << std::setw(20) << "Token Type"
+              << std::setw(20) << "Lexeme"
+              << '\n';
+
+        std::cout << std::string(40, '-') << '\n';
+
+        for (const Token &token : tokens)
+        {
+            std::cout << std::left
+                  << std::setw(20) << TokenTypeToString(token.TokenType)
+                  << std::setw(20) << token.Lexeme
+                  << '\n';
+        }
     }
 }
 #endif
