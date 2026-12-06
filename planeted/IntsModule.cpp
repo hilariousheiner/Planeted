@@ -41,6 +41,14 @@ namespace Planeted
         return Value(lhs == rhs);
     }
 
+    static Value builtin_neInts(PDSL_Runtime &runtime, const std::vector<Value> &args)
+    {
+        int lhs = GetIntArg(args, 0, OperatorsModule::NOTEQUAL);
+        int rhs = GetIntArg(args, 1, OperatorsModule::NOTEQUAL);
+
+        return Value(lhs != rhs);
+    }
+
     IntsModule::IntsModule(PDSL_Runtime &runtime)
     {
         this->integerTypeInfo = runtime.DefineType("Integer", ValueTypeEnum::Int, nullptr);
@@ -50,6 +58,7 @@ namespace Planeted
         runtime.DefineFunction(OperatorsModule::MULTIPLY, {this->integerTypeInfo, this->integerTypeInfo}, builtin_mulInts);
 
         runtime.DefineFunction(OperatorsModule::EQUAL, {this->integerTypeInfo, this->integerTypeInfo}, builtin_Equal);
+        runtime.DefineFunction(OperatorsModule::NOTEQUAL, {this->integerTypeInfo, this->integerTypeInfo}, builtin_neInts);
 
         runtime.DefineFunction(BooleansModule::ToBoolFunctionName, {this->integerTypeInfo}, builtin_intToBool);
     }
