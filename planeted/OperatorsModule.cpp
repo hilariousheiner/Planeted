@@ -40,6 +40,9 @@ namespace Planeted
         case TokenTypeEnum::EqualEqual:
             return OperatorsModule::EQUAL;
             break;
+        case TokenTypeEnum::BangEqual:
+            return OperatorsModule::NOTEQUAL;
+            break;
         default:
             throw std::runtime_error("unknown binary operator");
             break;
