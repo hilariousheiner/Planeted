@@ -51,6 +51,7 @@ namespace Planeted
         this->FloatsMod = std::make_unique<FloatsModule>(*this);
         this->IntsMod = std::make_unique<IntsModule>(*this);
         this->StringsMod = std::make_unique<StringsModule>(*this);
+        this->TuplesMod = std::make_unique<TuplesModule>(*this);
 
         this->listTypeInfo = this->DefineType("List", ValueTypeEnum::List, nullptr);
         this->tupleTypeInfo = this->DefineType("Tuple", ValueTypeEnum::Tuple, nullptr);

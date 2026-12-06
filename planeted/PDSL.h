@@ -19,6 +19,7 @@
 #include "MeshModule.h"
 #include "OperatorsModule.h"
 #include "StringsModule.h"
+#include "TuplesModule.h"
 #include "Utils.h"
 
 #include "PDSL_Lexer.h"
@@ -76,6 +77,7 @@ namespace Planeted
         std::unique_ptr<IOModule> IOMod;
         std::unique_ptr<OperatorsModule> OperatorsMod;
         std::unique_ptr<StringsModule> StringsMod;
+        std::unique_ptr<TuplesModule> TuplesMod;
 
     private:
         std::unordered_map<std::string, PLTypeInfo*> typeInfoTable;
