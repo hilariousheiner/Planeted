@@ -5,6 +5,7 @@
 #include "PDSL_Utils.h"
 #include "PDSL_Parser.h"
 #include "PLTypeUtils.h"
+#include "ListTokenStream.h"
 
 namespace Planeted
 {
@@ -235,9 +236,17 @@ namespace Planeted
     void PDSL_Run(const std::string &code, PDSL_Runtime &runtime)
     {
         Lexer lexer(code);
-        Parser parser(lexer);
-        PLAST plAST = parser.Parse();
-        plAST.Run(runtime);
+        std::vector<Token> tokens = lexer.Tokenize();
+
+        if(runtime.PrintTokensFlag)
+        {
+            PrintTokens(tokens);
+        }
+
+        ListTokenStream tokenStream(tokens);
+        Parser parser(tokenStream);
+        PLAST ast = parser.Parse();
+        ast.Run(runtime);
     }
 
     void PDSL_RunFile(const std::string &filename, PDSL_Runtime &runtime)
@@ -262,6 +271,7 @@ namespace Planeted
         PDSL_Runtime new_runtime;
 
         new_runtime.OutPath = runtime.OutPath;
+        new_runtime.PrintTokensFlag = runtime.PrintTokensFlag;
 
         PDSL_RunFile(runtime.ResolvePath(filename), new_runtime);
 

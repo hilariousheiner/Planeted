@@ -22,6 +22,7 @@ bool stlOutput = false;
 bool scadOutput = false;
 
 bool printVersion = false;
+bool printTokens = false;
 
 bool readargs(int argc, char** argv);
 
@@ -44,7 +45,10 @@ int main(int argc, char **argv)
     std::cout << "outpath: " << outPath << "\n";
 
     PDSL_Runtime runtime;
+
     runtime.OutPath = outPath;
+    runtime.PrintTokensFlag = printTokens;
+
     Value result = PDSL_Load(infile, runtime);
 
     if(result.GetValueType() == ValueTypeEnum::Mesh || result.GetValueType() == ValueTypeEnum::Tuple)
@@ -105,25 +109,33 @@ bool readargs(int argc, char **argv)
         return false;
     }
 
-    std::string arg1 = std::string(argv[1]);
-    if(arg1 == "--version")
+    int c = 1;
+
+    std::string arg = std::string(argv[c]);
+    if(arg == "--version")
     {
         printVersion = true;
         return true;
     }
 
-    infile = arg1;
+    if(arg == "--printTokens")
+    {
+        printTokens = true;
+        c++;
+        arg = std::string(argv[c]);
+    }
+
+    infile = arg;
     outfile = SplitFilename(GetFilename(infile));
     outfile.extension = "obj";
     objOutput = true;
 
     outPath = "./";
 
-    if(argc == 3)
+    if(argc == (c+2))
     {
-        outPath = std::string(argv[2]);
+        outPath = std::string(argv[(c+1)]);
     }
-
     return true;
 }
 

@@ -66,6 +66,7 @@ namespace Planeted
 
         Value Result;
         bool DebugFlag = false;
+        bool PrintTokensFlag = false;
 
         std::unique_ptr<BooleansModule> BooleansMod;
         std::unique_ptr<FieldsModule> FieldsMod;
