@@ -5,14 +5,15 @@
 #include <unordered_map>
 
 #include "PDSL_Token.h"
+#include "ITokenStream.h"
 
 namespace Planeted
 {
-    class Lexer
+    class Lexer : public ITokenStream
     {
     public:
         Lexer(const std::string &source);
-        Token Next();
+        Token Next() override;
 
     private:
         void readWhitespaceAndComments();
