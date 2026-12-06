@@ -24,11 +24,9 @@ namespace Planeted
     {
         std::vector<Token> result;
 
-        Token current = this->Next();
-
         while(true)
         {
-            current = this->Next();
+            Token current = this->Next();
             result.push_back(current);
 
             if(current.TokenType == TokenTypeEnum::End)

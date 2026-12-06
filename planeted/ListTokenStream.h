@@ -11,12 +11,12 @@ namespace Planeted
     class ListTokenStream : public ITokenStream
     {
     public:
-        ListTokenStream(std::vector<Token> &tokens);
+        ListTokenStream(const std::vector<Token> &tokens);
 
         Token Next() override;
 
     private:
-        std::vector<Token> &tokens;
+        const std::vector<Token> &tokens;
         size_t pos;
     };
 }
