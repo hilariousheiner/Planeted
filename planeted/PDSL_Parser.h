@@ -11,7 +11,7 @@ namespace Planeted
     class Parser
     {
     public:
-        Parser(Lexer &lexer);
+        Parser(ITokenStream &tokenStream);
 
         PLAST Parse();
 
@@ -55,7 +55,7 @@ namespace Planeted
 
         Token currentToken;
         Token nextToken;
-        Lexer &lexer;
+        ITokenStream &tokenStream;
     };
 }
 #endif

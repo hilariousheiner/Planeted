@@ -2,10 +2,10 @@
 
 namespace Planeted
 {
-    Parser::Parser(Lexer &lexer)
-        : lexer(lexer)
+    Parser::Parser(ITokenStream &tokenStream)
+        : tokenStream(tokenStream)
     {
-        this->nextToken = this->lexer.Next();
+        this->nextToken = this->tokenStream.Next();
         this->advance();
     }
 
@@ -337,7 +337,7 @@ namespace Planeted
     void Parser::advance()
     {
         this->currentToken = this->nextToken;
-        this->nextToken = this->lexer.Next();
+        this->nextToken = this->tokenStream.Next();
     }
 
     Token Parser::expect(TokenTypeEnum tokenType)
