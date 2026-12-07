@@ -1,6 +1,7 @@
 #include "OperatorsModule.h"
 
 #include "PDSL.h"
+#include "PDSL_Utils.h"
 
 namespace Planeted
 {
@@ -62,10 +63,73 @@ namespace Planeted
     }
     Value OperatorsModule::BinaryOperator(TokenTypeEnum op, const Value &left, const Value &right)
     {
+        Value result;
         std::string name = getBinaryOperatorName(op);
-
         std::vector<Value> args { left, right };
-        return this->runtime.CallFunction(name, args);
+
+        if(this->runtime.TryCallFunction(name, args, result) == false)
+        {
+            // try fallbacks in case no fitting overload was found
+            if(name == OperatorsModule::NOTEQUAL)
+            {
+                result = this->fallbackNe(args);
+            }
+            else if(name == OperatorsModule::GREATEROREQUAL)
+            {
+                result = this->fallbackGe(args);
+            }
+            else if(name == OperatorsModule::LESSOREQUAL)
+            {
+                result = this->fallbackLe(args);
+            }
+        }
+        return result;
     }
+
+    Value OperatorsModule::fallbackNe(std::vector<Value> args)
+    {
+        bool eq;
+        if(TryAsBool(this->runtime.CallFunction(OperatorsModule::EQUAL, args), eq) == false)
+        {
+            throw std::runtime_error("result of == must be a bool");
+        }
+        return Value(!eq);
+    }
+
+    Value OperatorsModule::fallbackGe(std::vector<Value> args)
+    {
+        bool eq;
+        if(TryAsBool(this->runtime.CallFunction(OperatorsModule::EQUAL, args), eq) == false)
+        {
+            throw std::runtime_error("result of == must be a bool");
+        }
+
+        bool gt;
+        if(TryAsBool(this->runtime.CallFunction(OperatorsModule::GREATER, args), gt) == false)
+        {
+            throw std::runtime_error("result of > must be a bool");
+        }
+
+        return Value(eq || gt);
+    }
+
+    Value OperatorsModule::fallbackLe(std::vector<Value> args)
+    {
+        bool eq;
+        if(TryAsBool(this->runtime.CallFunction(OperatorsModule::EQUAL, args), eq) == false)
+        {
+            throw std::runtime_error("result of == must be a bool");
+        }
+
+        bool lt;
+        if(TryAsBool(this->runtime.CallFunction(OperatorsModule::LESS, args), lt) == false)
+        {
+            throw std::runtime_error("result of < must be a bool");
+        }
+
+        return Value(eq || lt);
+    }
+
+    Value fallbackLe(std::vector<Value> args);
 }
 

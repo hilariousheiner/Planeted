@@ -30,6 +30,10 @@ namespace Planeted
         inline static const std::string LESSOREQUAL = "le";
 
     private:
+        Value fallbackNe(std::vector<Value> args);
+        Value fallbackGe(std::vector<Value> args);
+        Value fallbackLe(std::vector<Value> args);
+
         PDSL_Runtime &runtime;
     };
 }
