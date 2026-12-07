@@ -2,6 +2,7 @@
 
 #include "PDSL.h"
 #include "PDSL_Utils.h"
+#include "PLTypeUtils.h"
 
 namespace Planeted
 {
@@ -81,6 +82,11 @@ namespace Planeted
             else if(name == OperatorsModule::LESSOREQUAL)
             {
                 result = this->fallbackLe(args);
+            }
+            else
+            {
+                throw std::runtime_error("Unknown function: " + name +
+                "(" + PLTypeUtils::TypeInfoListToString(PLTypeUtils::ResolveTypes(this->runtime, args))+")");
             }
         }
         return result;
