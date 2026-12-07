@@ -160,6 +160,27 @@ namespace Planeted
     {
         this->functionsTable[name].push_back(std::make_unique<BuiltinFunction>(name, argumentTypes, fn));
     }
+
+    bool PDSL_Runtime::TryCallFunction(std::string name, const std::vector<Value> &args, Value &result)
+    {
+        // try intrinsics first:
+        auto it = this->intrinsicFunctionsTable.find(name);
+        if(it != this->intrinsicFunctionsTable.end())
+        {
+            result = it->second(*this, args);
+            return true;
+        }
+
+        // try other functions:
+        AFunction *fn = this->findMatchingFunction(name, args);
+        if(fn != nullptr)
+        {
+            result = fn->Call(*this, args);
+            return true;
+        }
+        return false;
+    }
+
     Value PDSL_Runtime::CallFunction(std::string name, const std::vector<Value> &args)
     {
         // try intrinsics first:

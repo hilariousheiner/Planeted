@@ -9,7 +9,6 @@
 #include <unordered_map>
 #include <vector>
 
-
 #include "BooleansModule.h"
 #include "BuiltinFunction.h"
 #include "FieldsModule.h"
@@ -54,7 +53,9 @@ namespace Planeted
 
         void DefineIntrinsicFunction(std::string name, BuiltinFunction::BuiltinFunctionPtr fn);
         void DefineFunction(std::string name, const std::vector<PLTypeInfo*> &argumentTypes, BuiltinFunction::BuiltinFunctionPtr fn);
+
         Value CallFunction(std::string name, const std::vector<Value> &args);
+        bool TryCallFunction(std::string name, const std::vector<Value> &args, Value &result);
 
         void DumpEnvironment();
 
