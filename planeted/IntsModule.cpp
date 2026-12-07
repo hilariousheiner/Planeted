@@ -41,14 +41,6 @@ namespace Planeted
         return Value(lhs == rhs);
     }
 
-    static Value builtin_neInts(PDSL_Runtime &runtime, const std::vector<Value> &args)
-    {
-        int lhs = GetIntArg(args, 0, OperatorsModule::NOTEQUAL);
-        int rhs = GetIntArg(args, 1, OperatorsModule::NOTEQUAL);
-
-        return Value(lhs != rhs);
-    }
-
     static Value builtin_gtInts(PDSL_Runtime &runtime, const std::vector<Value> &args)
     {
         int lhs = GetIntArg(args, 0, OperatorsModule::GREATER);
@@ -64,22 +56,6 @@ namespace Planeted
         return Value(lhs < rhs);
     }
 
-    static Value builtin_geInts(PDSL_Runtime &runtime, const std::vector<Value> &args)
-    {
-        int lhs = GetIntArg(args, 0, OperatorsModule::GREATEROREQUAL);
-        int rhs = GetIntArg(args, 1, OperatorsModule::GREATEROREQUAL);
-
-        return Value(lhs >= rhs);
-    }
-
-    static Value builtin_leInts(PDSL_Runtime &runtime, const std::vector<Value> &args)
-    {
-        int lhs = GetIntArg(args, 0, OperatorsModule::LESSOREQUAL);
-        int rhs = GetIntArg(args, 1, OperatorsModule::LESSOREQUAL);
-
-        return Value(lhs <= rhs);
-    }
-
     IntsModule::IntsModule(PDSL_Runtime &runtime)
     {
         this->integerTypeInfo = runtime.DefineType("Integer", ValueTypeEnum::Int, nullptr);
@@ -89,11 +65,8 @@ namespace Planeted
         runtime.DefineFunction(OperatorsModule::MULTIPLY, {this->integerTypeInfo, this->integerTypeInfo}, builtin_mulInts);
 
         runtime.DefineFunction(OperatorsModule::EQUAL, {this->integerTypeInfo, this->integerTypeInfo}, builtin_eqInts);
-        runtime.DefineFunction(OperatorsModule::NOTEQUAL, {this->integerTypeInfo, this->integerTypeInfo}, builtin_neInts);
         runtime.DefineFunction(OperatorsModule::GREATER, {this->integerTypeInfo, this->integerTypeInfo}, builtin_gtInts);
         runtime.DefineFunction(OperatorsModule::LESS, {this->integerTypeInfo, this->integerTypeInfo}, builtin_ltInts);
-        runtime.DefineFunction(OperatorsModule::GREATEROREQUAL, {this->integerTypeInfo, this->integerTypeInfo}, builtin_geInts);
-        runtime.DefineFunction(OperatorsModule::LESSOREQUAL, {this->integerTypeInfo, this->integerTypeInfo}, builtin_leInts);
 
         runtime.DefineFunction(BooleansModule::ToBoolFunctionName, {this->integerTypeInfo}, builtin_intToBool);
     }
