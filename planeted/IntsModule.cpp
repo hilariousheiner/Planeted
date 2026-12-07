@@ -33,7 +33,7 @@ namespace Planeted
         return Value(op != 0);
     }
 
-    static Value builtin_Equal(PDSL_Runtime &runtime, const std::vector<Value> &args)
+    static Value builtin_eqInts(PDSL_Runtime &runtime, const std::vector<Value> &args)
     {
         int lhs = GetIntArg(args, 0, OperatorsModule::EQUAL);
         int rhs = GetIntArg(args, 1, OperatorsModule::EQUAL);
@@ -57,7 +57,7 @@ namespace Planeted
         runtime.DefineFunction(OperatorsModule::ADD, {this->integerTypeInfo, this->integerTypeInfo}, builtin_addInts);
         runtime.DefineFunction(OperatorsModule::MULTIPLY, {this->integerTypeInfo, this->integerTypeInfo}, builtin_mulInts);
 
-        runtime.DefineFunction(OperatorsModule::EQUAL, {this->integerTypeInfo, this->integerTypeInfo}, builtin_Equal);
+        runtime.DefineFunction(OperatorsModule::EQUAL, {this->integerTypeInfo, this->integerTypeInfo}, builtin_eqInts);
         runtime.DefineFunction(OperatorsModule::NOTEQUAL, {this->integerTypeInfo, this->integerTypeInfo}, builtin_neInts);
 
         runtime.DefineFunction(BooleansModule::ToBoolFunctionName, {this->integerTypeInfo}, builtin_intToBool);
