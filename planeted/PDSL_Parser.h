@@ -34,6 +34,7 @@ namespace Planeted
         std::unique_ptr<Expression> parseLogicalAndExpression();
 
         std::unique_ptr<Expression> parseEqualityExpression();
+        std::unique_ptr<Expression> parseOrderExpression();
 
         std::unique_ptr<Expression> parseSumExpression();
 

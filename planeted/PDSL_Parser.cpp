@@ -139,9 +139,27 @@ namespace Planeted
 
     std::unique_ptr<Expression> Parser::parseEqualityExpression()
     {
-        std::unique_ptr<Expression> result = this->parseSumExpression();
+        std::unique_ptr<Expression> result = this->parseOrderExpression();
 
         if((this->currentToken.TokenType == TokenTypeEnum::EqualEqual) || (this->currentToken.TokenType == TokenTypeEnum::BangEqual))
+        {
+            TokenTypeEnum op = this->currentToken.TokenType;
+            this->advance();
+
+            std::unique_ptr<Expression> rhs = this->parseOrderExpression();
+
+            result = std::make_unique<BinaryExpression>(op, std::move(result), std::move(rhs));
+        }
+        return result;
+    }
+    std::unique_ptr<Expression> Parser::parseOrderExpression()
+    {
+        std::unique_ptr<Expression> result = this->parseSumExpression();
+
+        if((this->currentToken.TokenType == TokenTypeEnum::Greater)
+           || (this->currentToken.TokenType == TokenTypeEnum::Less)
+           || (this->currentToken.TokenType == TokenTypeEnum::GreaterEqual)
+           || (this->currentToken.TokenType == TokenTypeEnum::LessEqual))
         {
             TokenTypeEnum op = this->currentToken.TokenType;
             this->advance();
@@ -152,6 +170,7 @@ namespace Planeted
         }
         return result;
     }
+
 
     std::unique_ptr<Expression> Parser::parseSumExpression()
     {
