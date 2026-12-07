@@ -129,7 +129,5 @@ namespace Planeted
 
         return Value(eq || lt);
     }
-
-    Value fallbackLe(std::vector<Value> args);
 }
 
