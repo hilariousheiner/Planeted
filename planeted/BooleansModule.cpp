@@ -10,12 +10,21 @@ namespace Planeted
         return Value(GetBoolArg(args, 0, BooleansModule::ToBoolFunctionName));
     }
 
+    static Value builtin_eqBools(PDSL_Runtime &runtime, const std::vector<Value> &args)
+    {
+        int lhs = GetBoolArg(args, 0, OperatorsModule::EQUAL);
+        int rhs = GetBoolArg(args, 1, OperatorsModule::EQUAL);
+
+        return Value(lhs == rhs);
+    }
+
     BooleansModule::BooleansModule(PDSL_Runtime &runtime)
         : runtime(runtime)
     {
         this->booleanTypeInfo = runtime.DefineType("Boolean", ValueTypeEnum::Bool, nullptr);
 
         runtime.DefineFunction(BooleansModule::ToBoolFunctionName, {this->booleanTypeInfo}, builtin_toBool);
+        runtime.DefineFunction(OperatorsModule::EQUAL, {this->booleanTypeInfo, this->booleanTypeInfo}, builtin_eqBools);
     }
 
     PLTypeInfo *BooleansModule::GetBooleanTypeInfo() const
