@@ -5,20 +5,20 @@ namespace Planeted
 {
     namespace PLNames
     {
-        inline static const std::string ADD = "add";
-        inline static const std::string SUBTRACT = "sub";
-        inline static const std::string MULTIPLY = "mul";
-        inline static const std::string DIVIDE = "div";
-        inline static const std::string NEGATE = "neg";
+        constexpr const char* ADD = "add";
+        constexpr const char* SUBTRACT = "sub";
+        constexpr const char* MULTIPLY = "mul";
+        constexpr const char* DIVIDE = "div";
+        constexpr const char* NEGATE = "neg";
 
-        inline static const std::string EQUAL = "eq";
-        inline static const std::string NOTEQUAL = "ne";
-        inline static const std::string GREATER = "gt";
-        inline static const std::string LESS = "lt";
-        inline static const std::string GREATEROREQUAL = "ge";
-        inline static const std::string LESSOREQUAL = "le";
+        constexpr const char* EQUAL = "eq";
+        constexpr const char* NOTEQUAL = "ne";
+        constexpr const char* GREATER = "gt";
+        constexpr const char* LESS = "lt";
+        constexpr const char* GREATEROREQUAL = "ge";
+        constexpr const char* LESSOREQUAL = "le";
 
-        inline static const std::string ToBoolFunctionName = "toBool";
+        constexpr const char* ToBoolFunctionName = "toBool";
     }
 }
 

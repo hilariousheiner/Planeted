@@ -45,7 +45,7 @@ namespace Planeted
 
         if(!TryAsBool(boolVal, result))
         {
-            throw std::runtime_error(PLNames::ToBoolFunctionName + " must return a bool.");
+            throw std::runtime_error(std::string(PLNames::ToBoolFunctionName) + " must return a bool.");
         }
         return result;
     }
