@@ -3,7 +3,13 @@
 
 namespace Planeted
 {
+    struct PDSL_Runtime;
 
+    class ListsModule
+    {
+    public:
+        ListsModule(PDSL_Runtime &runtime);
+    };
 }
 
 #endif // PLANETED_LISTSMODULE_H

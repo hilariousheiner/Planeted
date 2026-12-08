@@ -15,6 +15,7 @@
 #include "FloatsModule.h"
 #include "IntsModule.h"
 #include "IOModule.h"
+#include "ListsModule.h"
 #include "MeshModule.h"
 #include "OperatorsModule.h"
 #include "StringsModule.h"
@@ -73,6 +74,7 @@ namespace Planeted
         std::unique_ptr<FieldsModule> FieldsMod;
         std::unique_ptr<FloatsModule> FloatsMod;
         std::unique_ptr<IntsModule> IntsMod;
+        std::unique_ptr<ListsModule> ListsMod;
         std::unique_ptr<MeshModule> MeshMod;
         std::unique_ptr<IOModule> IOMod;
         std::unique_ptr<OperatorsModule> OperatorsMod;

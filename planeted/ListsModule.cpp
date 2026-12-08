@@ -2,5 +2,7 @@
 
 namespace Planeted
 {
-
+    ListsModule::ListsModule(PDSL_Runtime &runtime)
+    {
+    }
 }
