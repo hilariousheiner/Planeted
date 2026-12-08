@@ -2,6 +2,7 @@
 
 #include "PDSL.h"
 #include "PDSL_Utils.h"
+#include "PLNames.h"
 
 namespace Planeted
 {
@@ -12,8 +13,8 @@ namespace Planeted
 
     static Value builtin_eqBools(PDSL_Runtime &runtime, const std::vector<Value> &args)
     {
-        int lhs = GetBoolArg(args, 0, OperatorsModule::EQUAL);
-        int rhs = GetBoolArg(args, 1, OperatorsModule::EQUAL);
+        int lhs = GetBoolArg(args, 0, PLNames::EQUAL);
+        int rhs = GetBoolArg(args, 1, PLNames::EQUAL);
 
         return Value(lhs == rhs);
     }
@@ -24,7 +25,7 @@ namespace Planeted
         this->booleanTypeInfo = runtime.DefineType("Boolean", ValueTypeEnum::Bool, nullptr);
 
         runtime.DefineFunction(BooleansModule::ToBoolFunctionName, {this->booleanTypeInfo}, builtin_toBool);
-        runtime.DefineFunction(OperatorsModule::EQUAL, {this->booleanTypeInfo, this->booleanTypeInfo}, builtin_eqBools);
+        runtime.DefineFunction(PLNames::EQUAL, {this->booleanTypeInfo, this->booleanTypeInfo}, builtin_eqBools);
     }
 
     PLTypeInfo *BooleansModule::GetBooleanTypeInfo() const

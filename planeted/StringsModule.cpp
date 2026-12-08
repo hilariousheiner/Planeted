@@ -2,13 +2,14 @@
 
 #include "PDSL.h"
 #include "PDSL_Utils.h"
+#include "PLNames.h"
 
 namespace Planeted
 {
     static Value builtin_addStrings(PDSL_Runtime &runtime, const std::vector<Value> &args)
     {
-        std::string leftOp = GetStringArg(args, 0, OperatorsModule::ADD);
-        std::string rightOp = GetStringArg(args, 1, OperatorsModule::ADD);
+        std::string leftOp = GetStringArg(args, 0, PLNames::ADD);
+        std::string rightOp = GetStringArg(args, 1, PLNames::ADD);
 
         return Value(leftOp + rightOp);
     }
@@ -30,7 +31,7 @@ namespace Planeted
     {
         this->stringTypeInfo = runtime.DefineType("String", ValueTypeEnum::String, nullptr);
 
-        runtime.DefineFunction(OperatorsModule::ADD, {this->stringTypeInfo, this->stringTypeInfo}, builtin_addStrings);
+        runtime.DefineFunction(PLNames::ADD, {this->stringTypeInfo, this->stringTypeInfo}, builtin_addStrings);
         runtime.DefineIntrinsicFunction("str", intrinsic_toString);
 
         runtime.DefineFunction(BooleansModule::ToBoolFunctionName, {this->stringTypeInfo}, builtin_stringToBool);

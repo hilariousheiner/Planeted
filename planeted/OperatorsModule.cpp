@@ -2,6 +2,7 @@
 
 #include "PDSL.h"
 #include "PDSL_Utils.h"
+#include "PLNames.h"
 #include "PLTypeUtils.h"
 
 namespace Planeted
@@ -15,7 +16,7 @@ namespace Planeted
         switch(op)
         {
         case TokenTypeEnum::Minus:
-            return OperatorsModule::NEGATE;
+            return PLNames::NEGATE;
             break;
         default:
             throw std::runtime_error("unknown unary operator");
@@ -35,27 +36,27 @@ namespace Planeted
         switch(op)
         {
         case TokenTypeEnum::Star:
-            return OperatorsModule::MULTIPLY;
+            return PLNames::MULTIPLY;
         case TokenTypeEnum::Plus:
-            return OperatorsModule::ADD;
+            return PLNames::ADD;
             break;
         case TokenTypeEnum::EqualEqual:
-            return OperatorsModule::EQUAL;
+            return PLNames::EQUAL;
             break;
         case TokenTypeEnum::BangEqual:
-            return OperatorsModule::NOTEQUAL;
+            return PLNames::NOTEQUAL;
             break;
         case TokenTypeEnum::Greater:
-            return OperatorsModule::GREATER;
+            return PLNames::GREATER;
             break;
         case TokenTypeEnum::Less:
-            return OperatorsModule::LESS;
+            return PLNames::LESS;
             break;
         case TokenTypeEnum::GreaterEqual:
-            return OperatorsModule::GREATEROREQUAL;
+            return PLNames::GREATEROREQUAL;
             break;
         case TokenTypeEnum::LessEqual:
-            return OperatorsModule::LESSOREQUAL;
+            return PLNames::LESSOREQUAL;
             break;
         default:
             throw std::runtime_error("unknown binary operator");
@@ -71,15 +72,15 @@ namespace Planeted
         if(this->runtime.TryCallFunction(name, args, result) == false)
         {
             // try fallbacks in case no fitting overload was found
-            if(name == OperatorsModule::NOTEQUAL)
+            if(name == PLNames::NOTEQUAL)
             {
                 result = this->fallbackNe(args);
             }
-            else if(name == OperatorsModule::GREATEROREQUAL)
+            else if(name == PLNames::GREATEROREQUAL)
             {
                 result = this->fallbackGe(args);
             }
-            else if(name == OperatorsModule::LESSOREQUAL)
+            else if(name == PLNames::LESSOREQUAL)
             {
                 result = this->fallbackLe(args);
             }
@@ -95,7 +96,7 @@ namespace Planeted
     Value OperatorsModule::fallbackNe(std::vector<Value> args)
     {
         bool eq;
-        if(TryAsBool(this->runtime.CallFunction(OperatorsModule::EQUAL, args), eq) == false)
+        if(TryAsBool(this->runtime.CallFunction(PLNames::EQUAL, args), eq) == false)
         {
             throw std::runtime_error("result of == must be a bool");
         }
@@ -105,13 +106,13 @@ namespace Planeted
     Value OperatorsModule::fallbackGe(std::vector<Value> args)
     {
         bool eq;
-        if(TryAsBool(this->runtime.CallFunction(OperatorsModule::EQUAL, args), eq) == false)
+        if(TryAsBool(this->runtime.CallFunction(PLNames::EQUAL, args), eq) == false)
         {
             throw std::runtime_error("result of == must be a bool");
         }
 
         bool gt;
-        if(TryAsBool(this->runtime.CallFunction(OperatorsModule::GREATER, args), gt) == false)
+        if(TryAsBool(this->runtime.CallFunction(PLNames::GREATER, args), gt) == false)
         {
             throw std::runtime_error("result of > must be a bool");
         }
@@ -122,13 +123,13 @@ namespace Planeted
     Value OperatorsModule::fallbackLe(std::vector<Value> args)
     {
         bool eq;
-        if(TryAsBool(this->runtime.CallFunction(OperatorsModule::EQUAL, args), eq) == false)
+        if(TryAsBool(this->runtime.CallFunction(PLNames::EQUAL, args), eq) == false)
         {
             throw std::runtime_error("result of == must be a bool");
         }
 
         bool lt;
-        if(TryAsBool(this->runtime.CallFunction(OperatorsModule::LESS, args), lt) == false)
+        if(TryAsBool(this->runtime.CallFunction(PLNames::LESS, args), lt) == false)
         {
             throw std::runtime_error("result of < must be a bool");
         }
