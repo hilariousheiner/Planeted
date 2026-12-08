@@ -17,8 +17,6 @@ namespace Planeted
 
         bool ToBool(const Value &operand);
 
-        inline static const std::string ToBoolFunctionName = "toBool";
-
     private:
         PDSL_Runtime &runtime;
 

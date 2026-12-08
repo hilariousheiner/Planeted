@@ -29,7 +29,7 @@ namespace Planeted
 
     static Value builtin_intToBool(PDSL_Runtime &runtime, const std::vector<Value> &args)
     {
-        int op = GetIntArg(args, 0, BooleansModule::ToBoolFunctionName);
+        int op = GetIntArg(args, 0, PLNames::ToBoolFunctionName);
 
         return Value(op != 0);
     }
@@ -69,7 +69,7 @@ namespace Planeted
         runtime.DefineFunction(PLNames::GREATER, {this->integerTypeInfo, this->integerTypeInfo}, builtin_gtInts);
         runtime.DefineFunction(PLNames::LESS, {this->integerTypeInfo, this->integerTypeInfo}, builtin_ltInts);
 
-        runtime.DefineFunction(BooleansModule::ToBoolFunctionName, {this->integerTypeInfo}, builtin_intToBool);
+        runtime.DefineFunction(PLNames::ToBoolFunctionName, {this->integerTypeInfo}, builtin_intToBool);
     }
 
     PLTypeInfo *IntsModule::GetIntegerTypeInfo() const

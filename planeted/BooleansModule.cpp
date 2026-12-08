@@ -8,7 +8,7 @@ namespace Planeted
 {
     static Value builtin_toBool(PDSL_Runtime &runtime, const std::vector<Value> &args)
     {
-        return Value(GetBoolArg(args, 0, BooleansModule::ToBoolFunctionName));
+        return Value(GetBoolArg(args, 0, PLNames::ToBoolFunctionName));
     }
 
     static Value builtin_eqBools(PDSL_Runtime &runtime, const std::vector<Value> &args)
@@ -24,7 +24,7 @@ namespace Planeted
     {
         this->booleanTypeInfo = runtime.DefineType("Boolean", ValueTypeEnum::Bool, nullptr);
 
-        runtime.DefineFunction(BooleansModule::ToBoolFunctionName, {this->booleanTypeInfo}, builtin_toBool);
+        runtime.DefineFunction(PLNames::ToBoolFunctionName, {this->booleanTypeInfo}, builtin_toBool);
         runtime.DefineFunction(PLNames::EQUAL, {this->booleanTypeInfo, this->booleanTypeInfo}, builtin_eqBools);
     }
 
@@ -41,11 +41,11 @@ namespace Planeted
             return result;
         }
 
-        Value boolVal = this->runtime.CallFunction(BooleansModule::ToBoolFunctionName, {operand});
+        Value boolVal = this->runtime.CallFunction(PLNames::ToBoolFunctionName, {operand});
 
         if(!TryAsBool(boolVal, result))
         {
-            throw std::runtime_error(BooleansModule::ToBoolFunctionName + " must return a bool.");
+            throw std::runtime_error(PLNames::ToBoolFunctionName + " must return a bool.");
         }
         return result;
     }

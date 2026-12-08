@@ -17,6 +17,8 @@ namespace Planeted
         inline static const std::string LESS = "lt";
         inline static const std::string GREATEROREQUAL = "ge";
         inline static const std::string LESSOREQUAL = "le";
+
+        inline static const std::string ToBoolFunctionName = "toBool";
     }
 }
 
