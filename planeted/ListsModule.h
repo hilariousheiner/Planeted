@@ -1,5 +1,7 @@
 #ifndef PLANETED_LISTSMODULE_H
-#define PLANETED_LISTSNODULE_H
+#define PLANETED_LISTSMODULE_H
+
+#include "PLTypeInfo.h"
 
 namespace Planeted
 {
@@ -9,6 +11,11 @@ namespace Planeted
     {
     public:
         ListsModule(PDSL_Runtime &runtime);
+
+        PLTypeInfo *GetListTypeInfo() const;
+
+    private:
+        PLTypeInfo *listTypeInfo;
     };
 }
 

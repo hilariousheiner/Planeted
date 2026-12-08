@@ -52,8 +52,7 @@ namespace Planeted
         this->IntsMod = std::make_unique<IntsModule>(*this);
         this->StringsMod = std::make_unique<StringsModule>(*this);
         this->TuplesMod = std::make_unique<TuplesModule>(*this);
-
-        this->listTypeInfo = this->DefineType("List", ValueTypeEnum::List, nullptr);
+        this->ListsMod = std::make_unique<ListsModule>(*this);
 
         this->DefineIntrinsicFunction("setDebugFlag", intrinsic_setDebugFlag);
         this->DefineIntrinsicFunction("log", intrinsic_log);
@@ -64,12 +63,6 @@ namespace Planeted
         this->MeshMod = std::make_unique<MeshModule>(*this);
         this->IOMod = std::make_unique<IOModule>(*this);
     }
-
-    PLTypeInfo *PDSL_Runtime::GetListTypeInfo() const
-    {
-        return this->listTypeInfo;
-    }
-
 
     PLTypeInfo *PDSL_Runtime::DefineType(std::string name, ValueTypeEnum valueType, PLTypeInfo *baseType)
     {
@@ -120,7 +113,7 @@ namespace Planeted
             return this->IntsMod->GetIntegerTypeInfo();
             break;
         case ValueTypeEnum::List:
-            return this->GetListTypeInfo();
+            return this->ListsMod->GetListTypeInfo();
             break;
         case ValueTypeEnum::Mesh:
             return this->MeshMod->GetMeshTypeInfo();

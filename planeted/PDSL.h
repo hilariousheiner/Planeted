@@ -47,8 +47,6 @@ namespace Planeted
         PLTypeInfo *FindType(std::string name) const;
         PLTypeInfo *GetTypeInfo(const Value &value) const;
 
-        PLTypeInfo *GetListTypeInfo() const;
-
         Value GetVariableValue(const std::string &name) const;
         void SetVariableValue(std::string name, Value value);
 
@@ -83,8 +81,6 @@ namespace Planeted
 
     private:
         std::unordered_map<std::string, PLTypeInfo*> typeInfoTable;
-
-        PLTypeInfo *listTypeInfo;
 
         std::unordered_map<std::string, Value> environment;
 
