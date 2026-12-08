@@ -61,6 +61,8 @@
 		<Unit filename="IntsModule.h" />
 		<Unit filename="ListTokenStream.cpp" />
 		<Unit filename="ListTokenStream.h" />
+		<Unit filename="ListsModule.cpp" />
+		<Unit filename="ListsModule.h" />
 		<Unit filename="Math.h" />
 		<Unit filename="Mesh.cpp" />
 		<Unit filename="Mesh.h" />

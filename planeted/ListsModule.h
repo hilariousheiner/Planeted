@@ -1,0 +1,9 @@
+#ifndef PLANETED_LISTSMODULE_H
+#define PLANETED_LISTSNODULE_H
+
+namespace Planeted
+{
+
+}
+
+#endif // PLANETED_LISTSMODULE_H
