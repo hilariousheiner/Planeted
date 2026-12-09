@@ -6,30 +6,30 @@
 
 namespace Planeted
 {
-    static Value builtin_negateFloat(PDSL_Runtime &runtime, const std::vector<Value> &args)
+    static Value builtin_negFloat(PDSL_Runtime &runtime, const std::vector<Value> &args)
     {
-        float operand = GetFloatArg(args, 0, PLNames::NEGATE);
+        float operand = GetFloatArg(args, 0, PLNames::FunctionNeg);
 
         return Value(-operand);
     }
     static Value builtin_addFloats(PDSL_Runtime &runtime, const std::vector<Value> &args)
     {
-        float leftOp = GetFloatArg(args, 0, PLNames::ADD);
-        float rightOp = GetFloatArg(args, 1, PLNames::ADD);
+        float leftOp = GetFloatArg(args, 0, PLNames::FunctionAdd);
+        float rightOp = GetFloatArg(args, 1, PLNames::FunctionAdd);
 
         return Value(leftOp + rightOp);
     }
     static Value builtin_mulFloats(PDSL_Runtime &runtime, const std::vector<Value> &args)
     {
-        float leftOp = GetFloatArg(args, 0, PLNames::MULTIPLY);
-        float rightOp = GetFloatArg(args, 1, PLNames::MULTIPLY);
+        float leftOp = GetFloatArg(args, 0, PLNames::FunctionMul);
+        float rightOp = GetFloatArg(args, 1, PLNames::FunctionMul);
 
         return Value(leftOp * rightOp);
     }
 
     static Value builtin_floatToBool(PDSL_Runtime &runtime, const std::vector<Value> &args)
     {
-        float op = GetFloatArg(args, 0, PLNames::ToBoolFunctionName);
+        float op = GetFloatArg(args, 0, PLNames::ConstructorBool);
 
         return Value(op != 0.0);
     }
@@ -38,11 +38,11 @@ namespace Planeted
     {
         this->floatTypeInfo = runtime.DefineType("float", ValueTypeEnum::Bool, nullptr);
 
-        runtime.DefineFunction(PLNames::NEGATE, {this->floatTypeInfo}, builtin_negateFloat);
-        runtime.DefineFunction(PLNames::ADD, {this->floatTypeInfo, this->floatTypeInfo}, builtin_addFloats);
-        runtime.DefineFunction(PLNames::MULTIPLY, {this->floatTypeInfo, this->floatTypeInfo}, builtin_mulFloats);
+        runtime.DefineFunction(PLNames::FunctionNeg, {this->floatTypeInfo}, builtin_negFloat);
+        runtime.DefineFunction(PLNames::FunctionAdd, {this->floatTypeInfo, this->floatTypeInfo}, builtin_addFloats);
+        runtime.DefineFunction(PLNames::FunctionMul, {this->floatTypeInfo, this->floatTypeInfo}, builtin_mulFloats);
 
-        runtime.DefineFunction(PLNames::ToBoolFunctionName, {this->floatTypeInfo}, builtin_floatToBool);
+        runtime.DefineFunction(PLNames::ConstructorBool, {this->floatTypeInfo}, builtin_floatToBool);
     }
 
     PLTypeInfo *FloatsModule::GetFloatTypeInfo() const

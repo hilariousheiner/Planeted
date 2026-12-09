@@ -5,20 +5,20 @@ namespace Planeted
 {
     namespace PLNames
     {
-        constexpr const char* ADD = "add";
-        constexpr const char* SUBTRACT = "sub";
-        constexpr const char* MULTIPLY = "mul";
-        constexpr const char* DIVIDE = "div";
-        constexpr const char* NEGATE = "neg";
+        constexpr const char* FunctionAdd = "add";
+        constexpr const char* FunctionSub = "sub";
+        constexpr const char* FunctionMul = "mul";
+        constexpr const char* FunctionDiv = "div";
+        constexpr const char* FunctionNeg = "neg";
 
-        constexpr const char* EQUAL = "eq";
-        constexpr const char* NOTEQUAL = "ne";
-        constexpr const char* GREATER = "gt";
-        constexpr const char* LESS = "lt";
-        constexpr const char* GREATEROREQUAL = "ge";
-        constexpr const char* LESSOREQUAL = "le";
+        constexpr const char* FunctionEq = "eq";
+        constexpr const char* FunctionNe = "ne";
+        constexpr const char* FunctionGt = "gt";
+        constexpr const char* FunctionLt = "lt";
+        constexpr const char* FunctionGe = "ge";
+        constexpr const char* FunctionLe = "le";
 
-        constexpr const char* ToBoolFunctionName = "toBool";
+        constexpr const char* ConstructorBool = "toBool";
     }
 }
 

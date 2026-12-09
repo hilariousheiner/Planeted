@@ -6,53 +6,53 @@
 
 namespace Planeted
 {
-    static Value builtin_negateInt(PDSL_Runtime &runtime, const std::vector<Value> &args)
+    static Value builtin_negInt(PDSL_Runtime &runtime, const std::vector<Value> &args)
     {
-        int operand = GetIntArg(args, 0, PLNames::NEGATE);
+        int operand = GetIntArg(args, 0, PLNames::FunctionNeg);
 
         return Value(-operand);
     }
     static Value builtin_addInts(PDSL_Runtime &runtime, const std::vector<Value> &args)
     {
-        int leftOp = GetIntArg(args, 0, PLNames::ADD);
-        int rightOp = GetIntArg(args, 1, PLNames::ADD);
+        int leftOp = GetIntArg(args, 0, PLNames::FunctionAdd);
+        int rightOp = GetIntArg(args, 1, PLNames::FunctionAdd);
 
         return Value(leftOp + rightOp);
     }
     static Value builtin_mulInts(PDSL_Runtime &runtime, const std::vector<Value> &args)
     {
-        int leftOp = GetIntArg(args, 0, PLNames::MULTIPLY);
-        int rightOp = GetIntArg(args, 1, PLNames::MULTIPLY);
+        int leftOp = GetIntArg(args, 0, PLNames::FunctionMul);
+        int rightOp = GetIntArg(args, 1, PLNames::FunctionMul);
 
         return Value(leftOp * rightOp);
     }
 
     static Value builtin_intToBool(PDSL_Runtime &runtime, const std::vector<Value> &args)
     {
-        int op = GetIntArg(args, 0, PLNames::ToBoolFunctionName);
+        int op = GetIntArg(args, 0, PLNames::ConstructorBool);
 
         return Value(op != 0);
     }
 
     static Value builtin_eqInts(PDSL_Runtime &runtime, const std::vector<Value> &args)
     {
-        int lhs = GetIntArg(args, 0, PLNames::EQUAL);
-        int rhs = GetIntArg(args, 1, PLNames::EQUAL);
+        int lhs = GetIntArg(args, 0, PLNames::FunctionEq);
+        int rhs = GetIntArg(args, 1, PLNames::FunctionEq);
 
         return Value(lhs == rhs);
     }
 
     static Value builtin_gtInts(PDSL_Runtime &runtime, const std::vector<Value> &args)
     {
-        int lhs = GetIntArg(args, 0, PLNames::GREATER);
-        int rhs = GetIntArg(args, 1, PLNames::GREATER);
+        int lhs = GetIntArg(args, 0, PLNames::FunctionGt);
+        int rhs = GetIntArg(args, 1, PLNames::FunctionGt);
 
         return Value(lhs > rhs);
     }
     static Value builtin_ltInts(PDSL_Runtime &runtime, const std::vector<Value> &args)
     {
-        int lhs = GetIntArg(args, 0, PLNames::LESS);
-        int rhs = GetIntArg(args, 1, PLNames::LESS);
+        int lhs = GetIntArg(args, 0, PLNames::FunctionLt);
+        int rhs = GetIntArg(args, 1, PLNames::FunctionLt);
 
         return Value(lhs < rhs);
     }
@@ -60,16 +60,15 @@ namespace Planeted
     IntsModule::IntsModule(PDSL_Runtime &runtime)
     {
         this->integerTypeInfo = runtime.DefineType("Integer", ValueTypeEnum::Int, nullptr);
+        runtime.DefineFunction(PLNames::FunctionNeg, {this->integerTypeInfo}, builtin_negInt);
+        runtime.DefineFunction(PLNames::FunctionAdd, {this->integerTypeInfo, this->integerTypeInfo}, builtin_addInts);
+        runtime.DefineFunction(PLNames::FunctionMul, {this->integerTypeInfo, this->integerTypeInfo}, builtin_mulInts);
 
-        runtime.DefineFunction(PLNames::NEGATE, {this->integerTypeInfo}, builtin_negateInt);
-        runtime.DefineFunction(PLNames::ADD, {this->integerTypeInfo, this->integerTypeInfo}, builtin_addInts);
-        runtime.DefineFunction(PLNames::MULTIPLY, {this->integerTypeInfo, this->integerTypeInfo}, builtin_mulInts);
+        runtime.DefineFunction(PLNames::FunctionEq, {this->integerTypeInfo, this->integerTypeInfo}, builtin_eqInts);
+        runtime.DefineFunction(PLNames::FunctionGt, {this->integerTypeInfo, this->integerTypeInfo}, builtin_gtInts);
+        runtime.DefineFunction(PLNames::FunctionLt, {this->integerTypeInfo, this->integerTypeInfo}, builtin_ltInts);
 
-        runtime.DefineFunction(PLNames::EQUAL, {this->integerTypeInfo, this->integerTypeInfo}, builtin_eqInts);
-        runtime.DefineFunction(PLNames::GREATER, {this->integerTypeInfo, this->integerTypeInfo}, builtin_gtInts);
-        runtime.DefineFunction(PLNames::LESS, {this->integerTypeInfo, this->integerTypeInfo}, builtin_ltInts);
-
-        runtime.DefineFunction(PLNames::ToBoolFunctionName, {this->integerTypeInfo}, builtin_intToBool);
+        runtime.DefineFunction(PLNames::ConstructorBool, {this->integerTypeInfo}, builtin_intToBool);
     }
 
     PLTypeInfo *IntsModule::GetIntegerTypeInfo() const

@@ -8,8 +8,8 @@ namespace Planeted
 {
     static Value builtin_addStrings(PDSL_Runtime &runtime, const std::vector<Value> &args)
     {
-        std::string leftOp = GetStringArg(args, 0, PLNames::ADD);
-        std::string rightOp = GetStringArg(args, 1, PLNames::ADD);
+        std::string leftOp = GetStringArg(args, 0, PLNames::FunctionAdd);
+        std::string rightOp = GetStringArg(args, 1, PLNames::FunctionAdd);
 
         return Value(leftOp + rightOp);
     }
@@ -22,7 +22,7 @@ namespace Planeted
 
     static Value builtin_stringToBool(PDSL_Runtime &runtime, const std::vector<Value> &args)
     {
-        std::string op = GetStringArg(args, 0, PLNames::ToBoolFunctionName);
+        std::string op = GetStringArg(args, 0, PLNames::ConstructorBool);
 
         return Value(op.length() != 0);
     }
@@ -31,10 +31,10 @@ namespace Planeted
     {
         this->stringTypeInfo = runtime.DefineType("String", ValueTypeEnum::String, nullptr);
 
-        runtime.DefineFunction(PLNames::ADD, {this->stringTypeInfo, this->stringTypeInfo}, builtin_addStrings);
+        runtime.DefineFunction(PLNames::FunctionAdd, {this->stringTypeInfo, this->stringTypeInfo}, builtin_addStrings);
         runtime.DefineIntrinsicFunction("str", intrinsic_toString);
 
-        runtime.DefineFunction(PLNames::ToBoolFunctionName, {this->stringTypeInfo}, builtin_stringToBool);
+        runtime.DefineFunction(PLNames::ConstructorBool, {this->stringTypeInfo}, builtin_stringToBool);
     }
 
     PLTypeInfo *StringsModule::GetStringTypeInfo() const
