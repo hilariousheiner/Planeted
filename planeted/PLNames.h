@@ -18,6 +18,19 @@ namespace Planeted
         constexpr const char* FunctionGe = "ge";
         constexpr const char* FunctionLe = "le";
 
+        constexpr const char* TypeBool = "bool";
+        constexpr const char* TypeFBMParameters = "fbmParameters";
+        constexpr const char* TypeField = "field";
+        constexpr const char* TypeField1 = "field1";
+        constexpr const char* TypeField2 = "field2";
+        constexpr const char* TypeField3 = "field3";
+        constexpr const char* TypeFloat = "float";
+        constexpr const char* TypeInt = "int";
+        constexpr const char* TypeMesh = "mesh";
+        constexpr const char* TypeList = "list";
+        constexpr const char* TypeString = "string";
+        constexpr const char* TypeTuple = "tuple";
+
         constexpr const char* ConstructorBool = "bool";
     }
 }
