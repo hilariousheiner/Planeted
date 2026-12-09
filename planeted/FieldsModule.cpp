@@ -556,16 +556,16 @@ namespace Planeted
 
 	FieldsModule::FieldsModule(PDSL_Runtime &runtime)
     {
-        this->fbmParametersTypeInfo = runtime.DefineType("FBMParamters", ValueTypeEnum::FBMParameters, nullptr);
+        this->fbmParametersTypeInfo = runtime.DefineType(PLNames::TypeFBMParameters, ValueTypeEnum::FBMParameters, nullptr);
 
-        this->fieldTypeInfo = runtime.DefineType("Field", ValueTypeEnum::Field, nullptr);
-        this->field1TypeInfo = runtime.DefineType("Field1", ValueTypeEnum::Field, this->fieldTypeInfo);
-        this->field2TypeInfo = runtime.DefineType("Field2", ValueTypeEnum::Field, this->fieldTypeInfo);
-        this->field3TypeInfo = runtime.DefineType("Field3", ValueTypeEnum::Field, this->fieldTypeInfo);
+        this->fieldTypeInfo = runtime.DefineType(PLNames::TypeField, ValueTypeEnum::Field, nullptr);
+        this->field1TypeInfo = runtime.DefineType(PLNames::TypeField1, ValueTypeEnum::Field, this->fieldTypeInfo);
+        this->field2TypeInfo = runtime.DefineType(PLNames::TypeField2, ValueTypeEnum::Field, this->fieldTypeInfo);
+        this->field3TypeInfo = runtime.DefineType(PLNames::TypeField3, ValueTypeEnum::Field, this->fieldTypeInfo);
 
-        this->whiteNoise1TypeInfo = runtime.DefineType("WhiteNoise1", ValueTypeEnum::Field, this->field1TypeInfo);
-        this->whiteNoise2TypeInfo = runtime.DefineType("WhiteNoise2", ValueTypeEnum::Field, this->field2TypeInfo);
-        this->whiteNoise3TypeInfo = runtime.DefineType("WhiteNoise3", ValueTypeEnum::Field, this->field3TypeInfo);
+        this->whiteNoise1TypeInfo = runtime.DefineType(PLNames::TypeWhiteNoise1, ValueTypeEnum::Field, this->field1TypeInfo);
+        this->whiteNoise2TypeInfo = runtime.DefineType(PLNames::TypeWhiteNoise2, ValueTypeEnum::Field, this->field2TypeInfo);
+        this->whiteNoise3TypeInfo = runtime.DefineType(PLNames::TypeWhiteNoise3, ValueTypeEnum::Field, this->field3TypeInfo);
 
         PLTypeInfo *integerTypeInfo = runtime.IntsMod->GetIntegerTypeInfo();
         PLTypeInfo *stringTypeInfo = runtime.StringsMod->GetStringTypeInfo();

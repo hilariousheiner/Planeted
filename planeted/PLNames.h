@@ -30,6 +30,9 @@ namespace Planeted
         constexpr const char* TypeList = "list";
         constexpr const char* TypeString = "string";
         constexpr const char* TypeTuple = "tuple";
+        constexpr const char* TypeWhiteNoise1 = "whiteNoise1";
+        constexpr const char* TypeWhiteNoise2 = "whiteNoise2";
+        constexpr const char* TypeWhiteNoise3 = "whiteNoise3";
 
         constexpr const char* ConstructorBool = "bool";
     }
