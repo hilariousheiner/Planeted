@@ -12,22 +12,6 @@ namespace Planeted
         }
     }
 
-    void ExpectArgsCountAtLeast(const std::vector<Value> &args, size_t expected, const std::string functionName)
-    {
-        if(args.size() < expected)
-        {
-            throw std::runtime_error(functionName + " expects at least " + std::to_string(expected) + " arguments (" + std::to_string(args.size()) + " given).");
-        }
-    }
-
-    void ExpectArgsCountAtMost(const std::vector<Value> &args, size_t expected, const std::string functionName)
-    {
-        if(args.size() > expected)
-        {
-            throw std::runtime_error(functionName + " expects at most " + std::to_string(expected) + " arguments (" + std::to_string(args.size()) + " given).");
-        }
-    }
-
     int GetIntArg(const std::vector<Value> &args, size_t index, const std::string &functionName)
     {
         int result;
@@ -37,14 +21,7 @@ namespace Planeted
         }
         return result;
     }
-    int GetIntArg(const std::vector<Value> &args, size_t index, const std::string &functionName, int defaultValue)
-    {
-        if(index >= args.size())
-        {
-            return defaultValue;
-        }
-        return GetIntArg(args, index, functionName);
-    }
+
 
     float GetFloatArg(const std::vector<Value> &args, size_t index, const std::string &functionName)
     {
@@ -76,17 +53,6 @@ namespace Planeted
         return result;
     }
 
-    /*
-    NoiseValue GetNoiseArg(const std::vector<Value> &args, size_t index, const std::string &functionName)
-    {
-        NoiseValue result;
-        if(!TryAsNoise(args[index], result))
-        {
-            throw std::runtime_error(functionName + ": argument " + std::to_string(index + 1) + " must be a noise.");
-        }
-        return result;
-    }
-    */
     FieldValue GetFieldArg(const std::vector<Value> &args, size_t index, const std::string &functionName)
     {
         FieldValue result;
