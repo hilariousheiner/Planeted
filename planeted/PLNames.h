@@ -18,7 +18,7 @@ namespace Planeted
         constexpr const char* FunctionGe = "ge";
         constexpr const char* FunctionLe = "le";
 
-        constexpr const char* ConstructorBool = "toBool";
+        constexpr const char* ConstructorBool = "bool";
     }
 }
 
