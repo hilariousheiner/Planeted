@@ -27,7 +27,7 @@ namespace Planeted
         return Value(leftOp * rightOp);
     }
 
-    static Value builtin_floatToBool(PDSL_Runtime &runtime, const std::vector<Value> &args)
+    static Value builtin_boolFromFloat(PDSL_Runtime &runtime, const std::vector<Value> &args)
     {
         float op = GetFloatArg(args, 0, PLNames::ConstructorBool);
 
@@ -42,7 +42,7 @@ namespace Planeted
         runtime.DefineFunction(PLNames::FunctionAdd, {this->floatTypeInfo, this->floatTypeInfo}, builtin_addFloats);
         runtime.DefineFunction(PLNames::FunctionMul, {this->floatTypeInfo, this->floatTypeInfo}, builtin_mulFloats);
 
-        runtime.DefineFunction(PLNames::ConstructorBool, {this->floatTypeInfo}, builtin_floatToBool);
+        runtime.DefineFunction(PLNames::ConstructorBool, {this->floatTypeInfo}, builtin_boolFromFloat);
     }
 
     PLTypeInfo *FloatsModule::GetFloatTypeInfo() const

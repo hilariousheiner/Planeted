@@ -27,7 +27,7 @@ namespace Planeted
         return Value(leftOp * rightOp);
     }
 
-    static Value builtin_intToBool(PDSL_Runtime &runtime, const std::vector<Value> &args)
+    static Value builtin_boolFromInt(PDSL_Runtime &runtime, const std::vector<Value> &args)
     {
         int op = GetIntArg(args, 0, PLNames::ConstructorBool);
 
@@ -68,7 +68,7 @@ namespace Planeted
         runtime.DefineFunction(PLNames::FunctionGt, {this->integerTypeInfo, this->integerTypeInfo}, builtin_gtInts);
         runtime.DefineFunction(PLNames::FunctionLt, {this->integerTypeInfo, this->integerTypeInfo}, builtin_ltInts);
 
-        runtime.DefineFunction(PLNames::ConstructorBool, {this->integerTypeInfo}, builtin_intToBool);
+        runtime.DefineFunction(PLNames::ConstructorBool, {this->integerTypeInfo}, builtin_boolFromInt);
     }
 
     PLTypeInfo *IntsModule::GetIntegerTypeInfo() const
