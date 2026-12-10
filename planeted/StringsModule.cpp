@@ -16,7 +16,7 @@ namespace Planeted
 
     static Value intrinsic_toString(PDSL_Runtime &runtime, const std::vector<Value> &args)
     {
-        ExpectArgsCount(args, 1, "toString");
+        ExpectArgsCount(args, 1, PLNames::ConstructorString);
         return Value(args[0].ToString());
     }
 
@@ -29,10 +29,10 @@ namespace Planeted
 
     StringsModule::StringsModule(PDSL_Runtime &runtime)
     {
-        this->stringTypeInfo = runtime.DefineType("String", ValueTypeEnum::String, nullptr);
+        this->stringTypeInfo = runtime.DefineType(PLNames::TypeString, ValueTypeEnum::String, nullptr);
 
         runtime.DefineFunction(PLNames::FunctionAdd, {this->stringTypeInfo, this->stringTypeInfo}, builtin_addStrings);
-        runtime.DefineIntrinsicFunction("str", intrinsic_toString);
+        runtime.DefineIntrinsicFunction(PLNames::ConstructorString, intrinsic_toString);
 
         runtime.DefineFunction(PLNames::ConstructorBool, {this->stringTypeInfo}, builtin_stringToBool);
     }
