@@ -2,6 +2,49 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.5.0] - 2026-12-10
+
+This release leverages the system for overloading function that was added in the previous version 
+to add proper support for _operators_ to the language. 
+
+The parser and lexer now recognize expressions using `+`, `*`, `=`, `!=`, `>`, `<`, `<=` and `>=` operators.
+In addition, grouping of expressions using `( )` is now supported.
+Operator support for a given value type can be added to the runtime by defining a corresponding built-in function with a special name.
+For example defining an `add(a, b)` function for value types `a` and `b` automatically adds `+` operator support for those types. 
+It is enough to define `==`, `<` and `>` for a given type. The runtime automatically derives `!=`, `<=` and `>=` from these if no specific definitions are found.
+
+The language now also supports binary `not`, `and` and `or`.
+
+
+All of this leverages the system for overloading functions that was added in the last version. 
+
+### Added 
+* grouping of expressions using `( )`
+* `not`, `and` and `or` keywords
+* `eq(a,b)` built-in, and thus `==` and `!=` operators, for booleans
+* `gt(a,b)` and `lt(a,b)` built-ins, and thus `>`, `<`, `>=` and `<=` operators, for integers
+* `eq(a,b)` built-in, and thus `==` and `!=` operators, for integers
+* `bool(string)` built-in
+* `bool(float)` built-in
+* `bool(int)` built-in
+* `str(a)` built-in for converting arbitrary values to strings
+* `add(a,b)` built-in, and thus binary `+` operator, for strings
+* `add(a,b)` built-ins, and thus binary `+` operator, for floats and ints
+* `mul(a,b)` built-ins, and thus binary `*` operator, for floats and ints
+* `neg(a)` built-in, and thus unary `-` operator for floats and ints
+* `mul(a,b)` built-ins, and thus binary `*` operator, for 1d, 2d and 3d fields
+* `add(a,b)` built-ins, and thus binary `+` operator, for 1d, 2d and 3d fields
+* test and example scripts for testing new language features
+* `--printTokens` command line option for lexer debugging
+
+### Changed
+
+* moved runtime implementations of fields, meshes, booleans, floats, ints, strings tuples and lists to modules
+* there is now a `PLNames` namespace that defines all language built-in names 
+* improved implementations of lexer, parser and AST
+* worked on improving modularity and encapsulation of runtime in general.
+* various quality of code improvements, better naming conventions.
+
 ## [0.4.0] - 2026-11-25
 
 This release, again, introduces major breaking changes to the language and runtime. 
