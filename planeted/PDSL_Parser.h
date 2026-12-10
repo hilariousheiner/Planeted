@@ -27,28 +27,28 @@ namespace Planeted
 
         std::unique_ptr<ExpressionStatement> parseExpressionStatement();
 
-        std::unique_ptr<Expression> parseExpression();
+        std::unique_ptr<IExpressionASTNode> parseExpression();
 
-        std::unique_ptr<Expression> parseLogicalOrExpression();
+        std::unique_ptr<IExpressionASTNode> parseLogicalOrExpression();
 
-        std::unique_ptr<Expression> parseLogicalAndExpression();
+        std::unique_ptr<IExpressionASTNode> parseLogicalAndExpression();
 
-        std::unique_ptr<Expression> parseEqualityExpression();
-        std::unique_ptr<Expression> parseOrderExpression();
+        std::unique_ptr<IExpressionASTNode> parseEqualityExpression();
+        std::unique_ptr<IExpressionASTNode> parseOrderExpression();
 
-        std::unique_ptr<Expression> parseSumExpression();
+        std::unique_ptr<IExpressionASTNode> parseSumExpression();
 
-        std::unique_ptr<Expression> parseProductExpression();
+        std::unique_ptr<IExpressionASTNode> parseProductExpression();
 
-        std::unique_ptr<Expression> parseUnaryExpression();
+        std::unique_ptr<IExpressionASTNode> parseUnaryExpression();
 
-        std::unique_ptr<Expression> parsePrimaryExpression();
+        std::unique_ptr<IExpressionASTNode> parsePrimaryExpression();
 
         std::unique_ptr<ConstantExpression> parseLiteral();
 
         std::unique_ptr<CallExpression> parseCallExpression();
 
-        std::unique_ptr<Expression> parseParenthesizedExpression();
+        std::unique_ptr<IExpressionASTNode> parseParenthesizedExpression();
 
         std::unique_ptr<ListExpression> parseListExpression();
 

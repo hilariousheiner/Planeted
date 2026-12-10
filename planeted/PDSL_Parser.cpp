@@ -65,7 +65,7 @@ namespace Planeted
         this->expect(TokenTypeEnum::Return);
 
         // expression
-        std::unique_ptr<Expression> expression = this->parseExpression();
+        std::unique_ptr<IExpressionASTNode> expression = this->parseExpression();
 
         // ;
         this->expect(TokenTypeEnum::Semicolon);
@@ -82,7 +82,7 @@ namespace Planeted
         this->expect(TokenTypeEnum::Equals);
 
         // expression
-        std::unique_ptr<Expression> expression = this->parseExpression();
+        std::unique_ptr<IExpressionASTNode> expression = this->parseExpression();
 
         // ;
         this->expect(TokenTypeEnum::Semicolon);
@@ -92,7 +92,7 @@ namespace Planeted
 
     std::unique_ptr<ExpressionStatement> Parser::parseExpressionStatement()
     {
-        std::unique_ptr<Expression> expression = this->parseExpression();
+        std::unique_ptr<IExpressionASTNode> expression = this->parseExpression();
 
         // ;
         this->expect(TokenTypeEnum::Semicolon);
@@ -100,61 +100,61 @@ namespace Planeted
         return std::make_unique<ExpressionStatement>(std::move(expression));
     }
 
-    std::unique_ptr<Expression> Parser::parseExpression()
+    std::unique_ptr<IExpressionASTNode> Parser::parseExpression()
     {
         return this->parseLogicalOrExpression();
     }
 
-    std::unique_ptr<Expression> Parser::parseLogicalOrExpression()
+    std::unique_ptr<IExpressionASTNode> Parser::parseLogicalOrExpression()
     {
-        std::unique_ptr<Expression> result = this->parseLogicalAndExpression();
+        std::unique_ptr<IExpressionASTNode> result = this->parseLogicalAndExpression();
 
         while(this->currentToken.TokenType == TokenTypeEnum::Or)
         {
             TokenTypeEnum op = TokenTypeEnum::Or;
             this->advance();
 
-            std::unique_ptr<Expression> rhs = this->parseLogicalAndExpression();
+            std::unique_ptr<IExpressionASTNode> rhs = this->parseLogicalAndExpression();
 
             result = std::make_unique<LogicalBinaryExpression>(op, std::move(result), std::move(rhs));
         }
         return result;
     }
 
-    std::unique_ptr<Expression> Parser::parseLogicalAndExpression()
+    std::unique_ptr<IExpressionASTNode> Parser::parseLogicalAndExpression()
     {
-        std::unique_ptr<Expression> result = this->parseEqualityExpression();
+        std::unique_ptr<IExpressionASTNode> result = this->parseEqualityExpression();
 
         while(this->currentToken.TokenType == TokenTypeEnum::And)
         {
             TokenTypeEnum op = TokenTypeEnum::And;
             this->advance();
 
-            std::unique_ptr<Expression> rhs = this->parseEqualityExpression();
+            std::unique_ptr<IExpressionASTNode> rhs = this->parseEqualityExpression();
 
             result = std::make_unique<LogicalBinaryExpression>(op, std::move(result), std::move(rhs));
         }
         return result;
     }
 
-    std::unique_ptr<Expression> Parser::parseEqualityExpression()
+    std::unique_ptr<IExpressionASTNode> Parser::parseEqualityExpression()
     {
-        std::unique_ptr<Expression> result = this->parseOrderExpression();
+        std::unique_ptr<IExpressionASTNode> result = this->parseOrderExpression();
 
         if((this->currentToken.TokenType == TokenTypeEnum::EqualEqual) || (this->currentToken.TokenType == TokenTypeEnum::BangEqual))
         {
             TokenTypeEnum op = this->currentToken.TokenType;
             this->advance();
 
-            std::unique_ptr<Expression> rhs = this->parseOrderExpression();
+            std::unique_ptr<IExpressionASTNode> rhs = this->parseOrderExpression();
 
             result = std::make_unique<BinaryExpression>(op, std::move(result), std::move(rhs));
         }
         return result;
     }
-    std::unique_ptr<Expression> Parser::parseOrderExpression()
+    std::unique_ptr<IExpressionASTNode> Parser::parseOrderExpression()
     {
-        std::unique_ptr<Expression> result = this->parseSumExpression();
+        std::unique_ptr<IExpressionASTNode> result = this->parseSumExpression();
 
         if((this->currentToken.TokenType == TokenTypeEnum::Greater)
            || (this->currentToken.TokenType == TokenTypeEnum::Less)
@@ -164,7 +164,7 @@ namespace Planeted
             TokenTypeEnum op = this->currentToken.TokenType;
             this->advance();
 
-            std::unique_ptr<Expression> rhs = this->parseSumExpression();
+            std::unique_ptr<IExpressionASTNode> rhs = this->parseSumExpression();
 
             result = std::make_unique<BinaryExpression>(op, std::move(result), std::move(rhs));
         }
@@ -172,46 +172,46 @@ namespace Planeted
     }
 
 
-    std::unique_ptr<Expression> Parser::parseSumExpression()
+    std::unique_ptr<IExpressionASTNode> Parser::parseSumExpression()
     {
-        std::unique_ptr<Expression> result = this->parseProductExpression();
+        std::unique_ptr<IExpressionASTNode> result = this->parseProductExpression();
 
         while(this->currentToken.TokenType == TokenTypeEnum::Plus)
         {
             TokenTypeEnum op = TokenTypeEnum::Plus;
             this->advance();
 
-            std::unique_ptr<Expression> rhs = this->parseProductExpression();
+            std::unique_ptr<IExpressionASTNode> rhs = this->parseProductExpression();
 
             result = std::make_unique<BinaryExpression>(op, std::move(result), std::move(rhs));
         }
         return result;
     }
 
-    std::unique_ptr<Expression> Parser::parseProductExpression()
+    std::unique_ptr<IExpressionASTNode> Parser::parseProductExpression()
     {
-        std::unique_ptr<Expression> result = this->parseUnaryExpression();
+        std::unique_ptr<IExpressionASTNode> result = this->parseUnaryExpression();
 
         while(this->currentToken.TokenType == TokenTypeEnum::Star)
         {
             TokenTypeEnum op = TokenTypeEnum::Star;
             this->advance();
 
-            std::unique_ptr<Expression> rhs = this->parseUnaryExpression();
+            std::unique_ptr<IExpressionASTNode> rhs = this->parseUnaryExpression();
 
             result = std::make_unique<BinaryExpression>(op, std::move(result), std::move(rhs));
         }
         return result;
     }
 
-    std::unique_ptr<Expression> Parser::parseUnaryExpression()
+    std::unique_ptr<IExpressionASTNode> Parser::parseUnaryExpression()
     {
         if( (this->currentToken.TokenType == TokenTypeEnum::Minus) || (this->currentToken.TokenType == TokenTypeEnum::Not) )
         {
             TokenTypeEnum op = this->currentToken.TokenType;
             this->advance();
 
-            std::unique_ptr<Expression> operand = this->parseUnaryExpression();
+            std::unique_ptr<IExpressionASTNode> operand = this->parseUnaryExpression();
 
             if(op == TokenTypeEnum::Not)
             {
@@ -222,7 +222,7 @@ namespace Planeted
         return this->parsePrimaryExpression();
     }
 
-    std::unique_ptr<Expression> Parser::parsePrimaryExpression()
+    std::unique_ptr<IExpressionASTNode> Parser::parsePrimaryExpression()
     {
         if(this->currentToken.TokenType == TokenTypeEnum::Identifier)
         {
@@ -284,7 +284,7 @@ namespace Planeted
         // (
         this->expect(TokenTypeEnum::LParen);
 
-        std::vector<std::unique_ptr<Expression>> args;
+        std::vector<std::unique_ptr<IExpressionASTNode>> args;
 
         if(this->currentToken.TokenType != TokenTypeEnum::RParen)
         {
@@ -305,12 +305,12 @@ namespace Planeted
         return std::make_unique<CallExpression>(name, std::move(args));
     }
 
-    std::unique_ptr<Expression> Parser::parseParenthesizedExpression()
+    std::unique_ptr<IExpressionASTNode> Parser::parseParenthesizedExpression()
     {
         // (
         this->expect(TokenTypeEnum::LParen);
 
-        std::vector<std::unique_ptr<Expression>> args;
+        std::vector<std::unique_ptr<IExpressionASTNode>> args;
 
         if(this->currentToken.TokenType == TokenTypeEnum::RParen)
         {
@@ -318,7 +318,7 @@ namespace Planeted
             return std::make_unique<TupleExpression>(std::move(args));
         }
 
-        std::unique_ptr<Expression> first = this->parseExpression();
+        std::unique_ptr<IExpressionASTNode> first = this->parseExpression();
 
         if(this->currentToken.TokenType == TokenTypeEnum::Comma)
         {
@@ -348,7 +348,7 @@ namespace Planeted
         // [
         this->expect(TokenTypeEnum::LBrack);
 
-        std::vector<std::unique_ptr<Expression>> args;
+        std::vector<std::unique_ptr<IExpressionASTNode>> args;
 
         if(this->currentToken.TokenType != TokenTypeEnum::RBrack)
         {

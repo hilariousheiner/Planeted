@@ -31,7 +31,7 @@ namespace Planeted
         return runtime.GetVariableValue(this->Identifier);
     }
 
-    CallExpression::CallExpression(std::string name, std::vector<std::unique_ptr<Expression>> args)
+    CallExpression::CallExpression(std::string name, std::vector<std::unique_ptr<IExpressionASTNode>> args)
         : name(name), args(std::move(args))
     {}
 
@@ -46,7 +46,7 @@ namespace Planeted
         return runtime.CallFunction(this->name, evaluatedArgs);
     }
 
-    TupleExpression::TupleExpression(std::vector<std::unique_ptr<Expression>> elements)
+    TupleExpression::TupleExpression(std::vector<std::unique_ptr<IExpressionASTNode>> elements)
         : elements(std::move(elements))
     {}
 
@@ -61,7 +61,7 @@ namespace Planeted
         return Value(std::move(tupleValue));
     }
 
-    ListExpression::ListExpression(std::vector<std::unique_ptr<Expression>> elements)
+    ListExpression::ListExpression(std::vector<std::unique_ptr<IExpressionASTNode>> elements)
         : elements(std::move(elements))
     {}
 
@@ -76,7 +76,7 @@ namespace Planeted
         return Value(std::move(listValue));
     }
 
-    NotExpression::NotExpression(std::unique_ptr<Expression> operand)
+    NotExpression::NotExpression(std::unique_ptr<IExpressionASTNode> operand)
         : operand(std::move(operand))
     {}
 
@@ -86,7 +86,7 @@ namespace Planeted
         return Value(!runtime.BooleansMod->ToBool(val));
     }
 
-    UnaryExpression::UnaryExpression(TokenTypeEnum op, std::unique_ptr<Expression> operand)
+    UnaryExpression::UnaryExpression(TokenTypeEnum op, std::unique_ptr<IExpressionASTNode> operand)
         : op(op), operand(std::move(operand))
     {}
 
@@ -96,7 +96,7 @@ namespace Planeted
         return runtime.OperatorsMod->UnaryOperator(op, val);
     }
 
-    LogicalBinaryExpression::LogicalBinaryExpression(TokenTypeEnum op, std::unique_ptr<Expression> left, std::unique_ptr<Expression> right)
+    LogicalBinaryExpression::LogicalBinaryExpression(TokenTypeEnum op, std::unique_ptr<IExpressionASTNode> left, std::unique_ptr<IExpressionASTNode> right)
         : op(op), left(std::move(left)), right(std::move(right))
     {}
 
@@ -124,7 +124,7 @@ namespace Planeted
         throw std::runtime_error("undefined binary logical operator: " + TokenTypeToString(this->op));
     }
 
-    BinaryExpression::BinaryExpression(TokenTypeEnum op, std::unique_ptr<Expression> left, std::unique_ptr<Expression> right)
+    BinaryExpression::BinaryExpression(TokenTypeEnum op, std::unique_ptr<IExpressionASTNode> left, std::unique_ptr<IExpressionASTNode> right)
         : op(op), left(std::move(left)), right(std::move(right))
     {}
 
@@ -137,7 +137,7 @@ namespace Planeted
     }
     // Statements:
 
-    AssignmentStatement::AssignmentStatement(std::string name, std::unique_ptr<Expression> expression)
+    AssignmentStatement::AssignmentStatement(std::string name, std::unique_ptr<IExpressionASTNode> expression)
         : name(name), expression(std::move(expression))
     {}
 
@@ -155,7 +155,7 @@ namespace Planeted
         PDSL_RunFile(this->path, runtime);
     }
 
-    ReturnStatement::ReturnStatement(std::unique_ptr<Expression> expression)
+    ReturnStatement::ReturnStatement(std::unique_ptr<IExpressionASTNode> expression)
         : expression(std::move(expression))
     {}
 
@@ -164,7 +164,7 @@ namespace Planeted
         runtime.Result = this->expression->eval(runtime);
     }
 
-    ExpressionStatement::ExpressionStatement(std::unique_ptr<Expression> expression)
+    ExpressionStatement::ExpressionStatement(std::unique_ptr<IExpressionASTNode> expression)
         : expression(std::move(expression))
     {}
 
