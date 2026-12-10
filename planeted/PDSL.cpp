@@ -4,6 +4,7 @@
 
 #include "PDSL_Utils.h"
 #include "PDSL_Parser.h"
+#include "PLNames.h"
 #include "PLTypeUtils.h"
 #include "ListTokenStream.h"
 
@@ -11,25 +12,25 @@ namespace Planeted
 {
     static Value intrinsic_setDebugFlag(PDSL_Runtime &runtime, const std::vector<Value> &args)
     {
-        ExpectArgsCount(args, 1, "setDebugFlag");
+        ExpectArgsCount(args, 1, PLNames::FunctionSetDebugFlag);
         runtime.DebugFlag = args[0].GetBoolValue();
         return Value::Null();
     }
     static Value intrinsic_log(PDSL_Runtime &runtime, const std::vector<Value> &args)
     {
-        ExpectArgsCount(args, 1, "log");
+        ExpectArgsCount(args, 1, PLNames::FunctionLog);
         std::cout << args[0].ToString() << "\n";
         return Value::Null();
     }
     static Value intrinsic_load(PDSL_Runtime &runtime, const std::vector<Value> &args)
     {
-        ExpectArgsCount(args, 1, "load");
+        ExpectArgsCount(args, 1, PLNames::FunctionLoad);
         return PDSL_Load(args[0].ToString(), runtime);
     }
 
     static Value intrinsic_typeof(PDSL_Runtime &runtime, const std::vector<Value> &args)
     {
-        ExpectArgsCount(args, 1, "typeof");
+        ExpectArgsCount(args, 1, PLNames::FunctionTypeof);
         if(args[0].IsNull())
         {
             throw std::runtime_error("argument of typeof cannot be null!");
@@ -54,10 +55,10 @@ namespace Planeted
         this->TuplesMod = std::make_unique<TuplesModule>(*this);
         this->ListsMod = std::make_unique<ListsModule>(*this);
 
-        this->DefineIntrinsicFunction("setDebugFlag", intrinsic_setDebugFlag);
-        this->DefineIntrinsicFunction("log", intrinsic_log);
-        this->DefineIntrinsicFunction("load", intrinsic_load);
-        this->DefineIntrinsicFunction("typeof", intrinsic_typeof);
+        this->DefineIntrinsicFunction(PLNames::FunctionSetDebugFlag, intrinsic_setDebugFlag);
+        this->DefineIntrinsicFunction(PLNames::FunctionLog, intrinsic_log);
+        this->DefineIntrinsicFunction(PLNames::FunctionLoad, intrinsic_load);
+        this->DefineIntrinsicFunction(PLNames::FunctionTypeof, intrinsic_typeof);
 
         this->FieldsMod = std::make_unique<FieldsModule>(*this);
         this->MeshMod = std::make_unique<MeshModule>(*this);

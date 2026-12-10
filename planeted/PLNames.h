@@ -21,6 +21,11 @@ namespace Planeted
         constexpr const char* FunctionGe = "ge";
         constexpr const char* FunctionLe = "le";
 
+        constexpr const char* FunctionSetDebugFlag = "setDebugFlag";
+        constexpr const char* FunctionLog = "log"; // rename; maybe print is better?
+        constexpr const char* FunctionLoad = "load";
+        constexpr const char* FunctionTypeof = "typeof";
+
         constexpr const char* FunctionSetSeed = "setSeed"; // rename to seed
         constexpr const char* FunctionRidge = "ridge";
         constexpr const char* FunctionFBM = "fbm";
