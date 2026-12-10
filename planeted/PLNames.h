@@ -21,9 +21,15 @@ namespace Planeted
         constexpr const char* FunctionGe = "ge";
         constexpr const char* FunctionLe = "le";
 
-        constexpr const char* FunctionSetSeed = "setSeed";
+        constexpr const char* FunctionSetSeed = "setSeed"; // rename to seed?
         constexpr const char* FunctionRidge = "ridge";
         constexpr const char* FunctionFBM = "fbm";
+
+        constexpr const char* FunctionDisplace = "displace";
+        constexpr const char* FunctionSubdivide = "subdivide";
+        constexpr const char* FunctionTessellate = "tessellate";
+        constexpr const char* FunctionProjectToUnitSphere = "projectToUnitSphere"; // rename to normalize?
+        constexpr const char* FunctionCalculateNormals = "calculateNormals";
 
         constexpr const char* FunctionSetNumberOfOctaves = "setNumberOfOctaves";
         constexpr const char* FunctionSetLacunarity = "setLacunarity";
