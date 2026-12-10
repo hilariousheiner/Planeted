@@ -59,7 +59,7 @@ namespace Planeted
 
     IntsModule::IntsModule(PDSL_Runtime &runtime)
     {
-        this->integerTypeInfo = runtime.DefineType("Integer", ValueTypeEnum::Int, nullptr);
+        this->integerTypeInfo = runtime.DefineType(PLNames::TypeInt, ValueTypeEnum::Int, nullptr);
         runtime.DefineFunction(PLNames::FunctionNeg, {this->integerTypeInfo}, builtin_negInt);
         runtime.DefineFunction(PLNames::FunctionAdd, {this->integerTypeInfo, this->integerTypeInfo}, builtin_addInts);
         runtime.DefineFunction(PLNames::FunctionMul, {this->integerTypeInfo, this->integerTypeInfo}, builtin_mulInts);
