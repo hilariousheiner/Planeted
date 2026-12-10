@@ -22,7 +22,7 @@ namespace Planeted
     BooleansModule::BooleansModule(PDSL_Runtime &runtime)
         : runtime(runtime)
     {
-        this->booleanTypeInfo = runtime.DefineType("Boolean", ValueTypeEnum::Bool, nullptr);
+        this->booleanTypeInfo = runtime.DefineType(PLNames::TypeBool, ValueTypeEnum::Bool, nullptr);
 
         runtime.DefineFunction(PLNames::ConstructorBool, {this->booleanTypeInfo}, builtin_bool);
         runtime.DefineFunction(PLNames::FunctionEq, {this->booleanTypeInfo, this->booleanTypeInfo}, builtin_eqBools);
