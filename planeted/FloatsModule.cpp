@@ -36,7 +36,7 @@ namespace Planeted
 
     FloatsModule::FloatsModule(PDSL_Runtime &runtime)
     {
-        this->floatTypeInfo = runtime.DefineType("float", ValueTypeEnum::Bool, nullptr);
+        this->floatTypeInfo = runtime.DefineType(PLNames::TypeFloat, ValueTypeEnum::Bool, nullptr);
 
         runtime.DefineFunction(PLNames::FunctionNeg, {this->floatTypeInfo}, builtin_negFloat);
         runtime.DefineFunction(PLNames::FunctionAdd, {this->floatTypeInfo, this->floatTypeInfo}, builtin_addFloats);
