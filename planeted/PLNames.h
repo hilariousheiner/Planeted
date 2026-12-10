@@ -11,12 +11,27 @@ namespace Planeted
         constexpr const char* FunctionDiv = "div";
         constexpr const char* FunctionNeg = "neg";
 
+        constexpr const char* FunctionAbs = "abs";
+        constexpr const char* FunctionPow = "pow";
+
         constexpr const char* FunctionEq = "eq";
         constexpr const char* FunctionNe = "ne";
         constexpr const char* FunctionGt = "gt";
         constexpr const char* FunctionLt = "lt";
         constexpr const char* FunctionGe = "ge";
         constexpr const char* FunctionLe = "le";
+
+        constexpr const char* FunctionSetSeed = "setSeed";
+        constexpr const char* FunctionRidge = "ridge";
+        constexpr const char* FunctionFBM = "fbm";
+
+        constexpr const char* FunctionSetNumberOfOctaves = "setNumberOfOctaves";
+        constexpr const char* FunctionSetLacunarity = "setLacunarity";
+        constexpr const char* FunctionSetPersistence = "setPersistence";
+        constexpr const char* FunctionSetStartFrequency = "setStartFrequency";
+        constexpr const char* FunctionSetNormalizeFBM = "setNormalizeFBM";
+
+        constexpr const char* FunctionSetWhiteNoiseScale = "setWhiteNoiseScale";
 
         constexpr const char* TypeBool = "bool";
         constexpr const char* TypeFBMParameters = "fbmParameters";
@@ -35,6 +50,22 @@ namespace Planeted
         constexpr const char* TypeWhiteNoise3 = "whiteNoise3";
 
         constexpr const char* ConstructorBool = "bool";
+
+        constexpr const char* ConstructorFBMParameters = "fbmParameters";
+
+        constexpr const char* ConstructorField1 = "field1";
+
+        constexpr const char* ConstructorPerlinNoise1 = "perlinNoise1";
+        constexpr const char* ConstructorPerlinNoise2 = "perlinNoise2";
+        constexpr const char* ConstructorPerlinNoise3 = "perlinNoise3";
+
+        constexpr const char* ConstructorValueNoise1 = "valueNoise1";
+        constexpr const char* ConstructorValueNoise2 = "valueNoise2";
+        constexpr const char* ConstructorValueNoise3 = "valueNoise3";
+
+        constexpr const char* ConstructorWhiteNoise1 = "whiteNoise1";
+        constexpr const char* ConstructorWhiteNoise2 = "whiteNoise2";
+        constexpr const char* ConstructorWhiteNoise3 = "whiteNoise3";
     }
 }
 
