@@ -20,94 +20,115 @@ namespace Planeted
     };
 
     // Expressions:
-    struct IExpressionASTNode
+    class IExpressionASTNode
     {
+    public:
+
         virtual ~IExpressionASTNode() {}
 
         virtual Value eval(PDSL_Runtime &runtime) = 0;
     };
 
-    struct ConstantExpression : IExpressionASTNode
+    class ConstantExpression : public IExpressionASTNode
     {
-        Value value;
+    public:
 
         ConstantExpression(Value value);
-
         Value eval(PDSL_Runtime &runtime) override;
+
+    private:
+        Value value;
     };
 
-    struct VariableExpression : IExpressionASTNode
+    class VariableExpression : public IExpressionASTNode
     {
-        std::string Identifier;
-
+    public:
         VariableExpression(std::string identifier);
 
         Value eval(PDSL_Runtime &runtime) override;
+
+    private:
+        std::string Identifier;
     };
 
-    struct CallExpression : IExpressionASTNode
+    class CallExpression : public IExpressionASTNode
     {
+    public:
         CallExpression(std::string name, std::vector<std::unique_ptr<IExpressionASTNode>> args);
 
         Value eval(PDSL_Runtime &runtime) override;
 
+    private:
         std::string name;
         std::vector<std::unique_ptr<IExpressionASTNode>> args;
     };
 
-    struct TupleExpression : IExpressionASTNode
+    class TupleExpression : public IExpressionASTNode
     {
+    public:
         TupleExpression(std::vector<std::unique_ptr<IExpressionASTNode>> elements);
 
         Value eval(PDSL_Runtime &runtime) override;
 
+    private:
         std::vector<std::unique_ptr<IExpressionASTNode>> elements;
     };
 
-    struct ListExpression : IExpressionASTNode
+    class ListExpression : public IExpressionASTNode
     {
+    public:
         ListExpression(std::vector<std::unique_ptr<IExpressionASTNode>> elements);
 
         Value eval(PDSL_Runtime &runtime) override;
 
+    private:
         std::vector<std::unique_ptr<IExpressionASTNode>> elements;
     };
 
-    struct NotExpression : IExpressionASTNode
+    class NotExpression : public IExpressionASTNode
     {
+    public:
         NotExpression(std::unique_ptr<IExpressionASTNode> operand);
 
         Value eval(PDSL_Runtime &runtime) override;
 
+    private:
         std::unique_ptr<IExpressionASTNode> operand;
     };
-    struct UnaryExpression : IExpressionASTNode
+
+    class UnaryExpression : public IExpressionASTNode
     {
+    public:
         UnaryExpression(TokenTypeEnum op, std::unique_ptr<IExpressionASTNode> operand);
 
         Value eval(PDSL_Runtime &runtime) override;
 
+    private:
         TokenTypeEnum op;
         std::unique_ptr<IExpressionASTNode> operand;
     };
 
-    struct LogicalBinaryExpression : IExpressionASTNode
+    class LogicalBinaryExpression : public IExpressionASTNode
     {
+    public:
         LogicalBinaryExpression(TokenTypeEnum op, std::unique_ptr<IExpressionASTNode> left, std::unique_ptr<IExpressionASTNode> right);
 
         Value eval(PDSL_Runtime &runtime) override;
 
+    private:
         TokenTypeEnum op;
         std::unique_ptr<IExpressionASTNode> left;
         std::unique_ptr<IExpressionASTNode> right;
     };
 
-    struct BinaryExpression : IExpressionASTNode
+    class BinaryExpression : public IExpressionASTNode
     {
+    public:
         BinaryExpression(TokenTypeEnum op, std::unique_ptr<IExpressionASTNode> left, std::unique_ptr<IExpressionASTNode> right);
 
         Value eval(PDSL_Runtime &runtime) override;
 
+    private:
         TokenTypeEnum op;
         std::unique_ptr<IExpressionASTNode> left;
         std::unique_ptr<IExpressionASTNode> right;
