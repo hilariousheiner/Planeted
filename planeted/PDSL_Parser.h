@@ -17,7 +17,7 @@ namespace Planeted
 
     private:
 
-        std::unique_ptr<Statement> parseStatement();
+        std::unique_ptr<StatementASTNode> parseStatement();
 
         std::unique_ptr<ImportStatement> parseImportStatement();
 

@@ -7,7 +7,7 @@
 
 namespace Planeted
 {
-    struct Statement;
+    struct StatementASTNode;
 
     // Planeted Abstract Syntax Tree:
     class PLAST
@@ -16,7 +16,7 @@ namespace Planeted
 
         void Run(PDSL_Runtime &runtime);
 
-        std::vector<std::unique_ptr<Statement>> Statements;
+        std::vector<std::unique_ptr<StatementASTNode>> Statements;
     };
 
     // Expressions:
@@ -135,14 +135,14 @@ namespace Planeted
     };
 
     // Statements:
-    struct Statement
+    struct StatementASTNode
     {
-        virtual ~Statement() {}
+        virtual ~StatementASTNode() {}
 
         virtual void execute(PDSL_Runtime &runtime) = 0;
     };
 
-    struct AssignmentStatement : Statement
+    struct AssignmentStatement : StatementASTNode
     {
         AssignmentStatement(std::string name, std::unique_ptr<IExpressionASTNode> expression);
 
@@ -152,7 +152,7 @@ namespace Planeted
         std::unique_ptr<IExpressionASTNode> expression;
     };
 
-    struct ImportStatement : Statement
+    struct ImportStatement : StatementASTNode
     {
         ImportStatement(std::string path);
 
@@ -161,7 +161,7 @@ namespace Planeted
         std::string path;
     };
 
-    struct ReturnStatement : Statement
+    struct ReturnStatement : StatementASTNode
     {
         ReturnStatement(std::unique_ptr<IExpressionASTNode> expression);
 
@@ -170,7 +170,7 @@ namespace Planeted
         std::unique_ptr<IExpressionASTNode> expression;
     };
 
-    struct ExpressionStatement : Statement
+    struct ExpressionStatement : StatementASTNode
     {
         ExpressionStatement(std::unique_ptr<IExpressionASTNode> expression);
 

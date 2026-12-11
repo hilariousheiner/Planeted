@@ -5,7 +5,7 @@ namespace Planeted
 {
     void PLAST::Run(PDSL_Runtime &runtime)
     {
-        for(const std::unique_ptr<Statement> &stmt : this->Statements)
+        for(const std::unique_ptr<StatementASTNode> &stmt : this->Statements)
         {
             stmt->execute(runtime);
         }

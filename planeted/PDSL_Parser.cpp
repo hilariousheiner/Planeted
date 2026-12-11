@@ -20,9 +20,9 @@ namespace Planeted
         return result;
     }
 
-    std::unique_ptr<Statement> Parser::parseStatement()
+    std::unique_ptr<StatementASTNode> Parser::parseStatement()
     {
-        std::unique_ptr<Statement> result;
+        std::unique_ptr<StatementASTNode> result;
 
         if(this->currentToken.TokenType == TokenTypeEnum::Return)
         {
