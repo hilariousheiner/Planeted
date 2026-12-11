@@ -44,13 +44,13 @@ namespace Planeted
 
         std::unique_ptr<IExpressionASTNode> parsePrimaryExpression();
 
-        std::unique_ptr<ConstantExpression> parseLiteral();
+        std::unique_ptr<IExpressionASTNode> parseLiteral();
 
-        std::unique_ptr<CallExpression> parseCallExpression();
+        std::unique_ptr<IExpressionASTNode> parseCallExpression();
 
         std::unique_ptr<IExpressionASTNode> parseParenthesizedExpression();
 
-        std::unique_ptr<ListExpression> parseListExpression();
+        std::unique_ptr<IExpressionASTNode> parseListExpression();
 
         void advance();
 

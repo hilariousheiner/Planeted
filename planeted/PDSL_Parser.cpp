@@ -245,7 +245,7 @@ namespace Planeted
         return this->parseLiteral();
     }
 
-    std::unique_ptr<ConstantExpression> Parser::parseLiteral()
+    std::unique_ptr<IExpressionASTNode> Parser::parseLiteral()
     {
         Value result;
 
@@ -275,7 +275,7 @@ namespace Planeted
         return std::make_unique<ConstantExpression>(result);
     }
 
-    std::unique_ptr<CallExpression> Parser::parseCallExpression()
+    std::unique_ptr<IExpressionASTNode> Parser::parseCallExpression()
     {
         // identifier
         std::string name = this->expect(TokenTypeEnum::Identifier).Lexeme;
@@ -343,7 +343,7 @@ namespace Planeted
         this->expect(TokenTypeEnum::RParen);
         return first;
     }
-    std::unique_ptr<ListExpression> Parser::parseListExpression()
+    std::unique_ptr<IExpressionASTNode> Parser::parseListExpression()
     {
         // [
         this->expect(TokenTypeEnum::LBrack);
