@@ -48,7 +48,7 @@ namespace Planeted
         Value eval(PDSL_Runtime &runtime) override;
 
     private:
-        std::string Identifier;
+        std::string identifier;
     };
 
     class CallExpression : public IExpressionASTNode

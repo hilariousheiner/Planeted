@@ -23,12 +23,12 @@ namespace Planeted
     }
 
     VariableExpression::VariableExpression(std::string identifier)
-        : Identifier(identifier)
+        : identifier(identifier)
     {}
 
     Value VariableExpression::eval(PDSL_Runtime &runtime)
     {
-        return runtime.GetVariableValue(this->Identifier);
+        return runtime.GetVariableValue(this->identifier);
     }
 
     CallExpression::CallExpression(std::string name, std::vector<std::unique_ptr<IExpressionASTNode>> args)
