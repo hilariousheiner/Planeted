@@ -19,13 +19,13 @@ namespace Planeted
 
         std::unique_ptr<IStatementASTNode> parseStatement();
 
-        std::unique_ptr<ImportStatement> parseImportStatement();
+        std::unique_ptr<IStatementASTNode> parseImportStatement();
 
-        std::unique_ptr<ReturnStatement> parseReturnStatement();
+        std::unique_ptr<IStatementASTNode> parseReturnStatement();
 
-        std::unique_ptr<AssignmentStatement> parseAssignmentStatement();
+        std::unique_ptr<IStatementASTNode> parseAssignmentStatement();
 
-        std::unique_ptr<ExpressionStatement> parseExpressionStatement();
+        std::unique_ptr<IStatementASTNode> parseExpressionStatement();
 
         std::unique_ptr<IExpressionASTNode> parseExpression();
 

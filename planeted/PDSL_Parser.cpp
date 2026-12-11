@@ -50,7 +50,7 @@ namespace Planeted
         return result;
     }
 
-    std::unique_ptr<ImportStatement> Parser::parseImportStatement()
+    std::unique_ptr<IStatementASTNode> Parser::parseImportStatement()
     {
         this->expect(TokenTypeEnum::Import);
 
@@ -59,7 +59,7 @@ namespace Planeted
         return std::make_unique<ImportStatement>(path);
     }
 
-    std::unique_ptr<ReturnStatement> Parser::parseReturnStatement()
+    std::unique_ptr<IStatementASTNode> Parser::parseReturnStatement()
     {
         // return
         this->expect(TokenTypeEnum::Return);
@@ -73,7 +73,7 @@ namespace Planeted
         return std::make_unique<ReturnStatement>(std::move(expression));
     }
 
-    std::unique_ptr<AssignmentStatement> Parser::parseAssignmentStatement()
+    std::unique_ptr<IStatementASTNode> Parser::parseAssignmentStatement()
     {
         // identifier
         std::string name = this->expect(TokenTypeEnum::Identifier).Lexeme;
@@ -90,7 +90,7 @@ namespace Planeted
         return std::make_unique<AssignmentStatement>(name, std::move(expression));
     }
 
-    std::unique_ptr<ExpressionStatement> Parser::parseExpressionStatement()
+    std::unique_ptr<IStatementASTNode> Parser::parseExpressionStatement()
     {
         std::unique_ptr<IExpressionASTNode> expression = this->parseExpression();
 
