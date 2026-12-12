@@ -19,6 +19,8 @@ namespace Planeted
 
         std::unique_ptr<IStatementASTNode> parseStatement();
 
+        std::unique_ptr<IStatementASTNode> parseStatementBlock();
+
         std::unique_ptr<IStatementASTNode> parseImportStatement();
 
         std::unique_ptr<IStatementASTNode> parseReturnStatement();

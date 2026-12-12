@@ -24,29 +24,51 @@ namespace Planeted
     {
         std::unique_ptr<IStatementASTNode> result;
 
-        if(this->currentToken.TokenType == TokenTypeEnum::Return)
+        switch(this->currentToken.TokenType)
         {
+        case TokenTypeEnum::LBrace:
+            result = this->parseStatementBlock();
+            break;
+        case TokenTypeEnum::Return:
             result = this->parseReturnStatement();
-            //ToDo: stop parsing. If not eof => unreachable code detected.
-        }
-        else
-        {
-            if(this->currentToken.TokenType == TokenTypeEnum::Import)
+            break;
+        case TokenTypeEnum::Import:
+            result = this->parseImportStatement();
+            break;
+        case TokenTypeEnum::Equals:
+            result = this->parseAssignmentStatement();
+            break;
+        default:
+            if(this->nextToken.TokenType == TokenTypeEnum::Equals)
             {
-                result = this->parseImportStatement();
+                result = this->parseAssignmentStatement();
             }
             else
             {
-                if(this->nextToken.TokenType == TokenTypeEnum::Equals)
-                {
-                    result = this->parseAssignmentStatement();
-                }
-                else
-                {
-                    result = this->parseExpressionStatement();
-                }
+                result = this->parseExpressionStatement();
             }
+            break;
         }
+        return result;
+    }
+
+    std::unique_ptr<IStatementASTNode> Parser::parseStatementBlock()
+    {
+        std::unique_ptr<StatementBlock> result = std::make_unique<StatementBlock>();
+
+        this->expect(TokenTypeEnum::LBrace);
+
+        while(this->currentToken.TokenType != TokenTypeEnum::RBrace)
+        {
+            if(this->currentToken.TokenType == TokenTypeEnum::End)
+            {
+                throw std::runtime_error("unterminated statement block");
+            }
+            result->Statements.push_back(this->parseStatement());
+        }
+
+        this->expect(TokenTypeEnum::RBrace);
+
         return result;
     }
 
