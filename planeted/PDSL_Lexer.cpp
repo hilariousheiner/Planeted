@@ -15,6 +15,7 @@ namespace Planeted
         {PLNames::KeywordNull, TokenTypeEnum::NullLiteral},
         {PLNames::KeywordImport, TokenTypeEnum::Import},
         {PLNames::KeywordReturn, TokenTypeEnum::Return},
+        {PLNames::KeywordFunc, TokenTypeEnum::Func},
     };
 
     Lexer::Lexer(const std::string &source) :

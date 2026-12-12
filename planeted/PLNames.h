@@ -13,6 +13,7 @@ namespace Planeted
         constexpr const char* KeywordNull = "null";
         constexpr const char* KeywordImport = "import";
         constexpr const char* KeywordReturn = "return";
+        constexpr const char* KeywordFunc = "func";
 
         constexpr const char* FunctionAdd = "add";
         constexpr const char* FunctionSub = "sub";
