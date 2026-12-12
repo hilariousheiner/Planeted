@@ -1,4 +1,5 @@
 #include "PDSL_Lexer.h"
+#include "PLNames.h"
 
 #include <stdexcept>
 
@@ -6,14 +7,14 @@ namespace Planeted
 {
     static const std::unordered_map<std::string, TokenTypeEnum> keywordDict =
     {
-        {"true", TokenTypeEnum::BoolLiteral},
-        {"false", TokenTypeEnum::BoolLiteral},
-        {"or", TokenTypeEnum::Or},
-        {"and", TokenTypeEnum::And},
-        {"not", TokenTypeEnum::Not},
-        {"null", TokenTypeEnum::NullLiteral},
-        {"import", TokenTypeEnum::Import},
-        {"return", TokenTypeEnum::Return},
+        {PLNames::KeywordTrue, TokenTypeEnum::BoolLiteral},
+        {PLNames::KeywordFalse, TokenTypeEnum::BoolLiteral},
+        {PLNames::KeywordOr, TokenTypeEnum::Or},
+        {PLNames::KeywordAnd, TokenTypeEnum::And},
+        {PLNames::KeywordNot, TokenTypeEnum::Not},
+        {PLNames::KeywordNull, TokenTypeEnum::NullLiteral},
+        {PLNames::KeywordImport, TokenTypeEnum::Import},
+        {PLNames::KeywordReturn, TokenTypeEnum::Return},
     };
 
     Lexer::Lexer(const std::string &source) :

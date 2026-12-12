@@ -5,6 +5,15 @@ namespace Planeted
 {
     namespace PLNames
     {
+        constexpr const char* KeywordTrue = "true";
+        constexpr const char* KeywordFalse = "false";
+        constexpr const char* KeywordOr = "or";
+        constexpr const char* KeywordAnd = "and";
+        constexpr const char* KeywordNot = "not";
+        constexpr const char* KeywordNull = "null";
+        constexpr const char* KeywordImport = "import";
+        constexpr const char* KeywordReturn = "return";
+
         constexpr const char* FunctionAdd = "add";
         constexpr const char* FunctionSub = "sub";
         constexpr const char* FunctionMul = "mul";
