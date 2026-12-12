@@ -7,14 +7,22 @@
 
 namespace Planeted
 {
-    class IStatementASTNode;
-
     // Planeted Abstract Syntax Tree:
-    class PLAST
+
+    // Statements:
+    class IStatementASTNode
+    {
+    public:
+        virtual ~IStatementASTNode() {}
+
+        virtual void execute(PDSL_Runtime &runtime) = 0;
+    };
+
+    class StatementBlock : public IStatementASTNode
     {
     public:
 
-        void Run(PDSL_Runtime &runtime);
+        void execute(PDSL_Runtime &runtime) override;
 
         std::vector<std::unique_ptr<IStatementASTNode>> Statements;
     };
@@ -132,15 +140,6 @@ namespace Planeted
         TokenTypeEnum op;
         std::unique_ptr<IExpressionASTNode> left;
         std::unique_ptr<IExpressionASTNode> right;
-    };
-
-    // Statements:
-    class IStatementASTNode
-    {
-    public:
-        virtual ~IStatementASTNode() {}
-
-        virtual void execute(PDSL_Runtime &runtime) = 0;
     };
 
     class AssignmentStatement : public IStatementASTNode

@@ -9,9 +9,9 @@ namespace Planeted
         this->advance();
     }
 
-    PLAST Parser::Parse()
+    StatementBlock Parser::Parse()
     {
-        PLAST result;
+        StatementBlock result;
 
         while(this->currentToken.TokenType != TokenTypeEnum::End)
         {

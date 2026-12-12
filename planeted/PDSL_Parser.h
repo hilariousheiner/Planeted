@@ -13,7 +13,7 @@ namespace Planeted
     public:
         Parser(ITokenStream &tokenStream);
 
-        PLAST Parse();
+        StatementBlock Parse();
 
     private:
 
