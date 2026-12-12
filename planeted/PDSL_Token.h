@@ -32,6 +32,8 @@ namespace Planeted
         RParen,
         LBrack,
         RBrack,
+        LBrace,
+        RBrace,
         Comma,
         Minus,
         Plus,
@@ -112,6 +114,12 @@ namespace Planeted
             break;
         case TokenTypeEnum::RBrack:
             result = "]";
+            break;
+        case TokenTypeEnum::LBrace:
+            result = "{";
+            break;
+        case TokenTypeEnum::RBrace:
+            result = "}";
             break;
         case TokenTypeEnum::Comma:
             result = ",";
