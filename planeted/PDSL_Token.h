@@ -47,8 +47,9 @@ namespace Planeted
         End
     };
 
-    struct Token
+    class Token
     {
+    public:
         TokenTypeEnum TokenType;
         std::string Lexeme;
     };
