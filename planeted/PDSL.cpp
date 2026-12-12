@@ -12,25 +12,25 @@ namespace Planeted
 {
     static Value intrinsic_setDebugFlag(PDSL_Runtime &runtime, const std::vector<Value> &args)
     {
-        ExpectArgsCount(args, 1, PLNames::FunctionSetDebugFlag);
+        PLUtils::ExpectArgsCount(args, 1, PLNames::FunctionSetDebugFlag);
         runtime.DebugFlag = args[0].GetBoolValue();
         return Value::Null();
     }
     static Value intrinsic_log(PDSL_Runtime &runtime, const std::vector<Value> &args)
     {
-        ExpectArgsCount(args, 1, PLNames::FunctionLog);
+        PLUtils::ExpectArgsCount(args, 1, PLNames::FunctionLog);
         std::cout << args[0].ToString() << "\n";
         return Value::Null();
     }
     static Value intrinsic_load(PDSL_Runtime &runtime, const std::vector<Value> &args)
     {
-        ExpectArgsCount(args, 1, PLNames::FunctionLoad);
+        PLUtils::ExpectArgsCount(args, 1, PLNames::FunctionLoad);
         return PDSL_Load(args[0].ToString(), runtime);
     }
 
     static Value intrinsic_typeof(PDSL_Runtime &runtime, const std::vector<Value> &args)
     {
-        ExpectArgsCount(args, 1, PLNames::FunctionTypeof);
+        PLUtils::ExpectArgsCount(args, 1, PLNames::FunctionTypeof);
         if(args[0].IsNull())
         {
             throw std::runtime_error("argument of typeof cannot be null!");
@@ -101,7 +101,7 @@ namespace Planeted
         case ValueTypeEnum::Field:
             {
                 FieldValue fieldValue;
-                if(TryAsField(value, fieldValue))
+                if(PLUtils::TryAsField(value, fieldValue))
                 {
                     result = fieldValue.GetTypeInfo(*this);
                 }

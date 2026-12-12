@@ -8,28 +8,28 @@ namespace Planeted
 {
     static Value builtin_negFloat(PDSL_Runtime &runtime, const std::vector<Value> &args)
     {
-        float operand = GetFloatArg(args, 0, PLNames::FunctionNeg);
+        float operand = PLUtils::GetFloatArg(args, 0, PLNames::FunctionNeg);
 
         return Value(-operand);
     }
     static Value builtin_addFloats(PDSL_Runtime &runtime, const std::vector<Value> &args)
     {
-        float leftOp = GetFloatArg(args, 0, PLNames::FunctionAdd);
-        float rightOp = GetFloatArg(args, 1, PLNames::FunctionAdd);
+        float leftOp = PLUtils::GetFloatArg(args, 0, PLNames::FunctionAdd);
+        float rightOp = PLUtils::GetFloatArg(args, 1, PLNames::FunctionAdd);
 
         return Value(leftOp + rightOp);
     }
     static Value builtin_mulFloats(PDSL_Runtime &runtime, const std::vector<Value> &args)
     {
-        float leftOp = GetFloatArg(args, 0, PLNames::FunctionMul);
-        float rightOp = GetFloatArg(args, 1, PLNames::FunctionMul);
+        float leftOp = PLUtils::GetFloatArg(args, 0, PLNames::FunctionMul);
+        float rightOp = PLUtils::GetFloatArg(args, 1, PLNames::FunctionMul);
 
         return Value(leftOp * rightOp);
     }
 
     static Value builtin_boolFromFloat(PDSL_Runtime &runtime, const std::vector<Value> &args)
     {
-        float op = GetFloatArg(args, 0, PLNames::ConstructorBool);
+        float op = PLUtils::GetFloatArg(args, 0, PLNames::ConstructorBool);
 
         return Value(op != 0.0);
     }

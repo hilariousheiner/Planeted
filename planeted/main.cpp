@@ -55,7 +55,7 @@ int main(int argc, char **argv)
     {
         //Mesh &mesh = *ToMesh(result);
         Mesh mesh;
-        if(TryAsMesh(result, mesh))
+        if(PLUtils::TryAsMesh(result, mesh))
         {
             std::cout << "created mesh: " << mesh.GetName() << " (" << mesh.VertexCount() << " vertices and " << mesh.TriangleCount() << " triangles)\n";
             std::cout << "writing to \"" << outfile << "\n";

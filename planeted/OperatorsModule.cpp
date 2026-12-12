@@ -96,7 +96,7 @@ namespace Planeted
     Value OperatorsModule::fallbackNe(std::vector<Value> args)
     {
         bool eq;
-        if(TryAsBool(this->runtime.CallFunction(PLNames::FunctionEq, args), eq) == false)
+        if(PLUtils::TryAsBool(this->runtime.CallFunction(PLNames::FunctionEq, args), eq) == false)
         {
             throw std::runtime_error("result of == must be a bool");
         }
@@ -106,13 +106,13 @@ namespace Planeted
     Value OperatorsModule::fallbackGe(std::vector<Value> args)
     {
         bool eq;
-        if(TryAsBool(this->runtime.CallFunction(PLNames::FunctionEq, args), eq) == false)
+        if(PLUtils::TryAsBool(this->runtime.CallFunction(PLNames::FunctionEq, args), eq) == false)
         {
             throw std::runtime_error("result of == must be a bool");
         }
 
         bool gt;
-        if(TryAsBool(this->runtime.CallFunction(PLNames::FunctionGt, args), gt) == false)
+        if(PLUtils::TryAsBool(this->runtime.CallFunction(PLNames::FunctionGt, args), gt) == false)
         {
             throw std::runtime_error("result of > must be a bool");
         }
@@ -123,13 +123,13 @@ namespace Planeted
     Value OperatorsModule::fallbackLe(std::vector<Value> args)
     {
         bool eq;
-        if(TryAsBool(this->runtime.CallFunction(PLNames::FunctionEq, args), eq) == false)
+        if(PLUtils::TryAsBool(this->runtime.CallFunction(PLNames::FunctionEq, args), eq) == false)
         {
             throw std::runtime_error("result of == must be a bool");
         }
 
         bool lt;
-        if(TryAsBool(this->runtime.CallFunction(PLNames::FunctionLt, args), lt) == false)
+        if(PLUtils::TryAsBool(this->runtime.CallFunction(PLNames::FunctionLt, args), lt) == false)
         {
             throw std::runtime_error("result of < must be a bool");
         }

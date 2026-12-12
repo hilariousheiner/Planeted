@@ -8,8 +8,8 @@ namespace Planeted
 {
     static Value builtin_savePGM1(PDSL_Runtime &runtime, const std::vector<Value> &args)
     {
-        FieldValue fieldValue = GetFieldArg(args, 0, "savePGM");
-        std::string filename = GetStringArg(args, 1, "savePGM");
+        FieldValue fieldValue = PLUtils::GetFieldArg(args, 0, "savePGM");
+        std::string filename = PLUtils::GetStringArg(args, 1, "savePGM");
         AField1 &field1 = dynamic_cast<AField1&>(fieldValue.Get());
 
         filename = NormalizePath(runtime.OutPath + filename) + ".pgm";
@@ -20,8 +20,8 @@ namespace Planeted
     }
     static Value builtin_savePGM2(PDSL_Runtime &runtime, const std::vector<Value> &args)
     {
-        FieldValue fieldValue = GetFieldArg(args, 0, "savePGM");
-        std::string filename = GetStringArg(args, 1, "savePGM");
+        FieldValue fieldValue = PLUtils::GetFieldArg(args, 0, "savePGM");
+        std::string filename = PLUtils::GetStringArg(args, 1, "savePGM");
         AField2 &field2 = dynamic_cast<AField2&>(fieldValue.Get());
 
         filename = NormalizePath(runtime.OutPath + filename) + ".pgm";
@@ -32,8 +32,8 @@ namespace Planeted
     }
     static Value builtin_savePGM3(PDSL_Runtime &runtime, const std::vector<Value> &args)
     {
-        FieldValue fieldValue = GetFieldArg(args, 0, "savePGM");
-        std::string filename = GetStringArg(args, 1, "savePGM");
+        FieldValue fieldValue = PLUtils::GetFieldArg(args, 0, "savePGM");
+        std::string filename = PLUtils::GetStringArg(args, 1, "savePGM");
         AField3 &field3 = dynamic_cast<AField3&>(fieldValue.Get());
 
         filename = NormalizePath(runtime.OutPath + filename) + ".pgm";

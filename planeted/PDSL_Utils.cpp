@@ -4,317 +4,320 @@
 
 namespace Planeted
 {
-    void ExpectArgsCount(const std::vector<Value> &args, size_t expected, const std::string functionName)
+    namespace PLUtils
     {
-        if(args.size() != expected)
+        void ExpectArgsCount(const std::vector<Value> &args, size_t expected, const std::string functionName)
         {
-            throw std::runtime_error(functionName + " expects " + std::to_string(expected) + " arguments (" + std::to_string(args.size()) + " given).");
-        }
-    }
-
-    int GetIntArg(const std::vector<Value> &args, size_t index, const std::string &functionName)
-    {
-        int result;
-        if(!TryAsInt(args[index], result))
-        {
-            throw std::runtime_error(functionName + ": argument " + std::to_string(index + 1) + " must be an integer.");
-        }
-        return result;
-    }
-
-
-    float GetFloatArg(const std::vector<Value> &args, size_t index, const std::string &functionName)
-    {
-        float result;
-        if(!TryAsFloat(args[index], result))
-        {
-            throw std::runtime_error(functionName + ": argument " + std::to_string(index + 1) + " must be a float.");
-        }
-        return result;
-    }
-
-    std::string GetStringArg(const std::vector<Value> &args, size_t index, const std::string &functionName)
-    {
-        std::string result;
-        if(!TryAsString(args[index], result))
-        {
-            throw std::runtime_error(functionName + ": argument " + std::to_string(index + 1) + " must be a string.");
-        }
-        return result;
-    }
-
-    bool GetBoolArg(const std::vector<Value> &args, size_t index, const std::string &functionName)
-    {
-        bool result;
-        if(!TryAsBool(args[index], result))
-        {
-            throw std::runtime_error(functionName + ": argument " + std::to_string(index + 1) + " must be a bool.");
-        }
-        return result;
-    }
-
-    FieldValue GetFieldArg(const std::vector<Value> &args, size_t index, const std::string &functionName)
-    {
-        FieldValue result;
-        if(!TryAsField(args[index], result))
-        {
-            throw std::runtime_error(functionName + ": argument " + std::to_string(index + 1) + " must be of type Field1.");
-        }
-        return result;
-    }
-
-    FBMParameters GetFBMParametersArg(const std::vector<Value> &args, size_t index, const std::string &functionName)
-    {
-        FBMParameters result;
-        if(!TryAsFBMParameters(args[index], result))
-        {
-            throw std::runtime_error(functionName + ": argument " + std::to_string(index + 1) + " must be fbm parameters.");
-        }
-        return result;
-    }
-
-
-    Mesh GetMeshArg(const std::vector<Value> &args, size_t index, const std::string &functionName)
-    {
-        Mesh result;
-        if(!TryAsMesh(args[index], result))
-        {
-            throw std::runtime_error(functionName + ": argument " + std::to_string(index + 1) + " must be a mesh.");
-        }
-        return result;
-    }
-
-    // Value conversions:
-    bool TryAsInt(const Value &value, int &out)
-    {
-        bool result = false;
-
-        switch(value.GetValueType())
-        {
-        case ValueTypeEnum::Int:
-            out = value.GetIntValue();
-            result = true;
-            break;
-        case ValueTypeEnum::Float:
-            out = static_cast<int>(value.GetFloatValue());
-            result = true;
-            break;
-        default:
-            break;
-        }
-        return result;
-    }
-    bool TryAsFloat(const Value &value, float &out)
-    {
-        bool result = false;
-
-        switch(value.GetValueType())
-        {
-        case ValueTypeEnum::Float:
-            out = value.GetFloatValue();
-            result = true;
-            break;
-        case ValueTypeEnum::Int:
-            out = static_cast<float>(value.GetIntValue());
-            result = true;
-            break;
-        default:
-            break;
-        }
-        return result;
-    }
-
-    bool TryAsString(const Value &value, std::string &out)
-    {
-        bool result = false;
-
-        if(value.GetValueType() == ValueTypeEnum::String)
-        {
-            out = value.GetStringValue();
-            result = true;
-        }
-        return result;
-    }
-
-    bool TryAsBool(const Value &value, bool &out)
-    {
-        bool result = false;
-
-        if(value.GetValueType() == ValueTypeEnum::Bool)
-        {
-            out = value.GetBoolValue();
-            result = true;
-        }
-        return result;
-    }
-
-    bool TryAsVector3(const Value &value, Vector3 &out)
-    {
-        bool result = false;
-
-        if(value.GetValueType() == ValueTypeEnum::Tuple)
-        {
-            if(TupleToVector3(value.GetTupleValue(), out))
+            if(args.size() != expected)
             {
-                result = true;
+                throw std::runtime_error(functionName + " expects " + std::to_string(expected) + " arguments (" + std::to_string(args.size()) + " given).");
             }
         }
-        return result;
-    }
 
-    bool TryAsTriangle(const Value &value, TriangleIndices &out)
-    {
-        bool result = false;
-        if(value.GetValueType() == ValueTypeEnum::Tuple)
+        int GetIntArg(const std::vector<Value> &args, size_t index, const std::string &functionName)
         {
-            if(TupleToTriangle(value.GetTupleValue(), out))
+            int result;
+            if(!TryAsInt(args[index], result))
             {
+                throw std::runtime_error(functionName + ": argument " + std::to_string(index + 1) + " must be an integer.");
+            }
+            return result;
+        }
+
+
+        float GetFloatArg(const std::vector<Value> &args, size_t index, const std::string &functionName)
+        {
+            float result;
+            if(!TryAsFloat(args[index], result))
+            {
+                throw std::runtime_error(functionName + ": argument " + std::to_string(index + 1) + " must be a float.");
+            }
+            return result;
+        }
+
+        std::string GetStringArg(const std::vector<Value> &args, size_t index, const std::string &functionName)
+        {
+            std::string result;
+            if(!TryAsString(args[index], result))
+            {
+                throw std::runtime_error(functionName + ": argument " + std::to_string(index + 1) + " must be a string.");
+            }
+            return result;
+        }
+
+        bool GetBoolArg(const std::vector<Value> &args, size_t index, const std::string &functionName)
+        {
+            bool result;
+            if(!TryAsBool(args[index], result))
+            {
+                throw std::runtime_error(functionName + ": argument " + std::to_string(index + 1) + " must be a bool.");
+            }
+            return result;
+        }
+
+        FieldValue GetFieldArg(const std::vector<Value> &args, size_t index, const std::string &functionName)
+        {
+            FieldValue result;
+            if(!TryAsField(args[index], result))
+            {
+                throw std::runtime_error(functionName + ": argument " + std::to_string(index + 1) + " must be of type Field1.");
+            }
+            return result;
+        }
+
+        FBMParameters GetFBMParametersArg(const std::vector<Value> &args, size_t index, const std::string &functionName)
+        {
+            FBMParameters result;
+            if(!TryAsFBMParameters(args[index], result))
+            {
+                throw std::runtime_error(functionName + ": argument " + std::to_string(index + 1) + " must be fbm parameters.");
+            }
+            return result;
+        }
+
+
+        Mesh GetMeshArg(const std::vector<Value> &args, size_t index, const std::string &functionName)
+        {
+            Mesh result;
+            if(!TryAsMesh(args[index], result))
+            {
+                throw std::runtime_error(functionName + ": argument " + std::to_string(index + 1) + " must be a mesh.");
+            }
+            return result;
+        }
+
+        // Value conversions:
+        bool TryAsInt(const Value &value, int &out)
+        {
+            bool result = false;
+
+            switch(value.GetValueType())
+            {
+            case ValueTypeEnum::Int:
+                out = value.GetIntValue();
+                result = true;
+                break;
+            case ValueTypeEnum::Float:
+                out = static_cast<int>(value.GetFloatValue());
+                result = true;
+                break;
+            default:
+                break;
+            }
+            return result;
+        }
+        bool TryAsFloat(const Value &value, float &out)
+        {
+            bool result = false;
+
+            switch(value.GetValueType())
+            {
+            case ValueTypeEnum::Float:
+                out = value.GetFloatValue();
+                result = true;
+                break;
+            case ValueTypeEnum::Int:
+                out = static_cast<float>(value.GetIntValue());
+                result = true;
+                break;
+            default:
+                break;
+            }
+            return result;
+        }
+
+        bool TryAsString(const Value &value, std::string &out)
+        {
+            bool result = false;
+
+            if(value.GetValueType() == ValueTypeEnum::String)
+            {
+                out = value.GetStringValue();
                 result = true;
             }
+            return result;
         }
-        return result;
-    }
 
-    bool TryAsMesh(const Value &value, Mesh &out)
-    {
-        bool result = false;
-        if(value.GetValueType() == ValueTypeEnum::Mesh)
+        bool TryAsBool(const Value &value, bool &out)
         {
-            out = value.GetMeshValue(); // intentional copy
-            result = true;
+            bool result = false;
+
+            if(value.GetValueType() == ValueTypeEnum::Bool)
+            {
+                out = value.GetBoolValue();
+                result = true;
+            }
+            return result;
         }
-        else
+
+        bool TryAsVector3(const Value &value, Vector3 &out)
         {
+            bool result = false;
+
             if(value.GetValueType() == ValueTypeEnum::Tuple)
             {
-                if(TupleToMesh(value.GetTupleValue(), out) == true)
+                if(TupleToVector3(value.GetTupleValue(), out))
                 {
                     result = true;
                 }
             }
+            return result;
         }
-        return result;
-    }
 
-    bool TryAsField(const Value &value, FieldValue &out)
-    {
-        bool result = false;
-
-        if(value.GetValueType() == ValueTypeEnum::Field)
+        bool TryAsTriangle(const Value &value, TriangleIndices &out)
         {
-            out = value.GetFieldValue();
-            result = true;
-        }
-        return result;
-    }
-
-    bool TryAsFBMParameters(const Value &value, FBMParameters &out)
-    {
-        bool result = false;
-
-        if(value.GetValueType() == ValueTypeEnum::FBMParameters)
-        {
-            out = value.GetFBMParametersValue();
-            result = true;
-        }
-        return result;
-    }
-
-    bool TupleToMesh(const Tuple &t, Mesh &out)
-    {
-        if(t.elements.size() == 2)
-        {
-            if(t.elements[0].GetValueType() == ValueTypeEnum::List && t.elements[1].GetValueType() == ValueTypeEnum::List)
+            bool result = false;
+            if(value.GetValueType() == ValueTypeEnum::Tuple)
             {
-                const List &vertexList = t.elements[0].GetListValue();
-                const List &triangleList = t.elements[1].GetListValue();
-
-                Mesh mesh;
-
-                for(const Value &v : vertexList.elements)
+                if(TupleToTriangle(value.GetTupleValue(), out))
                 {
-                    Vector3 vertex;
-                    if(TryAsVector3(v, vertex))
-                    {
-                        mesh.AddVertex(vertex.X, vertex.Y, vertex.Z);
-                    }
-                    else
-                    {
-                        // ToDo: error message
-                        return false;
-                    }
+                    result = true;
                 }
-                for(const Value &val : triangleList.elements)
-                {
-                    TriangleIndices triangle;
-                    if(TryAsTriangle(val, triangle))
-                    {
-                        mesh.AddTriangle(triangle.V0, triangle.V1, triangle.V2);
-                    }
-                    else
-                    {
-                        // ToDo: error message
-                        return false;
-                    }
-                }
-                out = mesh;
-                return true;
             }
+            return result;
         }
-        // ToDo: error message: Mesh literal must be pair of lists
-        return false;
-    }
 
-    bool TupleToVector3(const Tuple &t, Vector3 &out)
-    {
-        bool result = false;
-        if(t.elements.size() == 3)
+        bool TryAsMesh(const Value &value, Mesh &out)
         {
-            float x, y, z;
-            if(TryAsFloat(t.elements[0], x) && TryAsFloat(t.elements[1], y) && TryAsFloat(t.elements[2], z))
+            bool result = false;
+            if(value.GetValueType() == ValueTypeEnum::Mesh)
             {
-                out = Vector3{x,y,z};
+                out = value.GetMeshValue(); // intentional copy
                 result = true;
             }
-        }
-        return result;
-    }
-    bool TupleToTriangle(const Tuple &t, TriangleIndices &out)
-    {
-        bool result = false;
-        if(t.elements.size() == 3)
-        {
-            int v0, v1, v2;
-            if(TryAsInt(t.elements[0], v0) && TryAsInt(t.elements[1], v1) && TryAsInt(t.elements[2], v2))
+            else
             {
-                out = TriangleIndices
+                if(value.GetValueType() == ValueTypeEnum::Tuple)
                 {
-                    static_cast<size_t>(v0),
-                    static_cast<size_t>(v1),
-                    static_cast<size_t>(v2)
-                };
+                    if(TupleToMesh(value.GetTupleValue(), out) == true)
+                    {
+                        result = true;
+                    }
+                }
+            }
+            return result;
+        }
+
+        bool TryAsField(const Value &value, FieldValue &out)
+        {
+            bool result = false;
+
+            if(value.GetValueType() == ValueTypeEnum::Field)
+            {
+                out = value.GetFieldValue();
                 result = true;
             }
+            return result;
         }
-        return result;
-    }
 
-    // Noise:
-    void SetSeed(ISeedable &seedable, const Value &value)
-    {
-        if(value.GetValueType() == ValueTypeEnum::Int)
+        bool TryAsFBMParameters(const Value &value, FBMParameters &out)
         {
-            int seed = value.GetIntValue();
-            seedable.SetSeed(seed);
+            bool result = false;
+
+            if(value.GetValueType() == ValueTypeEnum::FBMParameters)
+            {
+                out = value.GetFBMParametersValue();
+                result = true;
+            }
+            return result;
         }
-        else if(value.GetValueType() == ValueTypeEnum::String)
+
+        bool TupleToMesh(const Tuple &t, Mesh &out)
         {
-            std::string seed = value.GetStringValue();
-            seedable.SetSeed(seed);
+            if(t.elements.size() == 2)
+            {
+                if(t.elements[0].GetValueType() == ValueTypeEnum::List && t.elements[1].GetValueType() == ValueTypeEnum::List)
+                {
+                    const List &vertexList = t.elements[0].GetListValue();
+                    const List &triangleList = t.elements[1].GetListValue();
+
+                    Mesh mesh;
+
+                    for(const Value &v : vertexList.elements)
+                    {
+                        Vector3 vertex;
+                        if(TryAsVector3(v, vertex))
+                        {
+                            mesh.AddVertex(vertex.X, vertex.Y, vertex.Z);
+                        }
+                        else
+                        {
+                            // ToDo: error message
+                            return false;
+                        }
+                    }
+                    for(const Value &val : triangleList.elements)
+                    {
+                        TriangleIndices triangle;
+                        if(TryAsTriangle(val, triangle))
+                        {
+                            mesh.AddTriangle(triangle.V0, triangle.V1, triangle.V2);
+                        }
+                        else
+                        {
+                            // ToDo: error message
+                            return false;
+                        }
+                    }
+                    out = mesh;
+                    return true;
+                }
+            }
+            // ToDo: error message: Mesh literal must be pair of lists
+            return false;
         }
-        else
+
+        bool TupleToVector3(const Tuple &t, Vector3 &out)
         {
-            throw std::runtime_error("seed must be an integer or a string.");
+            bool result = false;
+            if(t.elements.size() == 3)
+            {
+                float x, y, z;
+                if(TryAsFloat(t.elements[0], x) && TryAsFloat(t.elements[1], y) && TryAsFloat(t.elements[2], z))
+                {
+                    out = Vector3{x,y,z};
+                    result = true;
+                }
+            }
+            return result;
+        }
+        bool TupleToTriangle(const Tuple &t, TriangleIndices &out)
+        {
+            bool result = false;
+            if(t.elements.size() == 3)
+            {
+                int v0, v1, v2;
+                if(TryAsInt(t.elements[0], v0) && TryAsInt(t.elements[1], v1) && TryAsInt(t.elements[2], v2))
+                {
+                    out = TriangleIndices
+                    {
+                        static_cast<size_t>(v0),
+                        static_cast<size_t>(v1),
+                        static_cast<size_t>(v2)
+                    };
+                    result = true;
+                }
+            }
+            return result;
+        }
+
+        // Noise:
+        void SetSeed(ISeedable &seedable, const Value &value)
+        {
+            if(value.GetValueType() == ValueTypeEnum::Int)
+            {
+                int seed = value.GetIntValue();
+                seedable.SetSeed(seed);
+            }
+            else if(value.GetValueType() == ValueTypeEnum::String)
+            {
+                std::string seed = value.GetStringValue();
+                seedable.SetSeed(seed);
+            }
+            else
+            {
+                throw std::runtime_error("seed must be an integer or a string.");
+            }
         }
     }
 }

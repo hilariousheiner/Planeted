@@ -7,8 +7,8 @@ namespace Planeted
 {
     static Value builtin_subdivide(PDSL_Runtime &runtime, const std::vector<Value> &args)
     {
-        Mesh m = GetMeshArg(args, 0, PLNames::FunctionSubdivide);
-        int d = GetIntArg(args, 1, PLNames::FunctionSubdivide);
+        Mesh m = PLUtils::GetMeshArg(args, 0, PLNames::FunctionSubdivide);
+        int d = PLUtils::GetIntArg(args, 1, PLNames::FunctionSubdivide);
 
         m.Subdivide(d);
 
@@ -17,12 +17,12 @@ namespace Planeted
     static Value builtin_subdivideTuple(PDSL_Runtime &runtime, const std::vector<Value> &args)
     {
         Mesh m;
-        if(TupleToMesh(args[0].GetTupleValue(), m) == false)
+        if(PLUtils::TupleToMesh(args[0].GetTupleValue(), m) == false)
         {
             throw std::runtime_error("subdivide: argument 1 must be a mesh.");
         }
 
-        int d = GetIntArg(args, 1, PLNames::FunctionSubdivide);
+        int d = PLUtils::GetIntArg(args, 1, PLNames::FunctionSubdivide);
 
         m.Subdivide(d);
 
@@ -30,7 +30,7 @@ namespace Planeted
     }
     static Value builtin_tessellate(PDSL_Runtime &runtime, const std::vector<Value> &args)
     {
-        Mesh m = GetMeshArg(args, 0, PLNames::FunctionTessellate);
+        Mesh m = PLUtils::GetMeshArg(args, 0, PLNames::FunctionTessellate);
         int n = args[1].GetIntValue();
 
         m.Tessellate(n);
@@ -39,14 +39,14 @@ namespace Planeted
     }
     static Value builtin_projectToUnitSphere(PDSL_Runtime &runtime, const std::vector<Value> &args)
     {
-        Mesh m = GetMeshArg(args, 0, PLNames::FunctionProjectToUnitSphere);
+        Mesh m = PLUtils::GetMeshArg(args, 0, PLNames::FunctionProjectToUnitSphere);
         m.ProjectToUnitSphere();
 
         return Value(m);
     }
     static Value builtin_calculateNormals(PDSL_Runtime &runtime, const std::vector<Value> &args)
     {
-        Mesh m = GetMeshArg(args, 0, PLNames::FunctionCalculateNormals);
+        Mesh m = PLUtils::GetMeshArg(args, 0, PLNames::FunctionCalculateNormals);
         m.CalculateNormals();
 
         return Value(m);
@@ -61,9 +61,9 @@ namespace Planeted
     }
     static Value builtin_displaceNormal(PDSL_Runtime &runtime, const std::vector<Value> &args)
     {
-        Mesh m = GetMeshArg(args, 0, PLNames::FunctionDisplace);
-        FieldValue fieldValue = GetFieldArg(args, 1, PLNames::FunctionDisplace);
-        float a = GetFloatArg(args, 2, PLNames::FunctionDisplace);
+        Mesh m = PLUtils::GetMeshArg(args, 0, PLNames::FunctionDisplace);
+        FieldValue fieldValue = PLUtils::GetFieldArg(args, 1, PLNames::FunctionDisplace);
+        float a = PLUtils::GetFloatArg(args, 2, PLNames::FunctionDisplace);
 
         AField3 &field3 = dynamic_cast<AField3&>(fieldValue.Get());
 

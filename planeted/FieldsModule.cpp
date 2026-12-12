@@ -14,8 +14,8 @@ namespace Planeted
 {
     static Value builtin_setSeedFromInteger(PDSL_Runtime &runtime, const std::vector<Value> &args)
     {
-        FieldValue fieldValue = GetFieldArg(args, 0, PLNames::FunctionSetSeed); // note: this performs checks that are now redundant; replace by something else.
-        int seed = GetIntArg(args, 1, PLNames::FunctionSetSeed); // note: this performs checks that are now redundant; replace by something else.
+        FieldValue fieldValue = PLUtils::GetFieldArg(args, 0, PLNames::FunctionSetSeed); // note: this performs checks that are now redundant; replace by something else.
+        int seed = PLUtils::GetIntArg(args, 1, PLNames::FunctionSetSeed); // note: this performs checks that are now redundant; replace by something else.
 
         fieldValue.Get().SetSeed(seed);
 
@@ -23,8 +23,8 @@ namespace Planeted
     }
     static Value builtin_setSeedFromString(PDSL_Runtime &runtime, const std::vector<Value> &args)
     {
-        FieldValue fieldValue = GetFieldArg(args, 0, PLNames::FunctionSetSeed); // note: this performs checks that are now redundant; replace by something else.
-        std::string seed = GetStringArg(args, 1, PLNames::FunctionSetSeed); // note: this performs checks that are now redundant; replace by something else.
+        FieldValue fieldValue = PLUtils::GetFieldArg(args, 0, PLNames::FunctionSetSeed); // note: this performs checks that are now redundant; replace by something else.
+        std::string seed = PLUtils::GetStringArg(args, 1, PLNames::FunctionSetSeed); // note: this performs checks that are now redundant; replace by something else.
 
         fieldValue.Get().SetSeed(seed);
 
@@ -41,7 +41,7 @@ namespace Planeted
     {
         FieldValue fieldValue(std::make_unique<PerlinNoise1>());
 
-        std::string seed = GetStringArg(args, 0, PLNames::ConstructorPerlinNoise1); // note: this performs checks that are now redundant; replace by something else.
+        std::string seed = PLUtils::GetStringArg(args, 0, PLNames::ConstructorPerlinNoise1); // note: this performs checks that are now redundant; replace by something else.
 
         fieldValue.Get().SetSeed(seed);
 
@@ -51,7 +51,7 @@ namespace Planeted
     {
         FieldValue fieldValue(std::make_unique<PerlinNoise1>());
 
-        int seed = GetIntArg(args, 0, PLNames::ConstructorPerlinNoise1); // note: this performs checks that are now redundant; replace by something else.
+        int seed = PLUtils::GetIntArg(args, 0, PLNames::ConstructorPerlinNoise1); // note: this performs checks that are now redundant; replace by something else.
 
         fieldValue.Get().SetSeed(seed);
 
@@ -70,7 +70,7 @@ namespace Planeted
     {
         FieldValue fieldValue(std::make_unique<PerlinNoise2>());
 
-        std::string seed = GetStringArg(args, 0, PLNames::ConstructorPerlinNoise2); // note: this performs checks that are now redundant; replace by something else.
+        std::string seed = PLUtils::GetStringArg(args, 0, PLNames::ConstructorPerlinNoise2); // note: this performs checks that are now redundant; replace by something else.
 
         fieldValue.Get().SetSeed(seed);
 
@@ -80,7 +80,7 @@ namespace Planeted
     {
         FieldValue fieldValue(std::make_unique<PerlinNoise1>());
 
-        int seed = GetIntArg(args, 0, PLNames::ConstructorPerlinNoise2); // note: this performs checks that are now redundant; replace by something else.
+        int seed = PLUtils::GetIntArg(args, 0, PLNames::ConstructorPerlinNoise2); // note: this performs checks that are now redundant; replace by something else.
 
         fieldValue.Get().SetSeed(seed);
 
@@ -99,7 +99,7 @@ namespace Planeted
     {
         FieldValue fieldValue(std::make_unique<PerlinNoise3>());
 
-        std::string seed = GetStringArg(args, 0, PLNames::ConstructorPerlinNoise3); // note: this performs checks that are now redundant; replace by something else.
+        std::string seed = PLUtils::GetStringArg(args, 0, PLNames::ConstructorPerlinNoise3); // note: this performs checks that are now redundant; replace by something else.
 
         fieldValue.Get().SetSeed(seed);
 
@@ -109,7 +109,7 @@ namespace Planeted
     {
         FieldValue fieldValue(std::make_unique<PerlinNoise3>());
 
-        int seed = GetIntArg(args, 0, PLNames::ConstructorPerlinNoise3); // note: this performs checks that are now redundant; replace by something else.
+        int seed = PLUtils::GetIntArg(args, 0, PLNames::ConstructorPerlinNoise3); // note: this performs checks that are now redundant; replace by something else.
 
         fieldValue.Get().SetSeed(seed);
 
@@ -128,7 +128,7 @@ namespace Planeted
     {
         FieldValue fieldValue(std::make_unique<WhiteNoise1>());
 
-        std::string seed = GetStringArg(args, 0, PLNames::ConstructorWhiteNoise1); // note: this performs checks that are now redundant; replace by something else.
+        std::string seed = PLUtils::GetStringArg(args, 0, PLNames::ConstructorWhiteNoise1); // note: this performs checks that are now redundant; replace by something else.
 
         fieldValue.Get().SetSeed(seed);
 
@@ -138,7 +138,7 @@ namespace Planeted
     {
         FieldValue fieldValue(std::make_unique<WhiteNoise1>());
 
-        int seed = GetIntArg(args, 0, PLNames::ConstructorWhiteNoise1); // note: this performs checks that are now redundant; replace by something else.
+        int seed = PLUtils::GetIntArg(args, 0, PLNames::ConstructorWhiteNoise1); // note: this performs checks that are now redundant; replace by something else.
 
         fieldValue.Get().SetSeed(seed);
 
@@ -147,10 +147,10 @@ namespace Planeted
 
     static Value builtin_setWhiteNoise1Scale(PDSL_Runtime &runtime, const std::vector<Value> &args)
     {
-        FieldValue fieldValue = GetFieldArg(args, 0, PLNames::FunctionSetWhiteNoiseScale);
+        FieldValue fieldValue = PLUtils::GetFieldArg(args, 0, PLNames::FunctionSetWhiteNoiseScale);
 
         WhiteNoise1 &wNoise1 = dynamic_cast<WhiteNoise1&>(fieldValue.Get());
-        wNoise1.SetWhiteNoiseScale(GetFloatArg(args, 1, PLNames::FunctionSetWhiteNoiseScale));
+        wNoise1.SetWhiteNoiseScale(PLUtils::GetFloatArg(args, 1, PLNames::FunctionSetWhiteNoiseScale));
 
         return Value(FieldValue(wNoise1.Clone()));
     }
@@ -167,7 +167,7 @@ namespace Planeted
     {
         FieldValue fieldValue(std::make_unique<WhiteNoise2>());
 
-        std::string seed = GetStringArg(args, 0, PLNames::ConstructorWhiteNoise2); // note: this performs checks that are now redundant; replace by something else.
+        std::string seed = PLUtils::GetStringArg(args, 0, PLNames::ConstructorWhiteNoise2); // note: this performs checks that are now redundant; replace by something else.
 
         fieldValue.Get().SetSeed(seed);
 
@@ -177,7 +177,7 @@ namespace Planeted
     {
         FieldValue fieldValue(std::make_unique<WhiteNoise2>());
 
-        int seed = GetIntArg(args, 0, PLNames::ConstructorWhiteNoise2); // note: this performs checks that are now redundant; replace by something else.
+        int seed = PLUtils::GetIntArg(args, 0, PLNames::ConstructorWhiteNoise2); // note: this performs checks that are now redundant; replace by something else.
 
         fieldValue.Get().SetSeed(seed);
 
@@ -186,10 +186,10 @@ namespace Planeted
 
     static Value builtin_setWhiteNoise2Scale(PDSL_Runtime &runtime, const std::vector<Value> &args)
     {
-        FieldValue fieldValue = GetFieldArg(args, 0, PLNames::FunctionSetWhiteNoiseScale);
+        FieldValue fieldValue = PLUtils::GetFieldArg(args, 0, PLNames::FunctionSetWhiteNoiseScale);
 
         WhiteNoise2 &wNoise2 = dynamic_cast<WhiteNoise2&>(fieldValue.Get());
-        wNoise2.SetWhiteNoiseScale(GetFloatArg(args, 1, PLNames::FunctionSetWhiteNoiseScale));
+        wNoise2.SetWhiteNoiseScale(PLUtils::GetFloatArg(args, 1, PLNames::FunctionSetWhiteNoiseScale));
 
         return Value(FieldValue(wNoise2.Clone()));
     }
@@ -206,7 +206,7 @@ namespace Planeted
     {
         FieldValue fieldValue(std::make_unique<WhiteNoise3>());
 
-        std::string seed = GetStringArg(args, 0, PLNames::ConstructorWhiteNoise3); // note: this performs checks that are now redundant; replace by something else.
+        std::string seed = PLUtils::GetStringArg(args, 0, PLNames::ConstructorWhiteNoise3); // note: this performs checks that are now redundant; replace by something else.
 
         fieldValue.Get().SetSeed(seed);
 
@@ -216,7 +216,7 @@ namespace Planeted
     {
         FieldValue fieldValue(std::make_unique<WhiteNoise3>());
 
-        int seed = GetIntArg(args, 0, PLNames::ConstructorWhiteNoise3); // note: this performs checks that are now redundant; replace by something else.
+        int seed = PLUtils::GetIntArg(args, 0, PLNames::ConstructorWhiteNoise3); // note: this performs checks that are now redundant; replace by something else.
 
         fieldValue.Get().SetSeed(seed);
 
@@ -225,10 +225,10 @@ namespace Planeted
 
     static Value builtin_setWhiteNoise3Scale(PDSL_Runtime &runtime, const std::vector<Value> &args)
     {
-        FieldValue fieldValue = GetFieldArg(args, 0, PLNames::FunctionSetWhiteNoiseScale);
+        FieldValue fieldValue = PLUtils::GetFieldArg(args, 0, PLNames::FunctionSetWhiteNoiseScale);
 
         WhiteNoise3 &wNoise3 = dynamic_cast<WhiteNoise3&>(fieldValue.Get());
-        wNoise3.SetWhiteNoiseScale(GetFloatArg(args, 1, PLNames::FunctionSetWhiteNoiseScale));
+        wNoise3.SetWhiteNoiseScale(PLUtils::GetFloatArg(args, 1, PLNames::FunctionSetWhiteNoiseScale));
 
         return Value(FieldValue(wNoise3.Clone()));
     }
@@ -245,7 +245,7 @@ namespace Planeted
     {
         FieldValue fieldValue(std::make_unique<ValueNoise1>());
 
-        std::string seed = GetStringArg(args, 0, PLNames::ConstructorValueNoise1); // note: this performs checks that are now redundant; replace by something else.
+        std::string seed = PLUtils::GetStringArg(args, 0, PLNames::ConstructorValueNoise1); // note: this performs checks that are now redundant; replace by something else.
 
         fieldValue.Get().SetSeed(seed);
 
@@ -255,7 +255,7 @@ namespace Planeted
     {
         FieldValue fieldValue(std::make_unique<ValueNoise1>());
 
-        int seed = GetIntArg(args, 0, PLNames::ConstructorValueNoise1); // note: this performs checks that are now redundant; replace by something else.
+        int seed = PLUtils::GetIntArg(args, 0, PLNames::ConstructorValueNoise1); // note: this performs checks that are now redundant; replace by something else.
 
         fieldValue.Get().SetSeed(seed);
 
@@ -272,7 +272,7 @@ namespace Planeted
     {
         FieldValue fieldValue(std::make_unique<ValueNoise2>());
 
-        std::string seed = GetStringArg(args, 0, PLNames::ConstructorValueNoise2); // note: this performs checks that are now redundant; replace by something else.
+        std::string seed = PLUtils::GetStringArg(args, 0, PLNames::ConstructorValueNoise2); // note: this performs checks that are now redundant; replace by something else.
 
         fieldValue.Get().SetSeed(seed);
 
@@ -282,7 +282,7 @@ namespace Planeted
     {
         FieldValue fieldValue(std::make_unique<ValueNoise2>());
 
-        int seed = GetIntArg(args, 0, PLNames::ConstructorValueNoise2); // note: this performs checks that are now redundant; replace by something else.
+        int seed = PLUtils::GetIntArg(args, 0, PLNames::ConstructorValueNoise2); // note: this performs checks that are now redundant; replace by something else.
 
         fieldValue.Get().SetSeed(seed);
 
@@ -299,7 +299,7 @@ namespace Planeted
     {
         FieldValue fieldValue(std::make_unique<ValueNoise3>());
 
-        std::string seed = GetStringArg(args, 0, PLNames::ConstructorValueNoise3); // note: this performs checks that are now redundant; replace by something else.
+        std::string seed = PLUtils::GetStringArg(args, 0, PLNames::ConstructorValueNoise3); // note: this performs checks that are now redundant; replace by something else.
 
         fieldValue.Get().SetSeed(seed);
 
@@ -309,7 +309,7 @@ namespace Planeted
     {
         FieldValue fieldValue(std::make_unique<ValueNoise3>());
 
-        int seed = GetIntArg(args, 0, PLNames::ConstructorValueNoise3); // note: this performs checks that are now redundant; replace by something else.
+        int seed = PLUtils::GetIntArg(args, 0, PLNames::ConstructorValueNoise3); // note: this performs checks that are now redundant; replace by something else.
 
         fieldValue.Get().SetSeed(seed);
 
@@ -319,7 +319,7 @@ namespace Planeted
     //--------------------------------------------
     static Value builtin_field1(PDSL_Runtime &runtime, const std::vector<Value> &args)
     {
-        float constant = GetFloatArg(args, 0, PLNames::ConstructorField1);
+        float constant = PLUtils::GetFloatArg(args, 0, PLNames::ConstructorField1);
 
         FieldValue fieldValue(std::make_unique<ConstantField1>(constant));
 
@@ -336,36 +336,36 @@ namespace Planeted
     }
     static Value builtin_setNumberOfOctaves(PDSL_Runtime &runtime, const std::vector<Value> &args)
     {
-        FBMParameters parametersValue = GetFBMParametersArg(args, 0, PLNames::FunctionSetNumberOfOctaves);
-        parametersValue.NumberOfOctaves = GetIntArg(args, 1, PLNames::FunctionSetNumberOfOctaves);
+        FBMParameters parametersValue = PLUtils::GetFBMParametersArg(args, 0, PLNames::FunctionSetNumberOfOctaves);
+        parametersValue.NumberOfOctaves = PLUtils::GetIntArg(args, 1, PLNames::FunctionSetNumberOfOctaves);
 
         return Value(parametersValue);
     }
     static Value builtin_setLacunarity(PDSL_Runtime &runtime, const std::vector<Value> &args)
     {
-        FBMParameters parametersValue = GetFBMParametersArg(args, 0, PLNames::FunctionSetLacunarity);
-        parametersValue.Lacunarity = GetFloatArg(args, 1, PLNames::FunctionSetLacunarity);
+        FBMParameters parametersValue = PLUtils::GetFBMParametersArg(args, 0, PLNames::FunctionSetLacunarity);
+        parametersValue.Lacunarity = PLUtils::GetFloatArg(args, 1, PLNames::FunctionSetLacunarity);
 
         return Value(parametersValue);
     }
     static Value builtin_setPersistence(PDSL_Runtime &runtime, const std::vector<Value> &args)
     {
-        FBMParameters parametersValue = GetFBMParametersArg(args, 0, PLNames::FunctionSetPersistence);
-        parametersValue.Persistence = GetFloatArg(args, 1, PLNames::FunctionSetPersistence);
+        FBMParameters parametersValue = PLUtils::GetFBMParametersArg(args, 0, PLNames::FunctionSetPersistence);
+        parametersValue.Persistence = PLUtils::GetFloatArg(args, 1, PLNames::FunctionSetPersistence);
 
         return Value(parametersValue);
     }
     static Value builtin_setStartFrequency(PDSL_Runtime &runtime, const std::vector<Value> &args)
     {
-        FBMParameters parametersValue = GetFBMParametersArg(args, 0, PLNames::FunctionSetStartFrequency);
-        parametersValue.StartFrequency = GetFloatArg(args, 1, PLNames::FunctionSetStartFrequency);
+        FBMParameters parametersValue = PLUtils::GetFBMParametersArg(args, 0, PLNames::FunctionSetStartFrequency);
+        parametersValue.StartFrequency = PLUtils::GetFloatArg(args, 1, PLNames::FunctionSetStartFrequency);
 
         return Value(parametersValue);
     }
     static Value builtin_setNormalizeFBM(PDSL_Runtime &runtime, const std::vector<Value> &args)
     {
-        FBMParameters parametersValue = GetFBMParametersArg(args, 0, PLNames::FunctionSetNormalizeFBM);
-        parametersValue.Normalize = GetBoolArg(args, 1, PLNames::FunctionSetNormalizeFBM);
+        FBMParameters parametersValue = PLUtils::GetFBMParametersArg(args, 0, PLNames::FunctionSetNormalizeFBM);
+        parametersValue.Normalize = PLUtils::GetBoolArg(args, 1, PLNames::FunctionSetNormalizeFBM);
 
         return Value(parametersValue);
     }
@@ -374,30 +374,30 @@ namespace Planeted
 
     static Value builtin_fbmField1(PDSL_Runtime &runtime, const std::vector<Value> &args)
     {
-        FieldValue fieldValue = GetFieldArg(args, 0, PLNames::FunctionFBM);
+        FieldValue fieldValue = PLUtils::GetFieldArg(args, 0, PLNames::FunctionFBM);
         AField1 &field1 = dynamic_cast<AField1&>(fieldValue.Get());
 
-        FBMParameters parametersValue = GetFBMParametersArg(args, 1, PLNames::FunctionFBM);
+        FBMParameters parametersValue = PLUtils::GetFBMParametersArg(args, 1, PLNames::FunctionFBM);
 
         FieldValue fbmFieldValue(FBMFieldModifier1(field1.Clone1(), parametersValue).Clone());
         return Value(fbmFieldValue);
     }
     static Value builtin_fbmField2(PDSL_Runtime &runtime, const std::vector<Value> &args)
     {
-        FieldValue fieldValue = GetFieldArg(args, 0, PLNames::FunctionFBM);
+        FieldValue fieldValue = PLUtils::GetFieldArg(args, 0, PLNames::FunctionFBM);
         AField2 &field2 = dynamic_cast<AField2&>(fieldValue.Get());
 
-        FBMParameters parametersValue = GetFBMParametersArg(args, 1, PLNames::FunctionFBM);
+        FBMParameters parametersValue = PLUtils::GetFBMParametersArg(args, 1, PLNames::FunctionFBM);
 
         FieldValue fbmFieldValue(FBMFieldModifier2(field2.Clone2(), parametersValue).Clone());
         return Value(fbmFieldValue);
     }
     static Value builtin_fbmField3(PDSL_Runtime &runtime, const std::vector<Value> &args)
     {
-        FieldValue fieldValue = GetFieldArg(args, 0, PLNames::FunctionFBM);
+        FieldValue fieldValue = PLUtils::GetFieldArg(args, 0, PLNames::FunctionFBM);
         AField3 &field3 = dynamic_cast<AField3&>(fieldValue.Get());
 
-        FBMParameters parametersValue = GetFBMParametersArg(args, 1, PLNames::FunctionFBM);
+        FBMParameters parametersValue = PLUtils::GetFBMParametersArg(args, 1, PLNames::FunctionFBM);
 
         FieldValue fbmFieldValue(FBMFieldModifier3(field3.Clone3(), parametersValue).Clone());
         return Value(fbmFieldValue);
@@ -405,7 +405,7 @@ namespace Planeted
 
     static Value builtin_ridgeField1(PDSL_Runtime &runtime, const std::vector<Value> &args)
     {
-        FieldValue fieldValue = GetFieldArg(args, 0, PLNames::FunctionRidge);
+        FieldValue fieldValue = PLUtils::GetFieldArg(args, 0, PLNames::FunctionRidge);
         AField1 &field1 = dynamic_cast<AField1&>(fieldValue.Get());
 
         FieldValue ridgeFieldValue(RidgeFieldModifier1(field1.Clone1()).Clone());
@@ -413,7 +413,7 @@ namespace Planeted
     }
     static Value builtin_ridgeField2(PDSL_Runtime &runtime, const std::vector<Value> &args)
     {
-        FieldValue fieldValue = GetFieldArg(args, 0, PLNames::FunctionRidge);
+        FieldValue fieldValue = PLUtils::GetFieldArg(args, 0, PLNames::FunctionRidge);
         AField2 &field2 = dynamic_cast<AField2&>(fieldValue.Get());
 
         FieldValue ridgeFieldValue(RidgeFieldModifier2(field2.Clone2()).Clone());
@@ -421,7 +421,7 @@ namespace Planeted
     }
     static Value builtin_ridgeField3(PDSL_Runtime &runtime, const std::vector<Value> &args)
     {
-        FieldValue fieldValue = GetFieldArg(args, 0, PLNames::FunctionRidge);
+        FieldValue fieldValue = PLUtils::GetFieldArg(args, 0, PLNames::FunctionRidge);
         AField3 &field3 = dynamic_cast<AField3&>(fieldValue.Get());
 
         FieldValue ridgeFieldValue(RidgeFieldModifier3(field3.Clone3()).Clone());
@@ -430,7 +430,7 @@ namespace Planeted
 
     static Value builtin_absField1(PDSL_Runtime &runtime, const std::vector<Value> &args)
     {
-        FieldValue fieldValue = GetFieldArg(args, 0, PLNames::FunctionAbs);
+        FieldValue fieldValue = PLUtils::GetFieldArg(args, 0, PLNames::FunctionAbs);
         AField1 &field1 = dynamic_cast<AField1&>(fieldValue.Get());
 
         FieldValue absFieldValue(AbsFieldModifier1(field1.Clone1()).Clone());
@@ -438,7 +438,7 @@ namespace Planeted
     }
     static Value builtin_absField2(PDSL_Runtime &runtime, const std::vector<Value> &args)
     {
-        FieldValue fieldValue = GetFieldArg(args, 0, PLNames::FunctionAbs);
+        FieldValue fieldValue = PLUtils::GetFieldArg(args, 0, PLNames::FunctionAbs);
         AField2 &field2 = dynamic_cast<AField2&>(fieldValue.Get());
 
         FieldValue absFieldValue(AbsFieldModifier2(field2.Clone2()).Clone());
@@ -446,7 +446,7 @@ namespace Planeted
     }
     static Value builtin_absField3(PDSL_Runtime &runtime, const std::vector<Value> &args)
     {
-        FieldValue fieldValue = GetFieldArg(args, 0, PLNames::FunctionAbs);
+        FieldValue fieldValue = PLUtils::GetFieldArg(args, 0, PLNames::FunctionAbs);
         AField3 &field3 = dynamic_cast<AField3&>(fieldValue.Get());
 
         FieldValue absFieldValue(AbsFieldModifier3(field3.Clone3()).Clone());
@@ -455,30 +455,30 @@ namespace Planeted
 
     static Value builtin_powField1(PDSL_Runtime &runtime, const std::vector<Value> &args)
     {
-        FieldValue fieldValue = GetFieldArg(args, 0, PLNames::FunctionPow);
+        FieldValue fieldValue = PLUtils::GetFieldArg(args, 0, PLNames::FunctionPow);
         AField1 &field1 = dynamic_cast<AField1&>(fieldValue.Get());
 
-        float exponent = GetFloatArg(args, 1, PLNames::FunctionPow);
+        float exponent = PLUtils::GetFloatArg(args, 1, PLNames::FunctionPow);
 
         FieldValue powFieldValue(PowFieldModifier1(field1.Clone1(), exponent).Clone());
         return Value(powFieldValue);
     }
     static Value builtin_powField2(PDSL_Runtime &runtime, const std::vector<Value> &args)
     {
-        FieldValue fieldValue = GetFieldArg(args, 0, PLNames::FunctionPow);
+        FieldValue fieldValue = PLUtils::GetFieldArg(args, 0, PLNames::FunctionPow);
         AField2 &field2 = dynamic_cast<AField2&>(fieldValue.Get());
 
-        float exponent = GetFloatArg(args, 1, PLNames::FunctionPow);
+        float exponent = PLUtils::GetFloatArg(args, 1, PLNames::FunctionPow);
 
         FieldValue powFieldValue(PowFieldModifier2(field2.Clone2(), exponent).Clone());
         return Value(powFieldValue);
     }
     static Value builtin_powField3(PDSL_Runtime &runtime, const std::vector<Value> &args)
     {
-        FieldValue fieldValue = GetFieldArg(args, 0, PLNames::FunctionPow);
+        FieldValue fieldValue = PLUtils::GetFieldArg(args, 0, PLNames::FunctionPow);
         AField3 &field3 = dynamic_cast<AField3&>(fieldValue.Get());
 
-        float exponent = GetFloatArg(args, 1, PLNames::FunctionPow);
+        float exponent = PLUtils::GetFloatArg(args, 1, PLNames::FunctionPow);
 
         FieldValue powFieldValue(PowFieldModifier3(field3.Clone3(), exponent).Clone());
         return Value(powFieldValue);
@@ -487,10 +487,10 @@ namespace Planeted
     //---------
     static Value builtin_addFields1(PDSL_Runtime &runtime, const std::vector<Value> &args)
     {
-        FieldValue fieldAValue = GetFieldArg(args, 0, PLNames::FunctionAdd);
+        FieldValue fieldAValue = PLUtils::GetFieldArg(args, 0, PLNames::FunctionAdd);
         AField1 &fieldA = dynamic_cast<AField1&>(fieldAValue.Get());
 
-        FieldValue fieldBValue = GetFieldArg(args, 1, PLNames::FunctionAdd);
+        FieldValue fieldBValue = PLUtils::GetFieldArg(args, 1, PLNames::FunctionAdd);
         AField1 &fieldB = dynamic_cast<AField1&>(fieldBValue.Get());
 
         FieldValue sumFieldValue(FieldSum1(fieldA.Clone1(), fieldB.Clone1()).Clone());
@@ -498,10 +498,10 @@ namespace Planeted
     }
     static Value builtin_addFields2(PDSL_Runtime &runtime, const std::vector<Value> &args)
     {
-        FieldValue fieldAValue = GetFieldArg(args, 0, PLNames::FunctionAdd);
+        FieldValue fieldAValue = PLUtils::GetFieldArg(args, 0, PLNames::FunctionAdd);
         AField2 &fieldA = dynamic_cast<AField2&>(fieldAValue.Get());
 
-        FieldValue fieldBValue = GetFieldArg(args, 1, PLNames::FunctionAdd);
+        FieldValue fieldBValue = PLUtils::GetFieldArg(args, 1, PLNames::FunctionAdd);
         AField2 &fieldB = dynamic_cast<AField2&>(fieldBValue.Get());
 
         FieldValue sumFieldValue(FieldSum2(fieldA.Clone2(), fieldB.Clone2()).Clone());
@@ -509,10 +509,10 @@ namespace Planeted
     }
     static Value builtin_addFields3(PDSL_Runtime &runtime, const std::vector<Value> &args)
     {
-        FieldValue fieldAValue = GetFieldArg(args, 0, PLNames::FunctionAdd);
+        FieldValue fieldAValue = PLUtils::GetFieldArg(args, 0, PLNames::FunctionAdd);
         AField3 &fieldA = dynamic_cast<AField3&>(fieldAValue.Get());
 
-        FieldValue fieldBValue = GetFieldArg(args, 1, PLNames::FunctionAdd);
+        FieldValue fieldBValue = PLUtils::GetFieldArg(args, 1, PLNames::FunctionAdd);
         AField3 &fieldB = dynamic_cast<AField3&>(fieldBValue.Get());
 
         FieldValue sumFieldValue(FieldSum3(fieldA.Clone3(), fieldB.Clone3()).Clone());
@@ -522,10 +522,10 @@ namespace Planeted
     //----------------
     static Value builtin_mulFields1(PDSL_Runtime &runtime, const std::vector<Value> &args)
     {
-        FieldValue fieldAValue = GetFieldArg(args, 0, PLNames::FunctionMul);
+        FieldValue fieldAValue = PLUtils::GetFieldArg(args, 0, PLNames::FunctionMul);
         AField1 &fieldA = dynamic_cast<AField1&>(fieldAValue.Get());
 
-        FieldValue fieldBValue = GetFieldArg(args, 1, PLNames::FunctionMul);
+        FieldValue fieldBValue = PLUtils::GetFieldArg(args, 1, PLNames::FunctionMul);
         AField1 &fieldB = dynamic_cast<AField1&>(fieldBValue.Get());
 
         FieldValue productFieldValue(FieldProduct1(fieldA.Clone1(), fieldB.Clone1()).Clone());
@@ -533,10 +533,10 @@ namespace Planeted
     }
     static Value builtin_mulFields2(PDSL_Runtime &runtime, const std::vector<Value> &args)
     {
-        FieldValue fieldAValue = GetFieldArg(args, 0, PLNames::FunctionMul);
+        FieldValue fieldAValue = PLUtils::GetFieldArg(args, 0, PLNames::FunctionMul);
         AField2 &fieldA = dynamic_cast<AField2&>(fieldAValue.Get());
 
-        FieldValue fieldBValue = GetFieldArg(args, 1, PLNames::FunctionMul);
+        FieldValue fieldBValue = PLUtils::GetFieldArg(args, 1, PLNames::FunctionMul);
         AField2 &fieldB = dynamic_cast<AField2&>(fieldBValue.Get());
 
         FieldValue productFieldValue(FieldProduct2(fieldA.Clone2(), fieldB.Clone2()).Clone());
@@ -544,10 +544,10 @@ namespace Planeted
     }
     static Value builtin_mulFields3(PDSL_Runtime &runtime, const std::vector<Value> &args)
     {
-        FieldValue fieldAValue = GetFieldArg(args, 0, PLNames::FunctionMul);
+        FieldValue fieldAValue = PLUtils::GetFieldArg(args, 0, PLNames::FunctionMul);
         AField3 &fieldA = dynamic_cast<AField3&>(fieldAValue.Get());
 
-        FieldValue fieldBValue = GetFieldArg(args, 1, PLNames::FunctionMul);
+        FieldValue fieldBValue = PLUtils::GetFieldArg(args, 1, PLNames::FunctionMul);
         AField3 &fieldB = dynamic_cast<AField3&>(fieldBValue.Get());
 
         FieldValue productFieldValue(FieldProduct3(fieldA.Clone3(), fieldB.Clone3()).Clone());

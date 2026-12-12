@@ -8,51 +8,51 @@ namespace Planeted
 {
     static Value builtin_negInt(PDSL_Runtime &runtime, const std::vector<Value> &args)
     {
-        int operand = GetIntArg(args, 0, PLNames::FunctionNeg);
+        int operand = PLUtils::GetIntArg(args, 0, PLNames::FunctionNeg);
 
         return Value(-operand);
     }
     static Value builtin_addInts(PDSL_Runtime &runtime, const std::vector<Value> &args)
     {
-        int leftOp = GetIntArg(args, 0, PLNames::FunctionAdd);
-        int rightOp = GetIntArg(args, 1, PLNames::FunctionAdd);
+        int leftOp = PLUtils::GetIntArg(args, 0, PLNames::FunctionAdd);
+        int rightOp = PLUtils::GetIntArg(args, 1, PLNames::FunctionAdd);
 
         return Value(leftOp + rightOp);
     }
     static Value builtin_mulInts(PDSL_Runtime &runtime, const std::vector<Value> &args)
     {
-        int leftOp = GetIntArg(args, 0, PLNames::FunctionMul);
-        int rightOp = GetIntArg(args, 1, PLNames::FunctionMul);
+        int leftOp = PLUtils::GetIntArg(args, 0, PLNames::FunctionMul);
+        int rightOp = PLUtils::GetIntArg(args, 1, PLNames::FunctionMul);
 
         return Value(leftOp * rightOp);
     }
 
     static Value builtin_boolFromInt(PDSL_Runtime &runtime, const std::vector<Value> &args)
     {
-        int op = GetIntArg(args, 0, PLNames::ConstructorBool);
+        int op = PLUtils::GetIntArg(args, 0, PLNames::ConstructorBool);
 
         return Value(op != 0);
     }
 
     static Value builtin_eqInts(PDSL_Runtime &runtime, const std::vector<Value> &args)
     {
-        int lhs = GetIntArg(args, 0, PLNames::FunctionEq);
-        int rhs = GetIntArg(args, 1, PLNames::FunctionEq);
+        int lhs = PLUtils::GetIntArg(args, 0, PLNames::FunctionEq);
+        int rhs = PLUtils::GetIntArg(args, 1, PLNames::FunctionEq);
 
         return Value(lhs == rhs);
     }
 
     static Value builtin_gtInts(PDSL_Runtime &runtime, const std::vector<Value> &args)
     {
-        int lhs = GetIntArg(args, 0, PLNames::FunctionGt);
-        int rhs = GetIntArg(args, 1, PLNames::FunctionGt);
+        int lhs = PLUtils::GetIntArg(args, 0, PLNames::FunctionGt);
+        int rhs = PLUtils::GetIntArg(args, 1, PLNames::FunctionGt);
 
         return Value(lhs > rhs);
     }
     static Value builtin_ltInts(PDSL_Runtime &runtime, const std::vector<Value> &args)
     {
-        int lhs = GetIntArg(args, 0, PLNames::FunctionLt);
-        int rhs = GetIntArg(args, 1, PLNames::FunctionLt);
+        int lhs = PLUtils::GetIntArg(args, 0, PLNames::FunctionLt);
+        int rhs = PLUtils::GetIntArg(args, 1, PLNames::FunctionLt);
 
         return Value(lhs < rhs);
     }

@@ -8,21 +8,21 @@ namespace Planeted
 {
     static Value builtin_addStrings(PDSL_Runtime &runtime, const std::vector<Value> &args)
     {
-        std::string leftOp = GetStringArg(args, 0, PLNames::FunctionAdd);
-        std::string rightOp = GetStringArg(args, 1, PLNames::FunctionAdd);
+        std::string leftOp = PLUtils::GetStringArg(args, 0, PLNames::FunctionAdd);
+        std::string rightOp = PLUtils::GetStringArg(args, 1, PLNames::FunctionAdd);
 
         return Value(leftOp + rightOp);
     }
 
     static Value intrinsic_toString(PDSL_Runtime &runtime, const std::vector<Value> &args)
     {
-        ExpectArgsCount(args, 1, PLNames::ConstructorString);
+        PLUtils::ExpectArgsCount(args, 1, PLNames::ConstructorString);
         return Value(args[0].ToString());
     }
 
     static Value builtin_stringToBool(PDSL_Runtime &runtime, const std::vector<Value> &args)
     {
-        std::string op = GetStringArg(args, 0, PLNames::ConstructorBool);
+        std::string op = PLUtils::GetStringArg(args, 0, PLNames::ConstructorBool);
 
         return Value(op.length() != 0);
     }
