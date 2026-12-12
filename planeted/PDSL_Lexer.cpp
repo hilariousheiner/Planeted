@@ -106,6 +106,10 @@ namespace Planeted
             return {TokenTypeEnum::LBrack, "["};
         case ']':
             return {TokenTypeEnum::RBrack, "]"};
+        case '{':
+            return {TokenTypeEnum::LBrace, "{"};
+        case '}':
+            return {TokenTypeEnum::RBrace, "}"};
         case ',':
             return {TokenTypeEnum::Comma, ","};
         case '-':
