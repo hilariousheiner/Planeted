@@ -21,6 +21,8 @@ namespace Planeted
         Import,
         Return,
 
+        Func,
+
         Or,
         And,
         Not,
@@ -84,6 +86,9 @@ namespace Planeted
             break;
         case TokenTypeEnum::Return:
             result = "Return";
+            break;
+        case TokenTypeEnum::Func:
+            result = "Func";
             break;
         case TokenTypeEnum::Or:
             result = "Or";
