@@ -10,7 +10,7 @@ namespace Planeted
 
     Value UserFunction::Call(PDSL_Runtime &runtime, const std::vector<Value>& arguments) const
     {
-        this->functionBody->execute(runtime);
+        this->functionBody->Execute(runtime);
         return Value::Null();
     }
 }

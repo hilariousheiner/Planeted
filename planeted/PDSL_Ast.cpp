@@ -4,11 +4,11 @@
 
 namespace Planeted
 {
-    void StatementBlock::execute(PDSL_Runtime &runtime)
+    void StatementBlock::Execute(PDSL_Runtime &runtime)
     {
         for(const std::unique_ptr<IStatementASTNode> &stmt : this->Statements)
         {
-            stmt->execute(runtime);
+            stmt->Execute(runtime);
         }
     }
 
@@ -142,7 +142,7 @@ namespace Planeted
         : name(name), expression(std::move(expression))
     {}
 
-    void AssignmentStatement::execute(PDSL_Runtime &runtime)
+    void AssignmentStatement::Execute(PDSL_Runtime &runtime)
     {
         runtime.SetVariableValue(this->name, this->expression->eval(runtime));
     }
@@ -151,7 +151,7 @@ namespace Planeted
         : path(path)
     {}
 
-    void ImportStatement::execute(PDSL_Runtime &runtime)
+    void ImportStatement::Execute(PDSL_Runtime &runtime)
     {
         PDSL_RunFile(this->path, runtime);
     }
@@ -160,7 +160,7 @@ namespace Planeted
         : expression(std::move(expression))
     {}
 
-    void ReturnStatement::execute(PDSL_Runtime &runtime)
+    void ReturnStatement::Execute(PDSL_Runtime &runtime)
     {
         runtime.Result = this->expression->eval(runtime);
     }
@@ -169,7 +169,7 @@ namespace Planeted
         : expression(std::move(expression))
     {}
 
-    void ExpressionStatement::execute(PDSL_Runtime &runtime)
+    void ExpressionStatement::Execute(PDSL_Runtime &runtime)
     {
         this->expression->eval(runtime);
     }
@@ -178,7 +178,7 @@ namespace Planeted
         : name(name), functionBody(std::move(functionBody))
     {}
 
-    void FuncStatement::execute(PDSL_Runtime &runtime)
+    void FuncStatement::Execute(PDSL_Runtime &runtime)
     {
         runtime.DefineFunction(this->name, std::move(this->functionBody));
     }

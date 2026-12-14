@@ -16,14 +16,14 @@ namespace Planeted
     public:
         virtual ~IStatementASTNode() {}
 
-        virtual void execute(PDSL_Runtime &runtime) = 0;
+        virtual void Execute(PDSL_Runtime &runtime) = 0;
     };
 
     class StatementBlock : public IStatementASTNode
     {
     public:
 
-        void execute(PDSL_Runtime &runtime) override;
+        void Execute(PDSL_Runtime &runtime) override;
 
         std::vector<std::unique_ptr<IStatementASTNode>> Statements;
     };
@@ -148,7 +148,7 @@ namespace Planeted
     public:
         AssignmentStatement(std::string name, std::unique_ptr<IExpressionASTNode> expression);
 
-        void execute(PDSL_Runtime &runtime) override;
+        void Execute(PDSL_Runtime &runtime) override;
 
     private:
         std::string name;
@@ -160,7 +160,7 @@ namespace Planeted
     public:
         ImportStatement(std::string path);
 
-        void execute(PDSL_Runtime &runtime) override;
+        void Execute(PDSL_Runtime &runtime) override;
 
     private:
         std::string path;
@@ -171,7 +171,7 @@ namespace Planeted
     public:
         ReturnStatement(std::unique_ptr<IExpressionASTNode> expression);
 
-        void execute(PDSL_Runtime &runtime) override;
+        void Execute(PDSL_Runtime &runtime) override;
 
     private:
         std::unique_ptr<IExpressionASTNode> expression;
@@ -182,7 +182,7 @@ namespace Planeted
     public:
         ExpressionStatement(std::unique_ptr<IExpressionASTNode> expression);
 
-        void execute(PDSL_Runtime &runtime) override;
+        void Execute(PDSL_Runtime &runtime) override;
 
     private:
         std::unique_ptr<IExpressionASTNode> expression;
@@ -193,7 +193,7 @@ namespace Planeted
     public:
         FuncStatement(std::string name, std::unique_ptr<IStatementASTNode> functionBody);
 
-        void execute(PDSL_Runtime &runtime) override;
+        void Execute(PDSL_Runtime &runtime) override;
 
     private:
         std::string name;

@@ -263,7 +263,7 @@ namespace Planeted
         ListTokenStream tokenStream(tokens);
         Parser parser(tokenStream);
         StatementBlock ast = parser.Parse();
-        ast.execute(runtime);
+        ast.Execute(runtime);
     }
 
     void PDSL_RunFile(const std::string &filename, PDSL_Runtime &runtime)
