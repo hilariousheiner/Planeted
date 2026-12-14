@@ -1,0 +1,9 @@
+#ifndef PLANETED_USERFUNCTION_H
+#define PLANETED_USERFUNCTION_H
+
+namespace Planeted
+{
+
+}
+
+#endif // PLANETED_USERFUNCTION_H

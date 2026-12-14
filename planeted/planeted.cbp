@@ -113,6 +113,8 @@
 		<Unit filename="StringsModule.h" />
 		<Unit filename="TuplesModule.cpp" />
 		<Unit filename="TuplesModule.h" />
+		<Unit filename="UserFunction.cpp" />
+		<Unit filename="UserFunction.h" />
 		<Unit filename="Utils.h" />
 		<Unit filename="ValueNoise.cpp" />
 		<Unit filename="ValueNoise.h" />
