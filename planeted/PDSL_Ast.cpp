@@ -1,3 +1,4 @@
+#include "PDSL.h"
 #include "PDSL_Ast.h"
 #include "PDSL_Utils.h"
 
@@ -171,5 +172,14 @@ namespace Planeted
     void ExpressionStatement::execute(PDSL_Runtime &runtime)
     {
         this->expression->eval(runtime);
+    }
+
+    FuncStatement::FuncStatement(std::string name, std::unique_ptr<IStatementASTNode> functionBody)
+        : name(name), functionBody(std::move(functionBody))
+    {}
+
+    void FuncStatement::execute(PDSL_Runtime &runtime)
+    {
+        runtime.DefineFunction(this->name, std::move(this->functionBody));
     }
 }

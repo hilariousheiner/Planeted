@@ -1,12 +1,13 @@
 #ifndef PLANETED_PDSL_AST_H
 #define PLANETED_PDSL_AST_H
 
-#include "PDSL.h"
-
+#include "PDSL_Token.h"
 #include <memory>
 
 namespace Planeted
 {
+    class PDSL_Runtime;
+
     // Planeted Abstract Syntax Tree:
 
     // Statements:
@@ -185,6 +186,18 @@ namespace Planeted
 
     private:
         std::unique_ptr<IExpressionASTNode> expression;
+    };
+
+    class FuncStatement : public IStatementASTNode
+    {
+    public:
+        FuncStatement(std::string name, std::unique_ptr<IStatementASTNode> functionBody);
+
+        void execute(PDSL_Runtime &runtime) override;
+
+    private:
+        std::string name;
+        std::unique_ptr<IStatementASTNode> functionBody;
     };
 }
 #endif // PLANETED_PDSL_AST_H
