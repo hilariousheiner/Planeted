@@ -7,6 +7,7 @@
 #include "PLNames.h"
 #include "PLTypeUtils.h"
 #include "ListTokenStream.h"
+#include "UserFunction.h"
 
 namespace Planeted
 {
@@ -153,6 +154,10 @@ namespace Planeted
     void PDSL_Runtime::DefineFunction(std::string name, const std::vector<PLTypeInfo*> &argumentTypes, BuiltinFunction::BuiltinFunctionPtr fn)
     {
         this->functionsTable[name].push_back(std::make_unique<BuiltinFunction>(name, argumentTypes, fn));
+    }
+    void PDSL_Runtime::DefineFunction(std::string name, std::unique_ptr<IStatementASTNode> functionBody)
+    {
+        this->functionsTable[name].push_back(std::make_unique<UserFunction>(name, std::vector<PLTypeInfo*>{}, std::move(functionBody)));
     }
 
     bool PDSL_Runtime::TryCallFunction(std::string name, const std::vector<Value> &args, Value &result)

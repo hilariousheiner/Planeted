@@ -18,6 +18,7 @@
 #include "ListsModule.h"
 #include "MeshModule.h"
 #include "OperatorsModule.h"
+#include "PDSL_Ast.h"
 #include "StringsModule.h"
 #include "TuplesModule.h"
 #include "Utils.h"
@@ -52,6 +53,7 @@ namespace Planeted
 
         void DefineIntrinsicFunction(std::string name, BuiltinFunction::BuiltinFunctionPtr fn);
         void DefineFunction(std::string name, const std::vector<PLTypeInfo*> &argumentTypes, BuiltinFunction::BuiltinFunctionPtr fn);
+        void DefineFunction(std::string name, std::unique_ptr<IStatementASTNode> functionBody);
 
         Value CallFunction(std::string name, const std::vector<Value> &args);
         bool TryCallFunction(std::string name, const std::vector<Value> &args, Value &result);
