@@ -6,6 +6,10 @@
 
 namespace Planeted
 {
+    static Value builtin_int(PDSL_Runtime &runtime, const std::vector<Value> &args)
+    {
+        return Value(0);
+    }
     static Value builtin_negInt(PDSL_Runtime &runtime, const std::vector<Value> &args)
     {
         int operand = PLUtils::GetIntArg(args, 0, PLNames::FunctionNeg);
@@ -60,6 +64,9 @@ namespace Planeted
     IntsModule::IntsModule(PDSL_Runtime &runtime)
     {
         this->integerTypeInfo = runtime.DefineType(PLNames::TypeInt, ValueTypeEnum::Int, nullptr);
+
+        runtime.DefineFunction(PLNames::ConstructorInt, {}, builtin_int);
+
         runtime.DefineFunction(PLNames::FunctionNeg, {this->integerTypeInfo}, builtin_negInt);
         runtime.DefineFunction(PLNames::FunctionAdd, {this->integerTypeInfo, this->integerTypeInfo}, builtin_addInts);
         runtime.DefineFunction(PLNames::FunctionMul, {this->integerTypeInfo, this->integerTypeInfo}, builtin_mulInts);
