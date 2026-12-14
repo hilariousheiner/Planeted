@@ -132,18 +132,37 @@ namespace Planeted
         return result;
     }
 
+    void PDSL_Runtime::DeclareVariable(std::string name, Value initializer)
+    {
+        std::unordered_map<std::string, Value>::const_iterator it = this->environment.find(name);
+        if(it != this->environment.end())
+        {
+            throw std::runtime_error("Redeclaration error: Variable " + name + " was already declared.");
+        }
+        this->environment.insert({name, initializer});
+    }
+
     Value PDSL_Runtime::GetVariableValue(const std::string &name) const
     {
         std::unordered_map<std::string, Value>::const_iterator it = this->environment.find(name);
         if(it == this->environment.end())
         {
-            throw std::runtime_error("Undefined variable: " + name);
+            throw std::runtime_error("Error: Use of undeclared variable: " + name + ".");
         }
         return it->second;
     }
     void PDSL_Runtime::SetVariableValue(std::string name, Value value)
     {
-        this->environment[name] = value;
+        std::unordered_map<std::string, Value>::const_iterator it = this->environment.find(name);
+        if(it == this->environment.end())
+        {
+            this->DeclareVariable(name, value);
+            //throw std::runtime_error("Cannot assign to undeclared variable " + name + ".");
+        }
+        else
+        {
+            this->environment[name] = value;
+        }
     }
 
     void PDSL_Runtime::DefineIntrinsicFunction(std::string name, BuiltinFunction::BuiltinFunctionPtr fn)
