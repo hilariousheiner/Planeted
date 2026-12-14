@@ -29,6 +29,9 @@ namespace Planeted
         case TokenTypeEnum::LBrace:
             result = this->parseStatementBlock();
             break;
+        case TokenTypeEnum::Func:
+            result = this->parseFuncStatement();
+            break;
         case TokenTypeEnum::Return:
             result = this->parseReturnStatement();
             break;
@@ -70,6 +73,24 @@ namespace Planeted
         this->expect(TokenTypeEnum::RBrace);
 
         return result;
+    }
+
+    std::unique_ptr<IStatementASTNode> Parser::parseFuncStatement()
+    {
+        // func
+        this->expect(TokenTypeEnum::Func);
+
+        // identifier
+        std::string name = this->expect(TokenTypeEnum::Identifier).Lexeme;
+
+        // ()
+        this->expect(TokenTypeEnum::LParen);
+        this->expect(TokenTypeEnum::RParen);
+
+        // body
+        std::unique_ptr<IStatementASTNode> functionBody = this->parseStatementBlock();
+
+        return std::make_unique<FuncStatement>(name, std::move(functionBody));
     }
 
     std::unique_ptr<IStatementASTNode> Parser::parseImportStatement()
