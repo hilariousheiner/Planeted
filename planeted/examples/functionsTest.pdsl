@@ -1,0 +1,51 @@
+func hello() 
+{
+	log("hello");
+}
+hello();
+/*
+func addQuad(l : list, a : i32, b : i32, c : i32, d : i32)
+{
+	return l + [(c, a, d), (a, b, d)];
+}	
+func makeBox(sx : f32, sy : f32, sz : f32) =
+{	
+    w2 = sx / 2.0;
+    h2 = sy / 2.0;
+    d2 = sz / 2.0;
+
+	vertices = 
+	[
+		(-w2,  h2, -d2),
+		( w2,  h2, -d2),
+		(-w2, -h2, -d2),
+		( w2, -h2, -d2),
+		
+		(-w2,  h2, d2),
+		( w2,  h2, d2),
+		(-w2, -h2, d2),
+		( w2, -h2, d2)
+	];
+
+    A = 0;
+    B = 1;
+	C = 2;
+    D = 3;
+
+    E = 4;
+    F = 5;
+    G = 6;
+    H = 7;
+
+	triangles = [];
+
+    triangles = addQuad(triangles, A, B, C, D); // Front 
+    triangles = addQuad(triangles, F, E, H, G); // Back 
+    triangles = addQuad(triangles, E, F, A, B); // Top
+    triangles = addQuad(triangles, C, D, G, H); // Bottom
+    triangles = addQuad(triangles, B, F, D, H); // Right
+    triangles = addQuad(triangles, E, A, G, C); // Left
+
+    return (vertices, triangles);
+}
+*/
