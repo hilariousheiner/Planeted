@@ -29,6 +29,7 @@ namespace Planeted
 
         Equals,
         Bang,
+        Colon,
         Semicolon,
         LParen,
         RParen,
@@ -107,6 +108,9 @@ namespace Planeted
             break;
         case TokenTypeEnum::Semicolon:
             result = "Semicolon";
+            break;
+        case TokenTypeEnum::Colon:
+            result = ":";
             break;
         case TokenTypeEnum::LParen:
             result = "(";

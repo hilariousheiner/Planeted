@@ -97,6 +97,8 @@ namespace Planeted
             }
             return {TokenTypeEnum::Less, "<"};
             break;
+        case ':':
+            return {TokenTypeEnum::Colon, ":"};
         case ';':
             return {TokenTypeEnum::Semicolon, ";"};
         case '(':
