@@ -35,7 +35,7 @@ namespace Planeted
 
         virtual ~IExpressionASTNode() {}
 
-        virtual Value eval(PDSL_Runtime &runtime) = 0;
+        virtual Value Eval(PDSL_Runtime &runtime) = 0;
     };
 
     class ConstantExpression : public IExpressionASTNode
@@ -43,7 +43,7 @@ namespace Planeted
     public:
 
         ConstantExpression(Value value);
-        Value eval(PDSL_Runtime &runtime) override;
+        Value Eval(PDSL_Runtime &runtime) override;
 
     private:
         Value value;
@@ -54,7 +54,7 @@ namespace Planeted
     public:
         VariableExpression(std::string identifier);
 
-        Value eval(PDSL_Runtime &runtime) override;
+        Value Eval(PDSL_Runtime &runtime) override;
 
     private:
         std::string identifier;
@@ -65,7 +65,7 @@ namespace Planeted
     public:
         CallExpression(std::string name, std::vector<std::unique_ptr<IExpressionASTNode>> args);
 
-        Value eval(PDSL_Runtime &runtime) override;
+        Value Eval(PDSL_Runtime &runtime) override;
 
     private:
         std::string name;
@@ -77,7 +77,7 @@ namespace Planeted
     public:
         TupleExpression(std::vector<std::unique_ptr<IExpressionASTNode>> elements);
 
-        Value eval(PDSL_Runtime &runtime) override;
+        Value Eval(PDSL_Runtime &runtime) override;
 
     private:
         std::vector<std::unique_ptr<IExpressionASTNode>> elements;
@@ -88,7 +88,7 @@ namespace Planeted
     public:
         ListExpression(std::vector<std::unique_ptr<IExpressionASTNode>> elements);
 
-        Value eval(PDSL_Runtime &runtime) override;
+        Value Eval(PDSL_Runtime &runtime) override;
 
     private:
         std::vector<std::unique_ptr<IExpressionASTNode>> elements;
@@ -99,7 +99,7 @@ namespace Planeted
     public:
         NotExpression(std::unique_ptr<IExpressionASTNode> operand);
 
-        Value eval(PDSL_Runtime &runtime) override;
+        Value Eval(PDSL_Runtime &runtime) override;
 
     private:
         std::unique_ptr<IExpressionASTNode> operand;
@@ -110,7 +110,7 @@ namespace Planeted
     public:
         UnaryExpression(TokenTypeEnum op, std::unique_ptr<IExpressionASTNode> operand);
 
-        Value eval(PDSL_Runtime &runtime) override;
+        Value Eval(PDSL_Runtime &runtime) override;
 
     private:
         TokenTypeEnum op;
@@ -122,7 +122,7 @@ namespace Planeted
     public:
         LogicalBinaryExpression(TokenTypeEnum op, std::unique_ptr<IExpressionASTNode> left, std::unique_ptr<IExpressionASTNode> right);
 
-        Value eval(PDSL_Runtime &runtime) override;
+        Value Eval(PDSL_Runtime &runtime) override;
 
     private:
         TokenTypeEnum op;
@@ -135,7 +135,7 @@ namespace Planeted
     public:
         BinaryExpression(TokenTypeEnum op, std::unique_ptr<IExpressionASTNode> left, std::unique_ptr<IExpressionASTNode> right);
 
-        Value eval(PDSL_Runtime &runtime) override;
+        Value Eval(PDSL_Runtime &runtime) override;
 
     private:
         TokenTypeEnum op;

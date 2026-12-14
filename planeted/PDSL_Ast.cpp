@@ -18,7 +18,7 @@ namespace Planeted
         : value(value)
     {}
 
-    Value ConstantExpression::eval(PDSL_Runtime &runtime)
+    Value ConstantExpression::Eval(PDSL_Runtime &runtime)
     {
         return value;
     }
@@ -27,7 +27,7 @@ namespace Planeted
         : identifier(identifier)
     {}
 
-    Value VariableExpression::eval(PDSL_Runtime &runtime)
+    Value VariableExpression::Eval(PDSL_Runtime &runtime)
     {
         return runtime.GetVariableValue(this->identifier);
     }
@@ -36,13 +36,13 @@ namespace Planeted
         : name(name), args(std::move(args))
     {}
 
-    Value CallExpression::eval(PDSL_Runtime &runtime)
+    Value CallExpression::Eval(PDSL_Runtime &runtime)
     {
         std::vector<Value> evaluatedArgs;
 
         for(const auto &arg : this->args)
         {
-            evaluatedArgs.push_back(arg->eval(runtime));
+            evaluatedArgs.push_back(arg->Eval(runtime));
         }
         return runtime.CallFunction(this->name, evaluatedArgs);
     }
@@ -51,13 +51,13 @@ namespace Planeted
         : elements(std::move(elements))
     {}
 
-    Value TupleExpression::eval(PDSL_Runtime &runtime)
+    Value TupleExpression::Eval(PDSL_Runtime &runtime)
     {
         Tuple tupleValue;
 
         for(const auto &expr : this->elements)
         {
-            tupleValue.elements.push_back(expr->eval(runtime));
+            tupleValue.elements.push_back(expr->Eval(runtime));
         }
         return Value(std::move(tupleValue));
     }
@@ -66,13 +66,13 @@ namespace Planeted
         : elements(std::move(elements))
     {}
 
-    Value ListExpression::eval(PDSL_Runtime &runtime)
+    Value ListExpression::Eval(PDSL_Runtime &runtime)
     {
         List listValue;
 
         for(const auto &expr : this->elements)
         {
-            listValue.elements.push_back(expr->eval(runtime));
+            listValue.elements.push_back(expr->Eval(runtime));
         }
         return Value(std::move(listValue));
     }
@@ -81,9 +81,9 @@ namespace Planeted
         : operand(std::move(operand))
     {}
 
-    Value NotExpression::eval(PDSL_Runtime &runtime)
+    Value NotExpression::Eval(PDSL_Runtime &runtime)
     {
-        Value val = this->operand->eval(runtime);
+        Value val = this->operand->Eval(runtime);
         return Value(!runtime.BooleansMod->ToBool(val));
     }
 
@@ -91,9 +91,9 @@ namespace Planeted
         : op(op), operand(std::move(operand))
     {}
 
-    Value UnaryExpression::eval(PDSL_Runtime &runtime)
+    Value UnaryExpression::Eval(PDSL_Runtime &runtime)
     {
-        Value val = this->operand->eval(runtime);
+        Value val = this->operand->Eval(runtime);
         return runtime.OperatorsMod->UnaryOperator(op, val);
     }
 
@@ -101,9 +101,9 @@ namespace Planeted
         : op(op), left(std::move(left)), right(std::move(right))
     {}
 
-    Value LogicalBinaryExpression::eval(PDSL_Runtime &runtime)
+    Value LogicalBinaryExpression::Eval(PDSL_Runtime &runtime)
     {
-        Value leftVal = this->left->eval(runtime);
+        Value leftVal = this->left->Eval(runtime);
         bool leftBool = runtime.BooleansMod->ToBool(leftVal);
 
         if(this->op == TokenTypeEnum::And)
@@ -112,7 +112,7 @@ namespace Planeted
             {
                 return leftVal;
             }
-            return this->right->eval(runtime);
+            return this->right->Eval(runtime);
         }
         if(this->op == TokenTypeEnum::Or)
         {
@@ -120,7 +120,7 @@ namespace Planeted
             {
                 return leftVal;
             }
-            return this->right->eval(runtime);
+            return this->right->Eval(runtime);
         }
         throw std::runtime_error("undefined binary logical operator: " + TokenTypeToString(this->op));
     }
@@ -129,10 +129,10 @@ namespace Planeted
         : op(op), left(std::move(left)), right(std::move(right))
     {}
 
-    Value BinaryExpression::eval(PDSL_Runtime &runtime)
+    Value BinaryExpression::Eval(PDSL_Runtime &runtime)
     {
-        Value leftVal = this->left->eval(runtime);
-        Value rightVal = this->right->eval(runtime);
+        Value leftVal = this->left->Eval(runtime);
+        Value rightVal = this->right->Eval(runtime);
 
         return runtime.OperatorsMod->BinaryOperator(op, leftVal, rightVal);
     }
@@ -144,7 +144,7 @@ namespace Planeted
 
     void AssignmentStatement::Execute(PDSL_Runtime &runtime)
     {
-        runtime.SetVariableValue(this->name, this->expression->eval(runtime));
+        runtime.SetVariableValue(this->name, this->expression->Eval(runtime));
     }
 
     ImportStatement::ImportStatement(std::string path)
@@ -162,7 +162,7 @@ namespace Planeted
 
     void ReturnStatement::Execute(PDSL_Runtime &runtime)
     {
-        runtime.Result = this->expression->eval(runtime);
+        runtime.Result = this->expression->Eval(runtime);
     }
 
     ExpressionStatement::ExpressionStatement(std::unique_ptr<IExpressionASTNode> expression)
@@ -171,7 +171,7 @@ namespace Planeted
 
     void ExpressionStatement::Execute(PDSL_Runtime &runtime)
     {
-        this->expression->eval(runtime);
+        this->expression->Eval(runtime);
     }
 
     FuncStatement::FuncStatement(std::string name, std::unique_ptr<IStatementASTNode> functionBody)
