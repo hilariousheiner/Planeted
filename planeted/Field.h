@@ -102,6 +102,33 @@ namespace Planeted
     private:
         float constant;
     };
+    class ConstantField2 : public AFieldGenerator2
+    {
+    public:
+        ConstantField2(float constant);
+
+        std::unique_ptr<AField> Clone() const override;
+        std::unique_ptr<AField2> Clone2() const override;
+
+        float Eval(const Vector2 &p) const override;
+
+    private:
+        float constant;
+    };
+    class ConstantField3 : public AFieldGenerator3
+    {
+    public:
+        ConstantField3(float constant);
+
+        std::unique_ptr<AField> Clone() const override;
+        std::unique_ptr<AField3> Clone3() const override;
+
+        float Eval(const Vector3 &p) const override;
+
+    private:
+        float constant;
+    };
+
 
     class RidgeFieldModifier1 : public AField1
     {

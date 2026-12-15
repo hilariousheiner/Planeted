@@ -69,6 +69,42 @@ namespace Planeted
         return this->constant;
     }
 
+    ConstantField2::ConstantField2(float constant)
+        : constant(constant)
+    { }
+
+    std::unique_ptr<AField> ConstantField2::Clone() const
+    {
+        return std::make_unique<ConstantField2>(*this);
+    }
+    std::unique_ptr<AField2> ConstantField2::Clone2() const
+    {
+        return std::make_unique<ConstantField2>(*this);
+    }
+
+    float ConstantField2::Eval(const Vector2 &p) const
+    {
+        return this->constant;
+    }
+
+    ConstantField3::ConstantField3(float constant)
+        : constant(constant)
+    { }
+
+    std::unique_ptr<AField> ConstantField3::Clone() const
+    {
+        return std::make_unique<ConstantField3>(*this);
+    }
+    std::unique_ptr<AField3> ConstantField3::Clone3() const
+    {
+        return std::make_unique<ConstantField3>(*this);
+    }
+
+    float ConstantField3::Eval(const Vector3 &p) const
+    {
+        return this->constant;
+    }
+
     //------------------------------------------------
     RidgeFieldModifier1::RidgeFieldModifier1(std::unique_ptr<AField1> field)
         : field(std::move(field))
