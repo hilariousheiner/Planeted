@@ -126,10 +126,26 @@ namespace Planeted
     std::unique_ptr<IStatementASTNode> Parser::parseVariableDeclarationStatement()
     {
         std::unique_ptr<TypedIdenfifier> typedIdenfifier = this->parseTypedIdentifier();
+        std::unique_ptr<IExpressionASTNode> initializerExpression = nullptr;
 
-        this->expect(TokenTypeEnum::Semicolon);
-
-        return std::make_unique<VariableDeclarationStatement>(std::move(typedIdenfifier));
+        if(this->currentToken.TokenType == TokenTypeEnum::Semicolon)
+        {
+            this->advance();
+        }
+        else
+        {
+            if(this->currentToken.TokenType == TokenTypeEnum::Equals)
+            {
+                this->advance();
+                initializerExpression = this->parseExpression();
+                this->expect(TokenTypeEnum::Semicolon);
+            }
+            else
+            {
+                throw std::runtime_error("Unexpected token: " + TokenTypeToString(this->currentToken.TokenType) + " (expected ; or =)");
+            }
+        }
+        return std::make_unique<VariableDeclarationStatement>(std::move(typedIdenfifier), std::move(initializerExpression));
     }
 
 

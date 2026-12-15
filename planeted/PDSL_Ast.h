@@ -200,11 +200,12 @@ namespace Planeted
     class VariableDeclarationStatement : public IStatementASTNode
     {
     public:
-        VariableDeclarationStatement(std::unique_ptr<TypedIdenfifier> typedIdentifier);
+        VariableDeclarationStatement(std::unique_ptr<TypedIdenfifier> typedIdentifier, std::unique_ptr<IExpressionASTNode> initializerExp);
 
         void Execute(PDSL_Runtime &runtime) override;
     private:
         std::unique_ptr<TypedIdenfifier> typedIdentifier;
+        std::unique_ptr<IExpressionASTNode> initializerExp;
     };
 
     class FuncStatement : public IStatementASTNode

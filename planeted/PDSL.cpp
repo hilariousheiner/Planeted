@@ -132,7 +132,7 @@ namespace Planeted
         return result;
     }
 
-    void PDSL_Runtime::DeclareVariable(std::string name, std::string typeName)
+    void PDSL_Runtime::DeclareVariable(std::string name, std::string typeName, Value initializer)
     {
         std::unordered_map<std::string, Value>::const_iterator it = this->environment.find(name);
         if(it != this->environment.end())
@@ -146,8 +146,10 @@ namespace Planeted
             throw std::runtime_error("Error: " + typeName + " does not denote a type.");
         }
 
-        Value initializer = this->CallFunction(typeName, {});
-
+        if(initializer.IsNull())
+        {
+            initializer = this->CallFunction(typeName, {});
+        }
         this->environment.insert({name, initializer});
     }
 
