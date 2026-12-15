@@ -178,6 +178,15 @@ namespace Planeted
         : Name(name), TypeName(typeName)
     { }
 
+    VariableDeclarationStatement::VariableDeclarationStatement(std::unique_ptr<TypedIdenfifier> typedIdentifier)
+        : typedIdentifier(std::move(typedIdentifier))
+    {}
+
+    void VariableDeclarationStatement::Execute(PDSL_Runtime &runtime)
+    {
+        runtime.DeclareVariable(this->typedIdentifier->Name, this->typedIdentifier->TypeName);
+    }
+
     FuncStatement::FuncStatement(std::string name, std::unique_ptr<IStatementASTNode> functionBody)
         : name(name), functionBody(std::move(functionBody))
     {}

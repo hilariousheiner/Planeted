@@ -197,6 +197,16 @@ namespace Planeted
         std::string TypeName;
     };
 
+    class VariableDeclarationStatement : public IStatementASTNode
+    {
+    public:
+        VariableDeclarationStatement(std::unique_ptr<TypedIdenfifier> typedIdentifier);
+
+        void Execute(PDSL_Runtime &runtime) override;
+    private:
+        std::unique_ptr<TypedIdenfifier> typedIdentifier;
+    };
+
     class FuncStatement : public IStatementASTNode
     {
     public:
