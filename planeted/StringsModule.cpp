@@ -16,6 +16,10 @@ namespace Planeted
 
     static Value intrinsic_toString(PDSL_Runtime &runtime, const std::vector<Value> &args)
     {
+        if(args.size() == 0)
+        {
+            return Value(std::string());
+        }
         PLUtils::ExpectArgsCount(args, 1, PLNames::ConstructorString);
         return Value(args[0].ToString());
     }
