@@ -48,7 +48,14 @@ namespace Planeted
             }
             else
             {
-                result = this->parseExpressionStatement();
+                if(this->nextToken.TokenType == TokenTypeEnum::Colon)
+                {
+                    result = this->parseVariableDeclarationStatement();
+                }
+                else
+                {
+                    result = this->parseExpressionStatement();
+                }
             }
             break;
         }
@@ -115,6 +122,16 @@ namespace Planeted
 
         return std::make_unique<ReturnStatement>(std::move(expression));
     }
+
+    std::unique_ptr<IStatementASTNode> Parser::parseVariableDeclarationStatement()
+    {
+        std::unique_ptr<TypedIdenfifier> typedIdenfifier = this->parseTypedIdentifier();
+
+        this->expect(TokenTypeEnum::Semicolon);
+
+        return std::make_unique<VariableDeclarationStatement>(std::move(typedIdenfifier));
+    }
+
 
     std::unique_ptr<IStatementASTNode> Parser::parseAssignmentStatement()
     {
