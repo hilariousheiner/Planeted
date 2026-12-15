@@ -5,6 +5,10 @@
 
 namespace Planeted
 {
+    static Value builtin_mesh(PDSL_Runtime &runtime, const std::vector<Value> &args)
+    {
+        return Value(Mesh());
+    }
     static Value builtin_subdivide(PDSL_Runtime &runtime, const std::vector<Value> &args)
     {
         Mesh m = PLUtils::GetMeshArg(args, 0, PLNames::FunctionSubdivide);
@@ -79,6 +83,8 @@ namespace Planeted
         PLTypeInfo *tupleTypeInfo = runtime.TuplesMod->GetTupleTypeInfo();
         PLTypeInfo *floatTypeInfo = runtime.FloatsMod->GetFloatTypeInfo();
         PLTypeInfo *field3TypeInfo = runtime.FieldsMod->GetField3TypeInfo();
+
+        runtime.DefineFunction(PLNames::ConstructorMesh, {}, builtin_mesh);
 
         runtime.DefineFunction(PLNames::FunctionDisplace, {this->meshTypeInfo, field3TypeInfo, floatTypeInfo}, builtin_displaceNormal);
 
