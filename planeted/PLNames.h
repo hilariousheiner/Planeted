@@ -71,13 +71,13 @@ namespace Planeted
         constexpr const char* TypeWhiteNoise3 = "whiteNoise3";
 
         constexpr const char* ConstructorBool = "bool";
+        constexpr const char* ConstructorFBMParameters = "fbmParameters";
         constexpr const char* ConstructorFloat = "float";
         constexpr const char* ConstructorInt = "int";
         constexpr const char* ConstructorMesh = "mesh";
         constexpr const char* ConstructorList = "list";
         constexpr const char* ConstructorString = "string";
-
-        constexpr const char* ConstructorFBMParameters = "fbmParameters";
+        constexpr const char* ConstructorTuple = "tuple";
 
         constexpr const char* ConstructorField1 = "field1";
 
