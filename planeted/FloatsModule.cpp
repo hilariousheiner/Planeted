@@ -6,6 +6,10 @@
 
 namespace Planeted
 {
+    static Value builtin_float(PDSL_Runtime& runtime, const std::vector<Value>& args)
+    {
+        return Value(0.0f);
+    }
     static Value builtin_negFloat(PDSL_Runtime &runtime, const std::vector<Value> &args)
     {
         float operand = PLUtils::GetFloatArg(args, 0, PLNames::FunctionNeg);
@@ -37,6 +41,8 @@ namespace Planeted
     FloatsModule::FloatsModule(PDSL_Runtime &runtime)
     {
         this->floatTypeInfo = runtime.DefineType(PLNames::TypeFloat, ValueTypeEnum::Bool, nullptr);
+
+        runtime.DefineFunction(PLNames::ConstructorFloat, {}, builtin_float);
 
         runtime.DefineFunction(PLNames::FunctionNeg, {this->floatTypeInfo}, builtin_negFloat);
         runtime.DefineFunction(PLNames::FunctionAdd, {this->floatTypeInfo, this->floatTypeInfo}, builtin_addFloats);

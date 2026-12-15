@@ -71,6 +71,7 @@ namespace Planeted
         constexpr const char* TypeWhiteNoise3 = "whiteNoise3";
 
         constexpr const char* ConstructorBool = "bool";
+        constexpr const char* ConstructorFloat = "float";
         constexpr const char* ConstructorInt = "int";
 
         constexpr const char* ConstructorString = "str"; // rename to string
