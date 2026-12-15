@@ -132,6 +132,25 @@ namespace Planeted
         return result;
     }
 
+    void PDSL_Runtime::DeclareVariable(std::string name, std::string typeName)
+    {
+        std::unordered_map<std::string, Value>::const_iterator it = this->environment.find(name);
+        if(it != this->environment.end())
+        {
+            throw std::runtime_error("Redeclaration error: Variable " + name + " was already declared.");
+        }
+
+        PLTypeInfo *typeInfo = this->FindType(typeName);
+        if(typeInfo == nullptr)
+        {
+            throw std::runtime_error("Error: " + typeName + " does not denote a type.");
+        }
+
+        Value initializer = this->CallFunction(typeName, {});
+
+        this->environment.insert({name, initializer});
+    }
+
     void PDSL_Runtime::DeclareVariable(std::string name, Value initializer)
     {
         std::unordered_map<std::string, Value>::const_iterator it = this->environment.find(name);
