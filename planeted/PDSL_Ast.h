@@ -188,6 +188,15 @@ namespace Planeted
         std::unique_ptr<IExpressionASTNode> expression;
     };
 
+    class TypedIdenfifier
+    {
+    public:
+        TypedIdenfifier(std::string name, std::string typeName);
+
+        std::string Name;
+        std::string TypeName;
+    };
+
     class FuncStatement : public IStatementASTNode
     {
     public:

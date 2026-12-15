@@ -174,6 +174,10 @@ namespace Planeted
         this->expression->Eval(runtime);
     }
 
+    TypedIdenfifier::TypedIdenfifier(std::string name, std::string typeName)
+        : Name(name), TypeName(typeName)
+    { }
+
     FuncStatement::FuncStatement(std::string name, std::unique_ptr<IStatementASTNode> functionBody)
         : name(name), functionBody(std::move(functionBody))
     {}
