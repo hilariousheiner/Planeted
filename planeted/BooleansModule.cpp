@@ -6,7 +6,7 @@
 
 namespace Planeted
 {
-    static Value builtin_bool(PDSL_Runtime &runtime, const std::vector<Value> &args)
+    static Value builtin_copyBool(PDSL_Runtime &runtime, const std::vector<Value> &args)
     {
         return Value(PLUtils::GetBoolArg(args, 0, PLNames::ConstructorBool));
     }
@@ -24,7 +24,7 @@ namespace Planeted
     {
         this->booleanTypeInfo = runtime.DefineType(PLNames::TypeBool, ValueTypeEnum::Bool, nullptr);
 
-        runtime.DefineFunction(PLNames::ConstructorBool, {this->booleanTypeInfo}, builtin_bool);
+        runtime.DefineFunction(PLNames::ConstructorBool, {this->booleanTypeInfo}, builtin_copyBool);
         runtime.DefineFunction(PLNames::FunctionEq, {this->booleanTypeInfo, this->booleanTypeInfo}, builtin_eqBools);
     }
 
