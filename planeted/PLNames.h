@@ -73,6 +73,8 @@ namespace Planeted
         constexpr const char* ConstructorBool = "bool";
         constexpr const char* ConstructorFBMParameters = "fbmParameters";
         constexpr const char* ConstructorField1 = "field1";
+        constexpr const char* ConstructorField2 = "field2";
+        constexpr const char* ConstructorField3 = "field3";
         constexpr const char* ConstructorFloat = "float";
         constexpr const char* ConstructorInt = "int";
         constexpr const char* ConstructorMesh = "mesh";

@@ -333,6 +333,19 @@ namespace Planeted
         return Value(fieldValue);
     }
 
+    static Value builtin_field2(PDSL_Runtime &runtime, const std::vector<Value> &args)
+    {
+        FieldValue fieldValue(std::make_unique<ConstantField2>(0));
+
+        return Value(fieldValue);
+    }
+    static Value builtin_field3(PDSL_Runtime &runtime, const std::vector<Value> &args)
+    {
+        FieldValue fieldValue(std::make_unique<ConstantField3>(0));
+
+        return Value(fieldValue);
+    }
+
     //------------------------------------------------
 
     static Value builtin_fbmParameters(PDSL_Runtime &runtime, const std::vector<Value> &args)
@@ -590,6 +603,9 @@ namespace Planeted
         runtime.DefineFunction(PLNames::FunctionSetNormalizeFBM, {this->fbmParametersTypeInfo, boolTypeInfo}, builtin_setNormalizeFBM);
 
         runtime.DefineFunction(PLNames::ConstructorField1, {}, builtin_field1);
+        runtime.DefineFunction(PLNames::ConstructorField2, {}, builtin_field2);
+        runtime.DefineFunction(PLNames::ConstructorField3, {}, builtin_field3);
+
         runtime.DefineFunction(PLNames::ConstructorField1, {floatTypeInfo}, builtin_field1FromFloat);
 
         runtime.DefineFunction(PLNames::ConstructorPerlinNoise1, {}, builtin_perlinNoise1);
