@@ -412,6 +412,20 @@ namespace Planeted
         return std::make_unique<ListExpression>(std::move(args));
     }
 
+    std::unique_ptr<TypedIdenfifier> Parser::parseTypedIdentifier()
+    {
+        // identifier
+        std::string name = this->expect(TokenTypeEnum::Identifier).Lexeme;
+
+        // :
+        this->expect(TokenTypeEnum::Colon);
+
+        // identifier
+        std::string typeName = this->expect(TokenTypeEnum::Identifier).Lexeme;
+
+        return std::make_unique<TypedIdenfifier>(name, typeName);
+    }
+
     void Parser::advance()
     {
         this->currentToken = this->nextToken;

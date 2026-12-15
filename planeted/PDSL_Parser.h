@@ -56,6 +56,8 @@ namespace Planeted
 
         std::unique_ptr<IExpressionASTNode> parseListExpression();
 
+        std::unique_ptr<TypedIdenfifier> parseTypedIdentifier();
+
         void advance();
 
         Token expect(TokenTypeEnum tokenType);
