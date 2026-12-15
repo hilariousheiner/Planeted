@@ -317,6 +317,13 @@ namespace Planeted
     }
 
     //--------------------------------------------
+    static Value builtin_field1(PDSL_Runtime &runtime, const std::vector<Value> &args)
+    {
+        FieldValue fieldValue(std::make_unique<ConstantField1>(0));
+
+        return Value(fieldValue);
+    }
+
     static Value builtin_field1FromFloat(PDSL_Runtime &runtime, const std::vector<Value> &args)
     {
         float constant = PLUtils::GetFloatArg(args, 0, PLNames::ConstructorField1);
@@ -582,6 +589,7 @@ namespace Planeted
         runtime.DefineFunction(PLNames::FunctionSetStartFrequency, {this->fbmParametersTypeInfo, floatTypeInfo}, builtin_setStartFrequency);
         runtime.DefineFunction(PLNames::FunctionSetNormalizeFBM, {this->fbmParametersTypeInfo, boolTypeInfo}, builtin_setNormalizeFBM);
 
+        runtime.DefineFunction(PLNames::ConstructorField1, {}, builtin_field1);
         runtime.DefineFunction(PLNames::ConstructorField1, {floatTypeInfo}, builtin_field1FromFloat);
 
         runtime.DefineFunction(PLNames::ConstructorPerlinNoise1, {}, builtin_perlinNoise1);
