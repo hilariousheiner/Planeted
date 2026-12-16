@@ -1,0 +1,6 @@
+a : int;
+log(a);
+a = 10;
+log(a);
+b : int = 3; 
+log(b);
