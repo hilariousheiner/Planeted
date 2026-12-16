@@ -1,6 +1,6 @@
 setDebugFlag(true);
 
-n = perlinNoise1();
+n : field1 = perlinNoise1();
 setSeed(n, 12345);
 setSeed(n, "12345");
 //setSeed(n, (1,2,3,4,5));

@@ -1,4 +1,4 @@
 setDebugFlag(true);
 
-text = "hello, world!";
+text : string = "hello, world!";
 log(text);

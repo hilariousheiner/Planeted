@@ -1,20 +1,20 @@
 import "../lib/stdlib.pdsl" 
 
-fbmParams = fbmParameters();
+fbmParams : fbmParameters;
 fbmParams = setNumberOfOctaves(fbmParams, 6);
 fbmParams = setLacunarity(fbmParams, 2.0);
 fbmParams = setPersistence(fbmParams, 0.5);
 fbmParams = setStartFrequency(fbmParams, 1.0);
 fbmParams = setNormalizeFBM(fbmParams, true);
 
-n1 = pow(abs(fbm(perlinNoise1("11836-Eileen"), fbmParams)), 1.0);
-n2 = pow(abs(fbm(perlinNoise2("11836-Eileen"), fbmParams)), 1.0);
-n3 = pow(abs(fbm(perlinNoise3("11836-Eileen"), fbmParams)), 1.0);
+n1 : field1 = pow(abs(fbm(perlinNoise1("11836-Eileen"), fbmParams)), 1.0);
+n2 : field2 = pow(abs(fbm(perlinNoise2("11836-Eileen"), fbmParams)), 1.0);
+n3 : field3 = pow(abs(fbm(perlinNoise3("11836-Eileen"), fbmParams)), 1.0);
 
 savePGM(n1, "test_PerlinPlain1D");
 savePGM(n2, "test_PerlinPlain2D");
 savePGM(n3, "test_PerlinPlain3D");
 
-m = load("../lib/icosphere2.pdsl");
+m : mesh = load("../lib/icosphere2.pdsl");
 m = calculateNormals(m);
 return displace(m, n3, 0.25);
