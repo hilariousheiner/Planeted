@@ -3,6 +3,15 @@
 
 namespace Planeted
 {
+    class PDSL_Runtime;
 
+    class APLModule
+    {
+    public:
+        APLModule(PDSL_Runtime &runtime);
+
+    protected:
+        PDSL_Runtime &runtime;
+    };
 }
 #endif // PLANETED_IPLMODULE_H
