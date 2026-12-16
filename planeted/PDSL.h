@@ -49,7 +49,6 @@ namespace Planeted
         PLTypeInfo *GetTypeInfo(const Value &value) const;
 
         void DeclareVariable(std::string name, std::string typeName, Value initializer);
-        void DeclareVariable(std::string name, Value initializer);
         Value GetVariableValue(const std::string &name) const;
         void SetVariableValue(std::string name, Value value);
 
