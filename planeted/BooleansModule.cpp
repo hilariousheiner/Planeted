@@ -24,7 +24,7 @@ namespace Planeted
     }
 
     BooleansModule::BooleansModule(PDSL_Runtime &runtime)
-        : runtime(runtime)
+        : APLModule(runtime)
     {
         this->booleanTypeInfo = runtime.DefineType(PLNames::TypeBool, ValueTypeEnum::Bool, nullptr);
 

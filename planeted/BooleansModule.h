@@ -1,6 +1,7 @@
 #ifndef PLANETED_BOOLEANSMODULE_H
 #define PLANETED_BOOLEANSMODULE_H
 
+#include "APLModule.h"
 #include "PLTypeInfo.h"
 #include "PDSL_Value.h"
 
@@ -8,7 +9,7 @@ namespace Planeted
 {
     class PDSL_Runtime;
 
-    class BooleansModule
+    class BooleansModule : public APLModule
     {
     public:
         BooleansModule(PDSL_Runtime &runtime);
@@ -18,7 +19,7 @@ namespace Planeted
         bool ToBool(const Value &operand);
 
     private:
-        PDSL_Runtime &runtime;
+        //PDSL_Runtime &runtime;
 
         PLTypeInfo *booleanTypeInfo;
     };
