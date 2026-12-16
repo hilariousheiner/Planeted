@@ -177,8 +177,8 @@ namespace Planeted
         std::unordered_map<std::string, Value>::const_iterator it = this->environment.find(name);
         if(it == this->environment.end())
         {
-            this->DeclareVariable(name, value);
-            //throw std::runtime_error("Cannot assign to undeclared variable " + name + ".");
+            //this->DeclareVariable(name, value);
+            throw std::runtime_error("Cannot assign to undeclared variable " + name + ".");
         }
         else
         {
