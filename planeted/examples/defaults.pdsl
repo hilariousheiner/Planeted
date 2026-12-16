@@ -1,0 +1,14 @@
+log(bool());
+log(fbmParameters());
+log(float());
+log(int());
+log(mesh());
+log(list());
+log(string());
+log(tuple());
+log(field1());
+log(field2());
+log(field3());
+log(whiteNoise1()); 
+log(whiteNoise2());
+log(whiteNoise3());
