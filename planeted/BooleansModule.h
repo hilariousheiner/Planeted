@@ -19,8 +19,6 @@ namespace Planeted
         bool ToBool(const Value &operand);
 
     private:
-        //PDSL_Runtime &runtime;
-
         PLTypeInfo *booleanTypeInfo;
     };
 }
