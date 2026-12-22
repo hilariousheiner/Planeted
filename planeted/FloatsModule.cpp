@@ -39,16 +39,17 @@ namespace Planeted
     }
 
     FloatsModule::FloatsModule(PDSL_Runtime &runtime)
+        : APLModule(runtime)
     {
-        this->floatTypeInfo = runtime.DefineType(PLNames::TypeFloat, ValueTypeEnum::Bool, nullptr);
+        this->floatTypeInfo = this->runtime.DefineType(PLNames::TypeFloat, ValueTypeEnum::Bool, nullptr);
 
-        runtime.DefineFunction(PLNames::ConstructorFloat, {}, builtin_float);
+        this->runtime.DefineFunction(PLNames::ConstructorFloat, {}, builtin_float);
 
-        runtime.DefineFunction(PLNames::FunctionNeg, {this->floatTypeInfo}, builtin_negFloat);
-        runtime.DefineFunction(PLNames::FunctionAdd, {this->floatTypeInfo, this->floatTypeInfo}, builtin_addFloats);
-        runtime.DefineFunction(PLNames::FunctionMul, {this->floatTypeInfo, this->floatTypeInfo}, builtin_mulFloats);
+        this->runtime.DefineFunction(PLNames::FunctionNeg, {this->floatTypeInfo}, builtin_negFloat);
+        this->runtime.DefineFunction(PLNames::FunctionAdd, {this->floatTypeInfo, this->floatTypeInfo}, builtin_addFloats);
+        this->runtime.DefineFunction(PLNames::FunctionMul, {this->floatTypeInfo, this->floatTypeInfo}, builtin_mulFloats);
 
-        runtime.DefineFunction(PLNames::ConstructorBool, {this->floatTypeInfo}, builtin_boolFromFloat);
+        this->runtime.DefineFunction(PLNames::ConstructorBool, {this->floatTypeInfo}, builtin_boolFromFloat);
     }
 
     PLTypeInfo *FloatsModule::GetFloatTypeInfo() const
