@@ -62,20 +62,21 @@ namespace Planeted
     }
 
     IntsModule::IntsModule(PDSL_Runtime &runtime)
+        : APLModule(runtime)
     {
-        this->integerTypeInfo = runtime.DefineType(PLNames::TypeInt, ValueTypeEnum::Int, nullptr);
+        this->integerTypeInfo = this->runtime.DefineType(PLNames::TypeInt, ValueTypeEnum::Int, nullptr);
 
-        runtime.DefineFunction(PLNames::ConstructorInt, {}, builtin_int);
+        this->runtime.DefineFunction(PLNames::ConstructorInt, {}, builtin_int);
 
-        runtime.DefineFunction(PLNames::FunctionNeg, {this->integerTypeInfo}, builtin_negInt);
-        runtime.DefineFunction(PLNames::FunctionAdd, {this->integerTypeInfo, this->integerTypeInfo}, builtin_addInts);
-        runtime.DefineFunction(PLNames::FunctionMul, {this->integerTypeInfo, this->integerTypeInfo}, builtin_mulInts);
+        this->runtime.DefineFunction(PLNames::FunctionNeg, {this->integerTypeInfo}, builtin_negInt);
+        this->runtime.DefineFunction(PLNames::FunctionAdd, {this->integerTypeInfo, this->integerTypeInfo}, builtin_addInts);
+        this->runtime.DefineFunction(PLNames::FunctionMul, {this->integerTypeInfo, this->integerTypeInfo}, builtin_mulInts);
 
-        runtime.DefineFunction(PLNames::FunctionEq, {this->integerTypeInfo, this->integerTypeInfo}, builtin_eqInts);
-        runtime.DefineFunction(PLNames::FunctionGt, {this->integerTypeInfo, this->integerTypeInfo}, builtin_gtInts);
-        runtime.DefineFunction(PLNames::FunctionLt, {this->integerTypeInfo, this->integerTypeInfo}, builtin_ltInts);
+        this->runtime.DefineFunction(PLNames::FunctionEq, {this->integerTypeInfo, this->integerTypeInfo}, builtin_eqInts);
+        this->runtime.DefineFunction(PLNames::FunctionGt, {this->integerTypeInfo, this->integerTypeInfo}, builtin_gtInts);
+        this->runtime.DefineFunction(PLNames::FunctionLt, {this->integerTypeInfo, this->integerTypeInfo}, builtin_ltInts);
 
-        runtime.DefineFunction(PLNames::ConstructorBool, {this->integerTypeInfo}, builtin_boolFromInt);
+        this->runtime.DefineFunction(PLNames::ConstructorBool, {this->integerTypeInfo}, builtin_boolFromInt);
     }
 
     PLTypeInfo *IntsModule::GetIntegerTypeInfo() const
