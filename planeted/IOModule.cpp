@@ -44,15 +44,16 @@ namespace Planeted
     }
 
     IOModule::IOModule(PDSL_Runtime &runtime)
+        : APLModule(runtime)
     {
-        PLTypeInfo *field1TypeInfo = runtime.FieldsMod->GetField1TypeInfo();
-        PLTypeInfo *field2TypeInfo = runtime.FieldsMod->GetField2TypeInfo();
-        PLTypeInfo *field3TypeInfo = runtime.FieldsMod->GetField3TypeInfo();
+        PLTypeInfo *field1TypeInfo = this->runtime.FieldsMod->GetField1TypeInfo();
+        PLTypeInfo *field2TypeInfo = this->runtime.FieldsMod->GetField2TypeInfo();
+        PLTypeInfo *field3TypeInfo = this->runtime.FieldsMod->GetField3TypeInfo();
 
-        PLTypeInfo *stringTypeInfo = runtime.StringsMod->GetStringTypeInfo();
+        PLTypeInfo *stringTypeInfo = this->runtime.StringsMod->GetStringTypeInfo();
 
-        runtime.DefineFunction("savePGM", {field1TypeInfo, stringTypeInfo}, builtin_savePGM1);
-        runtime.DefineFunction("savePGM", {field2TypeInfo, stringTypeInfo}, builtin_savePGM2);
-        runtime.DefineFunction("savePGM", {field3TypeInfo, stringTypeInfo}, builtin_savePGM3);
+        this->runtime.DefineFunction("savePGM", {field1TypeInfo, stringTypeInfo}, builtin_savePGM1);
+        this->runtime.DefineFunction("savePGM", {field2TypeInfo, stringTypeInfo}, builtin_savePGM2);
+        this->runtime.DefineFunction("savePGM", {field3TypeInfo, stringTypeInfo}, builtin_savePGM3);
     }
 }
