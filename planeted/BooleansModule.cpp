@@ -26,11 +26,11 @@ namespace Planeted
     BooleansModule::BooleansModule(PDSL_Runtime &runtime)
         : APLModule(runtime)
     {
-        this->booleanTypeInfo = runtime.DefineType(PLNames::TypeBool, ValueTypeEnum::Bool, nullptr);
+        this->booleanTypeInfo = this->runtime.DefineType(PLNames::TypeBool, ValueTypeEnum::Bool, nullptr);
 
-        runtime.DefineFunction(PLNames::ConstructorBool, {}, builtin_bool);
-        runtime.DefineFunction(PLNames::ConstructorBool, {this->booleanTypeInfo}, builtin_copyBool);
-        runtime.DefineFunction(PLNames::FunctionEq, {this->booleanTypeInfo, this->booleanTypeInfo}, builtin_eqBools);
+        this->runtime.DefineFunction(PLNames::ConstructorBool, {}, builtin_bool);
+        this->runtime.DefineFunction(PLNames::ConstructorBool, {this->booleanTypeInfo}, builtin_copyBool);
+        this->runtime.DefineFunction(PLNames::FunctionEq, {this->booleanTypeInfo, this->booleanTypeInfo}, builtin_eqBools);
     }
 
     PLTypeInfo *BooleansModule::GetBooleanTypeInfo() const
