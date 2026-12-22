@@ -1,13 +1,14 @@
 #ifndef PLANETED_FIELDSMODULE_H
 #define PLANETED_FIELDSMODULE_H
 
+#include "APLModule.h"
 #include "PLTypeInfo.h"
 
 namespace Planeted
 {
     class PDSL_Runtime;
 
-    class FieldsModule
+    class FieldsModule : public APLModule
     {
     public:
         FieldsModule(PDSL_Runtime &runtime);
