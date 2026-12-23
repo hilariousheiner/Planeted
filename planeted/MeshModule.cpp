@@ -76,24 +76,25 @@ namespace Planeted
     }
 
     MeshModule::MeshModule(PDSL_Runtime &runtime)
+        : APLModule(runtime)
     {
-        this->meshTypeInfo = runtime.DefineType(PLNames::TypeMesh, ValueTypeEnum::Mesh, nullptr);
+        this->meshTypeInfo = this->runtime.DefineType(PLNames::TypeMesh, ValueTypeEnum::Mesh, nullptr);
 
-        PLTypeInfo *intTypeInfo = runtime.IntsMod->GetIntegerTypeInfo();
-        PLTypeInfo *tupleTypeInfo = runtime.TuplesMod->GetTupleTypeInfo();
-        PLTypeInfo *floatTypeInfo = runtime.FloatsMod->GetFloatTypeInfo();
-        PLTypeInfo *field3TypeInfo = runtime.FieldsMod->GetField3TypeInfo();
+        PLTypeInfo *intTypeInfo = this->runtime.IntsMod->GetIntegerTypeInfo();
+        PLTypeInfo *tupleTypeInfo = this->runtime.TuplesMod->GetTupleTypeInfo();
+        PLTypeInfo *floatTypeInfo = this->runtime.FloatsMod->GetFloatTypeInfo();
+        PLTypeInfo *field3TypeInfo = this->runtime.FieldsMod->GetField3TypeInfo();
 
-        runtime.DefineFunction(PLNames::ConstructorMesh, {}, builtin_mesh);
+        this->runtime.DefineFunction(PLNames::ConstructorMesh, {}, builtin_mesh);
 
-        runtime.DefineFunction(PLNames::FunctionDisplace, {this->meshTypeInfo, field3TypeInfo, floatTypeInfo}, builtin_displaceNormal);
+        this->runtime.DefineFunction(PLNames::FunctionDisplace, {this->meshTypeInfo, field3TypeInfo, floatTypeInfo}, builtin_displaceNormal);
 
-        runtime.DefineFunction(PLNames::FunctionSubdivide, {this->meshTypeInfo, intTypeInfo}, builtin_subdivide);
-        runtime.DefineFunction(PLNames::FunctionSubdivide, {tupleTypeInfo, intTypeInfo}, builtin_subdivideTuple);
+        this->runtime.DefineFunction(PLNames::FunctionSubdivide, {this->meshTypeInfo, intTypeInfo}, builtin_subdivide);
+        this->runtime.DefineFunction(PLNames::FunctionSubdivide, {tupleTypeInfo, intTypeInfo}, builtin_subdivideTuple);
 
-        runtime.DefineFunction(PLNames::FunctionTessellate, {this->meshTypeInfo, intTypeInfo}, builtin_tessellate);
-        runtime.DefineFunction(PLNames::FunctionProjectToUnitSphere, {this->meshTypeInfo}, builtin_projectToUnitSphere);
-        runtime.DefineFunction(PLNames::FunctionCalculateNormals, {this->meshTypeInfo}, builtin_calculateNormals);
+        this->runtime.DefineFunction(PLNames::FunctionTessellate, {this->meshTypeInfo, intTypeInfo}, builtin_tessellate);
+        this->runtime.DefineFunction(PLNames::FunctionProjectToUnitSphere, {this->meshTypeInfo}, builtin_projectToUnitSphere);
+        this->runtime.DefineFunction(PLNames::FunctionCalculateNormals, {this->meshTypeInfo}, builtin_calculateNormals);
     }
 
     PLTypeInfo *MeshModule::GetMeshTypeInfo() const
