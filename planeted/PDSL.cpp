@@ -133,49 +133,6 @@ namespace Planeted
         return result;
     }
 
-    void PDSL_Runtime::DeclareVariable(std::string name, std::string typeName, Value initializer)
-    {
-        std::unordered_map<std::string, Value>::const_iterator it = this->environment.find(name);
-        if(it != this->environment.end())
-        {
-            throw std::runtime_error("Redeclaration error: Variable " + name + " was already declared.");
-        }
-
-        PLTypeInfo *typeInfo = this->FindType(typeName);
-        if(typeInfo == nullptr)
-        {
-            throw std::runtime_error("Error: " + typeName + " does not denote a type.");
-        }
-
-        if(initializer.IsNull())
-        {
-            initializer = this->CallFunction(typeName, {});
-        }
-        this->environment.insert({name, initializer});
-    }
-
-    Value PDSL_Runtime::GetVariableValue(const std::string &name) const
-    {
-        std::unordered_map<std::string, Value>::const_iterator it = this->environment.find(name);
-        if(it == this->environment.end())
-        {
-            throw std::runtime_error("Error: Use of undeclared variable: " + name + ".");
-        }
-        return it->second;
-    }
-    void PDSL_Runtime::SetVariableValue(std::string name, Value value)
-    {
-        std::unordered_map<std::string, Value>::const_iterator it = this->environment.find(name);
-        if(it == this->environment.end())
-        {
-            throw std::runtime_error("Cannot assign to undeclared variable " + name + ".");
-        }
-        else
-        {
-            this->environment[name] = value;
-        }
-    }
-
     void PDSL_Runtime::DefineIntrinsicFunction(std::string name, BuiltinFunction::BuiltinFunctionPtr fn)
     {
         this->intrinsicFunctionsTable[name] = fn;
@@ -249,15 +206,6 @@ namespace Planeted
         return nullptr;
     }
 
-    void PDSL_Runtime::DumpEnvironment()
-    {
-        std::cout << "environment: \n";
-        for(auto &v : this->environment)
-        {
-            std::cout << v.first << "\n";
-        }
-    }
-
     std::string PDSL_Runtime::ResolvePath(const std::string &filename) const
     {
         std::string current;
@@ -307,7 +255,7 @@ namespace Planeted
 
         if(runtime.DebugFlag)
         {
-            runtime.DumpEnvironment();
+            runtime.VariablesMod->DumpEnvironment();
         }
 
         runtime.FileStack.pop_back();

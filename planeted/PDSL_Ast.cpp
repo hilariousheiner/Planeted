@@ -29,7 +29,7 @@ namespace Planeted
 
     Value VariableExpression::Eval(PDSL_Runtime &runtime)
     {
-        return runtime.GetVariableValue(this->identifier);
+        return runtime.VariablesMod->GetVariableValue(this->identifier);
     }
 
     CallExpression::CallExpression(std::string name, std::vector<std::unique_ptr<IExpressionASTNode>> args)
@@ -144,7 +144,7 @@ namespace Planeted
 
     void AssignmentStatement::Execute(PDSL_Runtime &runtime)
     {
-        runtime.SetVariableValue(this->name, this->expression->Eval(runtime));
+        runtime.VariablesMod->SetVariableValue(this->name, this->expression->Eval(runtime));
     }
 
     ImportStatement::ImportStatement(std::string path)
@@ -189,7 +189,7 @@ namespace Planeted
         {
             initializer = this->initializerExp->Eval(runtime);
         }
-        runtime.DeclareVariable(this->typedIdentifier->Name, this->typedIdentifier->TypeName, initializer);
+        runtime.VariablesMod->DeclareVariable(this->typedIdentifier->Name, this->typedIdentifier->TypeName, initializer);
     }
 
     FuncStatement::FuncStatement(std::string name, std::unique_ptr<IStatementASTNode> functionBody)

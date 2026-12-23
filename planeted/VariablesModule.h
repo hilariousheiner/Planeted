@@ -1,7 +1,10 @@
 #ifndef PLANETED_VARIABLESMODULE_H
 #define PLANETED_VARIABLESMODULE_H
 
+#include <string>
+
 #include "APLModule.h"
+#include "PDSL_Value.h"
 
 namespace Planeted
 {
@@ -11,6 +14,15 @@ namespace Planeted
     {
     public:
         VariablesModule(PDSL_Runtime &runtime);
+
+        void DeclareVariable(std::string name, std::string typeName, Value initializer);
+        Value GetVariableValue(const std::string &name) const;
+        void SetVariableValue(std::string name, Value value);
+
+        void DumpEnvironment();
+
+    private:
+        std::unordered_map<std::string, Value> environment;
     };
 }
 
