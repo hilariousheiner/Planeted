@@ -47,6 +47,7 @@ namespace Planeted
 
     PDSL_Runtime::PDSL_Runtime()
     {
+        this->VariablesMod = std::make_unique<VariablesModule>(*this);
         this->OperatorsMod = std::make_unique<OperatorsModule>(*this);
 
         this->BooleansMod = std::make_unique<BooleansModule>(*this);

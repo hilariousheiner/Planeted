@@ -22,6 +22,7 @@
 #include "StringsModule.h"
 #include "TuplesModule.h"
 #include "Utils.h"
+#include "VariablesModule.h"
 
 #include "PDSL_Lexer.h"
 #include "PDSL_Token.h"
@@ -70,6 +71,8 @@ namespace Planeted
         Value Result;
         bool DebugFlag = false;
         bool PrintTokensFlag = false;
+
+        std::unique_ptr<VariablesModule> VariablesMod;
 
         std::unique_ptr<BooleansModule> BooleansMod;
         std::unique_ptr<FieldsModule> FieldsMod;
