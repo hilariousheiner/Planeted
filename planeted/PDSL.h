@@ -34,15 +34,16 @@
 
 namespace Planeted
 {
-    struct PDSL_Runtime;
+    class PDSL_Runtime;
 
     void PDSL_Run(const std::string &code, PDSL_Runtime &runtime);
     void PDSL_RunFile(const std::string &filename, PDSL_Runtime &runtime);
 
     Value PDSL_Load(const std::string &filename, PDSL_Runtime &runtime);
 
-    struct PDSL_Runtime
+    class PDSL_Runtime
     {
+    public:
         PDSL_Runtime();
 
         PLTypeInfo *DefineType(std::string name, ValueTypeEnum valueType, PLTypeInfo *baseType);
