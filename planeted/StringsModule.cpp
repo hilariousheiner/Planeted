@@ -32,13 +32,14 @@ namespace Planeted
     }
 
     StringsModule::StringsModule(PDSL_Runtime &runtime)
+        : APLModule(runtime)
     {
-        this->stringTypeInfo = runtime.DefineType(PLNames::TypeString, ValueTypeEnum::String, nullptr);
+        this->stringTypeInfo = this->runtime.DefineType(PLNames::TypeString, ValueTypeEnum::String, nullptr);
 
-        runtime.DefineFunction(PLNames::FunctionAdd, {this->stringTypeInfo, this->stringTypeInfo}, builtin_addStrings);
-        runtime.DefineIntrinsicFunction(PLNames::ConstructorString, intrinsic_toString);
+        this->runtime.DefineFunction(PLNames::FunctionAdd, {this->stringTypeInfo, this->stringTypeInfo}, builtin_addStrings);
+        this->runtime.DefineIntrinsicFunction(PLNames::ConstructorString, intrinsic_toString);
 
-        runtime.DefineFunction(PLNames::ConstructorBool, {this->stringTypeInfo}, builtin_stringToBool);
+        this->runtime.DefineFunction(PLNames::ConstructorBool, {this->stringTypeInfo}, builtin_stringToBool);
     }
 
     PLTypeInfo *StringsModule::GetStringTypeInfo() const
