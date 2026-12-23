@@ -11,10 +11,11 @@ namespace Planeted
     }
 
     TuplesModule::TuplesModule(PDSL_Runtime &runtime)
+        : APLModule(runtime)
     {
-        this->tupleTypeInfo = runtime.DefineType(PLNames::TypeTuple, ValueTypeEnum::Tuple, nullptr);
+        this->tupleTypeInfo = this->runtime.DefineType(PLNames::TypeTuple, ValueTypeEnum::Tuple, nullptr);
 
-        runtime.DefineFunction(PLNames::ConstructorTuple, {}, builtin_tuple);
+        this->runtime.DefineFunction(PLNames::ConstructorTuple, {}, builtin_tuple);
     }
 
     PLTypeInfo *TuplesModule::GetTupleTypeInfo() const
