@@ -1,6 +1,7 @@
 #ifndef PLANETED_OPERATORSMODULE_H
 #define PLANETED_OPERATORSMODULE_H
 
+#include "APLModule.h"
 #include "PDSL_Token.h"
 #include "PDSL_Value.h"
 
@@ -8,7 +9,7 @@ namespace Planeted
 {
     class PDSL_Runtime;
 
-    class OperatorsModule
+    class OperatorsModule : public APLModule
     {
     public:
         OperatorsModule(PDSL_Runtime &runtime);
@@ -20,8 +21,6 @@ namespace Planeted
         Value fallbackNe(std::vector<Value> args);
         Value fallbackGe(std::vector<Value> args);
         Value fallbackLe(std::vector<Value> args);
-
-        PDSL_Runtime &runtime;
     };
 }
 #endif // PLANETED_OPERATORSMODULE_H
