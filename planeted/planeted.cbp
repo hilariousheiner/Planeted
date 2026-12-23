@@ -123,6 +123,8 @@
 		<Unit filename="ValueTypeEnum.h" />
 		<Unit filename="ValueTypeUtils.cpp" />
 		<Unit filename="ValueTypeUtils.h" />
+		<Unit filename="VariablesModule.cpp" />
+		<Unit filename="VariablesModule.h" />
 		<Unit filename="Vector2.cpp" />
 		<Unit filename="Vector2.h" />
 		<Unit filename="Vector3.cpp" />

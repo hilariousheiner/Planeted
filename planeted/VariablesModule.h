@@ -1,0 +1,9 @@
+#ifndef PLANETED_VARIABLESMODULE_H
+#define PLANETED_VARIABLESMODULE_H
+
+namespace Planeted
+{
+
+}
+
+#endif // PLANETED_VARIABLESMODULE_H
