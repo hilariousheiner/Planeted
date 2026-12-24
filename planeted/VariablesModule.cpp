@@ -12,7 +12,7 @@ namespace Planeted
 
     void VariablesModule::DeclareVariable(std::string name, std::string typeName, Value initializer)
     {
-        std::unordered_map<std::string, Value>::const_iterator it = this->environment.find(name);
+        std::unordered_map<std::string, PLVariable>::const_iterator it = this->environment.find(name);
         if(it != this->environment.end())
         {
             throw std::runtime_error("Redeclaration error: Variable " + name + " was already declared.");
@@ -28,28 +28,28 @@ namespace Planeted
         {
             initializer = this->runtime.CallFunction(typeName, {});
         }
-        this->environment.insert({name, initializer});
+        this->environment.insert({name, {name, initializer, typeInfo}});
     }
 
     Value VariablesModule::GetVariableValue(const std::string &name) const
     {
-        std::unordered_map<std::string, Value>::const_iterator it = this->environment.find(name);
+        std::unordered_map<std::string, PLVariable>::const_iterator it = this->environment.find(name);
         if(it == this->environment.end())
         {
             throw std::runtime_error("Error: Use of undeclared variable: " + name + ".");
         }
-        return it->second;
+        return it->second.value;
     }
     void VariablesModule::SetVariableValue(std::string name, Value value)
     {
-        std::unordered_map<std::string, Value>::const_iterator it = this->environment.find(name);
+        std::unordered_map<std::string, PLVariable>::const_iterator it = this->environment.find(name);
         if(it == this->environment.end())
         {
             throw std::runtime_error("Cannot assign to undeclared variable " + name + ".");
         }
         else
         {
-            this->environment[name] = value;
+            this->environment[name].value = value;
         }
     }
 

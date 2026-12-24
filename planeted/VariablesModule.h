@@ -5,6 +5,7 @@
 
 #include "APLModule.h"
 #include "PDSL_Value.h"
+#include "PLVariable.h"
 
 namespace Planeted
 {
@@ -22,7 +23,7 @@ namespace Planeted
         void DumpEnvironment();
 
     private:
-        std::unordered_map<std::string, Value> environment;
+        std::unordered_map<std::string, PLVariable> environment;
     };
 }
 
