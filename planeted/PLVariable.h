@@ -1,8 +1,9 @@
 #ifndef PLANETED_PLVARIABLE_H
-#endif // PLANETED_PLVARIABLE_H
+#define PLANETED_PLVARIABLE_H
 
 #include <string>
 
+#include "PDSL_Value.h"
 #include "PLTypeInfo.h"
 
 namespace Planeted
@@ -11,6 +12,7 @@ namespace Planeted
     {
     public:
         std::string Name;
+        Value value;
         PLTypeInfo* Type;
     };
 }
