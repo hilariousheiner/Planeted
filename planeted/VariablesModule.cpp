@@ -49,7 +49,16 @@ namespace Planeted
         }
         else
         {
-            this->environment[name].value = value;
+            PLTypeInfo* variableType = this->environment[name].Type;
+            PLTypeInfo* valueType = this->runtime.GetTypeInfo(value);
+            if(variableType == valueType)
+            {
+                this->environment[name].value = value;
+            }
+            else
+            {
+                throw std::runtime_error("Type mismatch error: cannot assign value of type " + valueType->ToString() + " to variable of type " +  variableType->ToString() + ".");
+            }
         }
     }
 
