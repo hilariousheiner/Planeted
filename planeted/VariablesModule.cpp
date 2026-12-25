@@ -35,36 +35,42 @@ namespace Planeted
 
     Value VariablesModule::GetVariableValue(const std::string &name) const
     {
-        const VariablesModule::Environment& current = this->environmentStack.back();
-
-        VariablesModule::Environment::const_iterator it = current.find(name);
-        if(it == current.end())
+        for(auto env = this->environmentStack.rbegin(); env != this->environmentStack.rend(); env++)
         {
-            throw std::runtime_error("Error: Use of undeclared variable: " + name + ".");
+            const VariablesModule::Environment::const_iterator it = env->find(name);
+            if (it != env->end())
+            {
+                return it->second.value;
+            }
         }
-        return it->second.value;
+        throw std::runtime_error("Error: Use of undeclared variable: " + name + ".");
     }
     void VariablesModule::SetVariableValue(std::string name, Value value)
     {
-        VariablesModule::Environment& current = this->environmentStack.back();
+        bool found = false;
+        for(auto env = this->environmentStack.rbegin(); env != this->environmentStack.rend(); env++)
+        {
+            const VariablesModule::Environment::iterator it = env->find(name);
+            if (it != env->end())
+            {
+                PLTypeInfo* variableType = it->second.Type;
+                PLTypeInfo* valueType = this->runtime.GetTypeInfo(value);
+                if(variableType == valueType)
+                {
+                    it->second.value = value;
+                }
+                else
+                {
+                    throw std::runtime_error("Type mismatch error: cannot assign value of type " + valueType->ToString() + " to variable of type " +  variableType->ToString() + ".");
+                }
+                found = true;
+                break;
+            }
+        }
 
-        VariablesModule::Environment::const_iterator it = current.find(name);
-        if(it == current.end())
+        if(found == false)
         {
             throw std::runtime_error("Cannot assign to undeclared variable " + name + ".");
-        }
-        else
-        {
-            PLTypeInfo* variableType = current[name].Type;
-            PLTypeInfo* valueType = this->runtime.GetTypeInfo(value);
-            if(variableType == valueType)
-            {
-                current[name].value = value;
-            }
-            else
-            {
-                throw std::runtime_error("Type mismatch error: cannot assign value of type " + valueType->ToString() + " to variable of type " +  variableType->ToString() + ".");
-            }
         }
     }
 
