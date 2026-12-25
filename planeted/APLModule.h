@@ -10,8 +10,8 @@ namespace Planeted
     public:
         APLModule(PDSL_Runtime &runtime);
 
-        void PushScope();
-        void PopScope();
+        virtual void PushScope();
+        virtual void PopScope();
     protected:
         PDSL_Runtime &runtime;
     };
