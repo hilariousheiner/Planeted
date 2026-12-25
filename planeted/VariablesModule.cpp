@@ -7,13 +7,15 @@ namespace Planeted
     VariablesModule::VariablesModule(PDSL_Runtime &runtime)
         : APLModule(runtime)
     {
-
+        this->environmentStack.push_back(VariablesModule::Environment{});
     }
 
     void VariablesModule::DeclareVariable(std::string name, std::string typeName, Value initializer)
     {
-        std::unordered_map<std::string, PLVariable>::const_iterator it = this->environment.find(name);
-        if(it != this->environment.end())
+        VariablesModule::Environment& current = this->environmentStack.back();
+
+        VariablesModule::Environment::const_iterator it = current.find(name);
+        if(it != current.end())
         {
             throw std::runtime_error("Redeclaration error: Variable " + name + " was already declared.");
         }
@@ -28,13 +30,15 @@ namespace Planeted
         {
             initializer = this->runtime.CallFunction(typeName, {});
         }
-        this->environment.insert({name, {name, initializer, typeInfo}});
+        current.insert({name, {name, initializer, typeInfo}});
     }
 
     Value VariablesModule::GetVariableValue(const std::string &name) const
     {
-        std::unordered_map<std::string, PLVariable>::const_iterator it = this->environment.find(name);
-        if(it == this->environment.end())
+        const VariablesModule::Environment& current = this->environmentStack.back();
+
+        VariablesModule::Environment::const_iterator it = current.find(name);
+        if(it == current.end())
         {
             throw std::runtime_error("Error: Use of undeclared variable: " + name + ".");
         }
@@ -42,18 +46,20 @@ namespace Planeted
     }
     void VariablesModule::SetVariableValue(std::string name, Value value)
     {
-        std::unordered_map<std::string, PLVariable>::const_iterator it = this->environment.find(name);
-        if(it == this->environment.end())
+        VariablesModule::Environment& current = this->environmentStack.back();
+
+        VariablesModule::Environment::const_iterator it = current.find(name);
+        if(it == current.end())
         {
             throw std::runtime_error("Cannot assign to undeclared variable " + name + ".");
         }
         else
         {
-            PLTypeInfo* variableType = this->environment[name].Type;
+            PLTypeInfo* variableType = current[name].Type;
             PLTypeInfo* valueType = this->runtime.GetTypeInfo(value);
             if(variableType == valueType)
             {
-                this->environment[name].value = value;
+                current[name].value = value;
             }
             else
             {
@@ -64,8 +70,10 @@ namespace Planeted
 
     void VariablesModule::DumpEnvironment()
     {
+        VariablesModule::Environment& current = this->environmentStack.back();
+
         std::cout << "environment: \n";
-        for(auto &v : this->environment)
+        for(auto &v : current)
         {
             std::cout << v.first << "\n";
         }

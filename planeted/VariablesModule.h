@@ -23,7 +23,8 @@ namespace Planeted
         void DumpEnvironment();
 
     private:
-        std::unordered_map<std::string, PLVariable> environment;
+        using Environment = std::unordered_map<std::string, PLVariable>;
+        std::vector<Environment> environmentStack;
     };
 }
 
