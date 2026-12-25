@@ -46,6 +46,9 @@ namespace Planeted
     public:
         PDSL_Runtime();
 
+        void PushScope();
+        void PopScope();
+
         PLTypeInfo *DefineType(std::string name, ValueTypeEnum valueType, PLTypeInfo *baseType);
         PLTypeInfo *FindType(std::string name) const;
         PLTypeInfo *GetTypeInfo(const Value &value) const;

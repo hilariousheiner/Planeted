@@ -67,6 +67,15 @@ namespace Planeted
         this->IOMod = std::make_unique<IOModule>(*this);
     }
 
+    void PDSL_Runtime::PushScope()
+    {
+        this->VariablesMod->PushScope();
+    }
+    void PDSL_Runtime::PopScope()
+    {
+        this->VariablesMod->PopScope();
+    }
+
     PLTypeInfo *PDSL_Runtime::DefineType(std::string name, ValueTypeEnum valueType, PLTypeInfo *baseType)
     {
         PLTypeInfo *result = new PLTypeInfo(name, valueType, baseType);
