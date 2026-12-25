@@ -7,7 +7,16 @@ namespace Planeted
     VariablesModule::VariablesModule(PDSL_Runtime &runtime)
         : APLModule(runtime)
     {
+        this->PushScope();
+    }
+
+    void VariablesModule::PushScope()
+    {
         this->environmentStack.push_back(VariablesModule::Environment{});
+    }
+    void VariablesModule::PopScope()
+    {
+        this->environmentStack.pop_back();
     }
 
     void VariablesModule::DeclareVariable(std::string name, std::string typeName, Value initializer)

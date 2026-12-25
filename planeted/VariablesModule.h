@@ -16,6 +16,9 @@ namespace Planeted
     public:
         VariablesModule(PDSL_Runtime &runtime);
 
+        void PushScope() override;
+        void PopScope() override;
+
         void DeclareVariable(std::string name, std::string typeName, Value initializer);
         Value GetVariableValue(const std::string &name) const;
         void SetVariableValue(std::string name, Value value);
