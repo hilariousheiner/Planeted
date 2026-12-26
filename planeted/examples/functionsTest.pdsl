@@ -3,18 +3,25 @@ func hello()
 	log("hello");
 }
 hello();
+
+func say(s : string)
+{
+	log(s);
+}
+//say("hello");
+
 /*
-func addQuad(l : list, a : i32, b : i32, c : i32, d : i32)
+func addQuad(l : list, a : int, b : int, c : int, d : int)
 {
 	return l + [(c, a, d), (a, b, d)];
 }	
-func makeBox(sx : f32, sy : f32, sz : f32) =
+func makeBox(sx : float, sy : float, sz : float)
 {	
-    w2 = sx / 2.0;
-    h2 = sy / 2.0;
-    d2 = sz / 2.0;
+    w2 : float = sx / 2.0;
+    h2 : float = sy / 2.0;
+    d2 : float = sz / 2.0;
 
-	vertices = 
+	vertices : list = 
 	[
 		(-w2,  h2, -d2),
 		( w2,  h2, -d2),
@@ -27,17 +34,17 @@ func makeBox(sx : f32, sy : f32, sz : f32) =
 		( w2, -h2, d2)
 	];
 
-    A = 0;
-    B = 1;
-	C = 2;
-    D = 3;
+    A : int = 0;
+    B : int = 1;
+	C : int = 2;
+    D : int = 3;
 
-    E = 4;
-    F = 5;
-    G = 6;
-    H = 7;
+    E : int = 4;
+    F : int = 5;
+    G : int = 6;
+    H : int = 7;
 
-	triangles = [];
+	triangles : list = [];
 
     triangles = addQuad(triangles, A, B, C, D); // Front 
     triangles = addQuad(triangles, F, E, H, G); // Back 
