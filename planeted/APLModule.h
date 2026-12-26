@@ -9,6 +9,7 @@ namespace Planeted
     {
     public:
         APLModule(PDSL_Runtime &runtime);
+        virtual ~APLModule() = default;
 
         virtual void PushScope();
         virtual void PopScope();
