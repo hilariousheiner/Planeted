@@ -192,8 +192,8 @@ namespace Planeted
         runtime.VariablesMod->DeclareVariable(this->typedIdentifier->Name, this->typedIdentifier->TypeName, initializer);
     }
 
-    FuncStatement::FuncStatement(std::string name, std::unique_ptr<IStatementASTNode> functionBody)
-        : name(name), functionBody(std::move(functionBody))
+    FuncStatement::FuncStatement(std::string name, std::unique_ptr<FunctionSignature> functionSignature, std::unique_ptr<IStatementASTNode> functionBody)
+        : name(name), functionSignature(std::move(functionSignature)), functionBody(std::move(functionBody))
     {}
 
     void FuncStatement::Execute(PDSL_Runtime &runtime)

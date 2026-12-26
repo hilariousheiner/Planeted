@@ -59,6 +59,7 @@ namespace Planeted
         std::unique_ptr<IExpressionASTNode> parseListExpression();
 
         std::unique_ptr<TypedIdenfifier> parseTypedIdentifier();
+        std::unique_ptr<FunctionSignature> parseFunctionSignature();
 
         void advance();
 

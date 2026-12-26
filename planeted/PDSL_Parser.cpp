@@ -90,14 +90,13 @@ namespace Planeted
         // identifier
         std::string name = this->expect(TokenTypeEnum::Identifier).Lexeme;
 
-        // ()
-        this->expect(TokenTypeEnum::LParen);
-        this->expect(TokenTypeEnum::RParen);
+        // signature
+        std::unique_ptr<FunctionSignature> functionSignature = this->parseFunctionSignature();
 
         // body
         std::unique_ptr<IStatementASTNode> functionBody = this->parseStatementBlock();
 
-        return std::make_unique<FuncStatement>(name, std::move(functionBody));
+        return std::make_unique<FuncStatement>(name, std::move(functionSignature), std::move(functionBody));
     }
 
     std::unique_ptr<IStatementASTNode> Parser::parseImportStatement()
@@ -379,6 +378,33 @@ namespace Planeted
 
         this->expect(TokenTypeEnum::RParen);
         return std::make_unique<CallExpression>(name, std::move(args));
+    }
+
+
+    std::unique_ptr<FunctionSignature> Parser::parseFunctionSignature()
+    {
+        std::unique_ptr<FunctionSignature> result = std::make_unique<FunctionSignature>();
+
+        // (
+        this->expect(TokenTypeEnum::LParen);
+
+        if(this->currentToken.TokenType != TokenTypeEnum::RParen)
+        {
+            while(true)
+            {
+                result->ParametersList.push_back(this->parseTypedIdentifier());
+                if(this->currentToken.TokenType == TokenTypeEnum::Comma)
+                {
+                    this->advance();
+                    continue;
+                }
+                break;
+            }
+        }
+        // )
+        this->expect(TokenTypeEnum::RParen);
+
+        return result;
     }
 
     std::unique_ptr<IExpressionASTNode> Parser::parseParenthesizedExpression()

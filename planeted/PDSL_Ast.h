@@ -208,15 +208,22 @@ namespace Planeted
         std::unique_ptr<IExpressionASTNode> initializerExp;
     };
 
+    class FunctionSignature
+    {
+    public:
+        std::vector<std::unique_ptr<TypedIdenfifier>> ParametersList;
+    };
+
     class FuncStatement : public IStatementASTNode
     {
     public:
-        FuncStatement(std::string name, std::unique_ptr<IStatementASTNode> functionBody);
+        FuncStatement(std::string name, std::unique_ptr<FunctionSignature> functionSignature, std::unique_ptr<IStatementASTNode> functionBody);
 
         void Execute(PDSL_Runtime &runtime) override;
 
     private:
         std::string name;
+        std::unique_ptr<FunctionSignature> functionSignature;
         std::unique_ptr<IStatementASTNode> functionBody;
     };
 }
