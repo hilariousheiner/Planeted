@@ -198,6 +198,6 @@ namespace Planeted
 
     void FuncStatement::Execute(PDSL_Runtime &runtime)
     {
-        runtime.DefineFunction(this->name, std::move(this->functionBody));
+        runtime.DefineFunction(this->name, std::move(this->functionSignature), std::move(this->functionBody));
     }
 }

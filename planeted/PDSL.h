@@ -55,7 +55,7 @@ namespace Planeted
 
         void DefineIntrinsicFunction(std::string name, BuiltinFunction::BuiltinFunctionPtr fn);
         void DefineFunction(std::string name, const std::vector<PLTypeInfo*> &argumentTypes, BuiltinFunction::BuiltinFunctionPtr fn);
-        void DefineFunction(std::string name, std::unique_ptr<IStatementASTNode> functionBody);
+        void DefineFunction(std::string name, std::unique_ptr<FunctionSignature> functionSignature, std::unique_ptr<IStatementASTNode> functionBody);
 
         Value CallFunction(std::string name, const std::vector<Value> &args);
         bool TryCallFunction(std::string name, const std::vector<Value> &args, Value &result);

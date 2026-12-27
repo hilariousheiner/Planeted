@@ -19,6 +19,7 @@ namespace Planeted
         void PushScope() override;
         void PopScope() override;
 
+        void DeclareVariable(std::string name, PLTypeInfo *type, Value initializer);
         void DeclareVariable(std::string name, std::string typeName, Value initializer);
         Value GetVariableValue(const std::string &name) const;
         void SetVariableValue(std::string name, Value value);

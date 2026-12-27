@@ -19,7 +19,7 @@ namespace Planeted
         this->environmentStack.pop_back();
     }
 
-    void VariablesModule::DeclareVariable(std::string name, std::string typeName, Value initializer)
+    void VariablesModule::DeclareVariable(std::string name, PLTypeInfo *typeInfo, Value initializer)
     {
         VariablesModule::Environment& current = this->environmentStack.back();
 
@@ -29,17 +29,21 @@ namespace Planeted
             throw std::runtime_error("Redeclaration error: Variable " + name + " was already declared.");
         }
 
+        if(initializer.IsNull())
+        {
+            initializer = this->runtime.CallFunction(typeInfo->GetName(), {});
+        }
+        current.insert({name, {name, initializer, typeInfo}});
+    }
+
+    void VariablesModule::DeclareVariable(std::string name, std::string typeName, Value initializer)
+    {
         PLTypeInfo *typeInfo = this->runtime.FindType(typeName);
         if(typeInfo == nullptr)
         {
             throw std::runtime_error("Error: " + typeName + " does not denote a type.");
         }
-
-        if(initializer.IsNull())
-        {
-            initializer = this->runtime.CallFunction(typeName, {});
-        }
-        current.insert({name, {name, initializer, typeInfo}});
+        this->DeclareVariable(name, typeInfo, initializer);
     }
 
     Value VariablesModule::GetVariableValue(const std::string &name) const

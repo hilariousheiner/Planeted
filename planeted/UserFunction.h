@@ -10,11 +10,12 @@ namespace Planeted
     class UserFunction : public AFunction
     {
     public:
-        UserFunction(const std::string &name, const std::vector<PLTypeInfo*> &argumentTypes, std::unique_ptr<IStatementASTNode> functionBody);
+        UserFunction(const std::string &name, const std::vector<std::string> &argumentNames, const std::vector<PLTypeInfo*> &argumentTypes, std::unique_ptr<IStatementASTNode> functionBody);
 
         Value Call(PDSL_Runtime &runtime, const std::vector<Value>& arguments) const override;
 
     private:
+        std::vector<std::string> argumentNames;
         std::unique_ptr<IStatementASTNode> functionBody;
     };
 }

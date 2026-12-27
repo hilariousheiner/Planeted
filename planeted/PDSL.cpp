@@ -151,9 +151,18 @@ namespace Planeted
     {
         this->functionsTable[name].push_back(std::make_unique<BuiltinFunction>(name, argumentTypes, fn));
     }
-    void PDSL_Runtime::DefineFunction(std::string name, std::unique_ptr<IStatementASTNode> functionBody)
+    void PDSL_Runtime::DefineFunction(std::string name, std::unique_ptr<FunctionSignature> functionSignature, std::unique_ptr<IStatementASTNode> functionBody)
     {
-        this->functionsTable[name].push_back(std::make_unique<UserFunction>(name, std::vector<PLTypeInfo*>{}, std::move(functionBody)));
+        std::vector<PLTypeInfo*> argumentTypes;
+        std::vector<std::string> argumentNames;
+
+        for(size_t i = 0; i < functionSignature->ParametersList.size(); i++)
+        {
+            argumentTypes.push_back(this->FindType(functionSignature->ParametersList[i]->TypeName));
+            argumentNames.push_back(functionSignature->ParametersList[i]->Name);
+        }
+
+        this->functionsTable[name].push_back(std::make_unique<UserFunction>(name, argumentNames, argumentTypes, std::move(functionBody)));
     }
 
     bool PDSL_Runtime::TryCallFunction(std::string name, const std::vector<Value> &args, Value &result)

@@ -19,7 +19,7 @@ namespace Planeted
 
         bool Matches(const PDSL_Runtime &runtime, const std::vector<Value> &arguments) const;
 
-    private:
+    protected:
         std::string name;
         std::vector<PLTypeInfo*> argumentTypes;
     };
