@@ -12,7 +12,7 @@
 
 namespace Planeted
 {
-    struct PDSL_Runtime;
+    class PDSL_Runtime;
 
     class AField : public ISeedable
     {
