@@ -36,10 +36,10 @@ namespace Planeted
     {
         this->stringTypeInfo = this->runtime.DefineType(PLNames::TypeString, ValueTypeEnum::String, nullptr);
 
-        this->runtime.DefineFunction(PLNames::FunctionAdd, {this->stringTypeInfo, this->stringTypeInfo}, builtin_addStrings);
-        this->runtime.DefineIntrinsicFunction(PLNames::ConstructorString, intrinsic_toString);
+        this->runtime.FunctionsMod->DefineFunction(PLNames::FunctionAdd, {this->stringTypeInfo, this->stringTypeInfo}, builtin_addStrings);
+        this->runtime.FunctionsMod->DefineIntrinsicFunction(PLNames::ConstructorString, intrinsic_toString);
 
-        this->runtime.DefineFunction(PLNames::ConstructorBool, {this->stringTypeInfo}, builtin_stringToBool);
+        this->runtime.FunctionsMod->DefineFunction(PLNames::ConstructorBool, {this->stringTypeInfo}, builtin_stringToBool);
     }
 
     PLTypeInfo *StringsModule::GetStringTypeInfo() const

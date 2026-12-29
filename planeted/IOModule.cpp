@@ -52,8 +52,8 @@ namespace Planeted
 
         PLTypeInfo *stringTypeInfo = this->runtime.StringsMod->GetStringTypeInfo();
 
-        this->runtime.DefineFunction("savePGM", {field1TypeInfo, stringTypeInfo}, builtin_savePGM1);
-        this->runtime.DefineFunction("savePGM", {field2TypeInfo, stringTypeInfo}, builtin_savePGM2);
-        this->runtime.DefineFunction("savePGM", {field3TypeInfo, stringTypeInfo}, builtin_savePGM3);
+        this->runtime.FunctionsMod->DefineFunction("savePGM", {field1TypeInfo, stringTypeInfo}, builtin_savePGM1);
+        this->runtime.FunctionsMod->DefineFunction("savePGM", {field2TypeInfo, stringTypeInfo}, builtin_savePGM2);
+        this->runtime.FunctionsMod->DefineFunction("savePGM", {field3TypeInfo, stringTypeInfo}, builtin_savePGM3);
     }
 }

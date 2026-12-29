@@ -15,7 +15,7 @@ namespace Planeted
     {
         this->tupleTypeInfo = this->runtime.DefineType(PLNames::TypeTuple, ValueTypeEnum::Tuple, nullptr);
 
-        this->runtime.DefineFunction(PLNames::ConstructorTuple, {}, builtin_tuple);
+        this->runtime.FunctionsMod->DefineFunction(PLNames::ConstructorTuple, {}, builtin_tuple);
     }
 
     PLTypeInfo *TuplesModule::GetTupleTypeInfo() const

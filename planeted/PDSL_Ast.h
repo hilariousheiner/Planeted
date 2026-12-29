@@ -2,6 +2,8 @@
 #define PLANETED_PDSL_AST_H
 
 #include "PDSL_Token.h"
+#include "PDSL_Value.h"
+
 #include <memory>
 
 namespace Planeted

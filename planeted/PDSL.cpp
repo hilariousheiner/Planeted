@@ -58,10 +58,10 @@ namespace Planeted
         this->TuplesMod = std::make_unique<TuplesModule>(*this);
         this->ListsMod = std::make_unique<ListsModule>(*this);
 
-        this->DefineIntrinsicFunction(PLNames::FunctionSetDebugFlag, intrinsic_setDebugFlag);
-        this->DefineIntrinsicFunction(PLNames::FunctionLog, intrinsic_log);
-        this->DefineIntrinsicFunction(PLNames::FunctionLoad, intrinsic_load);
-        this->DefineIntrinsicFunction(PLNames::FunctionTypeof, intrinsic_typeof);
+        this->FunctionsMod->DefineIntrinsicFunction(PLNames::FunctionSetDebugFlag, intrinsic_setDebugFlag);
+        this->FunctionsMod->DefineIntrinsicFunction(PLNames::FunctionLog, intrinsic_log);
+        this->FunctionsMod->DefineIntrinsicFunction(PLNames::FunctionLoad, intrinsic_load);
+        this->FunctionsMod->DefineIntrinsicFunction(PLNames::FunctionTypeof, intrinsic_typeof);
 
         this->FieldsMod = std::make_unique<FieldsModule>(*this);
         this->MeshMod = std::make_unique<MeshModule>(*this);
@@ -141,88 +141,6 @@ namespace Planeted
             break;
         }
         return result;
-    }
-
-    void PDSL_Runtime::DefineIntrinsicFunction(std::string name, BuiltinFunction::BuiltinFunctionPtr fn)
-    {
-        this->intrinsicFunctionsTable[name] = fn;
-    }
-
-    void PDSL_Runtime::DefineFunction(std::string name, const std::vector<PLTypeInfo*> &argumentTypes, BuiltinFunction::BuiltinFunctionPtr fn)
-    {
-        this->functionsTable[name].push_back(std::make_unique<BuiltinFunction>(name, argumentTypes, fn));
-    }
-    void PDSL_Runtime::DefineFunction(std::string name, std::unique_ptr<FunctionSignature> functionSignature, std::unique_ptr<IStatementASTNode> functionBody)
-    {
-        std::vector<PLTypeInfo*> argumentTypes;
-        std::vector<std::string> argumentNames;
-
-        for(size_t i = 0; i < functionSignature->ParametersList.size(); i++)
-        {
-            argumentTypes.push_back(this->FindType(functionSignature->ParametersList[i]->TypeName));
-            argumentNames.push_back(functionSignature->ParametersList[i]->Name);
-        }
-
-        this->functionsTable[name].push_back(std::make_unique<UserFunction>(name, argumentNames, argumentTypes, std::move(functionBody)));
-    }
-
-    bool PDSL_Runtime::TryCallFunction(std::string name, const std::vector<Value> &args, Value &result)
-    {
-        // try intrinsics first:
-        auto it = this->intrinsicFunctionsTable.find(name);
-        if(it != this->intrinsicFunctionsTable.end())
-        {
-            result = it->second(*this, args);
-            return true;
-        }
-
-        // try other functions:
-        AFunction *fn = this->findMatchingFunction(name, args);
-        if(fn != nullptr)
-        {
-            result = fn->Call(*this, args);
-            return true;
-        }
-        return false;
-    }
-
-    Value PDSL_Runtime::CallFunction(std::string name, const std::vector<Value> &args)
-    {
-        // try intrinsics first:
-        auto it = this->intrinsicFunctionsTable.find(name);
-        if(it != this->intrinsicFunctionsTable.end())
-        {
-            return it->second(*this, args);
-        }
-
-        // try other functions:
-        AFunction *fn = this->findMatchingFunction(name, args);
-
-        if(fn == nullptr)
-        {
-            throw std::runtime_error("Unknown function: " + name +
-                                     "(" + PLTypeUtils::TypeInfoListToString(PLTypeUtils::ResolveTypes(*this, args))+")");
-        }
-        return fn->Call(*this, args);
-    }
-
-    AFunction *PDSL_Runtime::findMatchingFunction(const std::string name, const std::vector<Value> &arguments)
-    {
-        auto it = this->functionsTable.find(name);
-
-        if (it == this->functionsTable.end())
-        {
-            return nullptr;
-        }
-
-        for (auto &fn : it->second)
-        {
-            if (fn->Matches(*this, arguments))
-            {
-                return fn.get();
-            }
-        }
-        return nullptr;
     }
 
     std::string PDSL_Runtime::ResolvePath(const std::string &filename) const

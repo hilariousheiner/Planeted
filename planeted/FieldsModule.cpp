@@ -593,85 +593,85 @@ namespace Planeted
         PLTypeInfo *floatTypeInfo = this->runtime.FloatsMod->GetFloatTypeInfo();
         PLTypeInfo *boolTypeInfo = this->runtime.BooleansMod->GetBooleanTypeInfo();
 
-        this->runtime.DefineFunction(PLNames::FunctionSetSeed, {this->fieldTypeInfo, integerTypeInfo}, builtin_setSeedFromInteger);
-        this->runtime.DefineFunction(PLNames::FunctionSetSeed, {this->fieldTypeInfo, stringTypeInfo}, builtin_setSeedFromString);
+        this->runtime.FunctionsMod->DefineFunction(PLNames::FunctionSetSeed, {this->fieldTypeInfo, integerTypeInfo}, builtin_setSeedFromInteger);
+        this->runtime.FunctionsMod->DefineFunction(PLNames::FunctionSetSeed, {this->fieldTypeInfo, stringTypeInfo}, builtin_setSeedFromString);
 
-        this->runtime.DefineFunction(PLNames::ConstructorFBMParameters, {}, builtin_fbmParameters);
-        this->runtime.DefineFunction(PLNames::FunctionSetNumberOfOctaves, {this->fbmParametersTypeInfo, integerTypeInfo}, builtin_setNumberOfOctaves);
-        this->runtime.DefineFunction(PLNames::FunctionSetLacunarity,{this->fbmParametersTypeInfo, floatTypeInfo}, builtin_setLacunarity);
-        this->runtime.DefineFunction(PLNames::FunctionSetPersistence, {this->fbmParametersTypeInfo, floatTypeInfo}, builtin_setPersistence);
-        this->runtime.DefineFunction(PLNames::FunctionSetStartFrequency, {this->fbmParametersTypeInfo, floatTypeInfo}, builtin_setStartFrequency);
-        this->runtime.DefineFunction(PLNames::FunctionSetNormalizeFBM, {this->fbmParametersTypeInfo, boolTypeInfo}, builtin_setNormalizeFBM);
+        this->runtime.FunctionsMod->DefineFunction(PLNames::ConstructorFBMParameters, {}, builtin_fbmParameters);
+        this->runtime.FunctionsMod->DefineFunction(PLNames::FunctionSetNumberOfOctaves, {this->fbmParametersTypeInfo, integerTypeInfo}, builtin_setNumberOfOctaves);
+        this->runtime.FunctionsMod->DefineFunction(PLNames::FunctionSetLacunarity,{this->fbmParametersTypeInfo, floatTypeInfo}, builtin_setLacunarity);
+        this->runtime.FunctionsMod->DefineFunction(PLNames::FunctionSetPersistence, {this->fbmParametersTypeInfo, floatTypeInfo}, builtin_setPersistence);
+        this->runtime.FunctionsMod->DefineFunction(PLNames::FunctionSetStartFrequency, {this->fbmParametersTypeInfo, floatTypeInfo}, builtin_setStartFrequency);
+        this->runtime.FunctionsMod->DefineFunction(PLNames::FunctionSetNormalizeFBM, {this->fbmParametersTypeInfo, boolTypeInfo}, builtin_setNormalizeFBM);
 
-        this->runtime.DefineFunction(PLNames::ConstructorField1, {}, builtin_field1);
-        this->runtime.DefineFunction(PLNames::ConstructorField2, {}, builtin_field2);
-        this->runtime.DefineFunction(PLNames::ConstructorField3, {}, builtin_field3);
+        this->runtime.FunctionsMod->DefineFunction(PLNames::ConstructorField1, {}, builtin_field1);
+        this->runtime.FunctionsMod->DefineFunction(PLNames::ConstructorField2, {}, builtin_field2);
+        this->runtime.FunctionsMod->DefineFunction(PLNames::ConstructorField3, {}, builtin_field3);
 
-        this->runtime.DefineFunction(PLNames::ConstructorField1, {floatTypeInfo}, builtin_field1FromFloat);
+        this->runtime.FunctionsMod->DefineFunction(PLNames::ConstructorField1, {floatTypeInfo}, builtin_field1FromFloat);
 
-        this->runtime.DefineFunction(PLNames::ConstructorPerlinNoise1, {}, builtin_perlinNoise1);
-        this->runtime.DefineFunction(PLNames::ConstructorPerlinNoise1, {integerTypeInfo}, builtin_perlinNoise1FromInteger);
-        this->runtime.DefineFunction(PLNames::ConstructorPerlinNoise1, {stringTypeInfo}, builtin_perlinNoise1FromString);
+        this->runtime.FunctionsMod->DefineFunction(PLNames::ConstructorPerlinNoise1, {}, builtin_perlinNoise1);
+        this->runtime.FunctionsMod->DefineFunction(PLNames::ConstructorPerlinNoise1, {integerTypeInfo}, builtin_perlinNoise1FromInteger);
+        this->runtime.FunctionsMod->DefineFunction(PLNames::ConstructorPerlinNoise1, {stringTypeInfo}, builtin_perlinNoise1FromString);
 
-        this->runtime.DefineFunction(PLNames::ConstructorPerlinNoise2, {}, builtin_perlinNoise2);
-        this->runtime.DefineFunction(PLNames::ConstructorPerlinNoise2, {integerTypeInfo}, builtin_perlinNoise2FromInteger);
-        this->runtime.DefineFunction(PLNames::ConstructorPerlinNoise2, {stringTypeInfo}, builtin_perlinNoise2FromString);
+        this->runtime.FunctionsMod->DefineFunction(PLNames::ConstructorPerlinNoise2, {}, builtin_perlinNoise2);
+        this->runtime.FunctionsMod->DefineFunction(PLNames::ConstructorPerlinNoise2, {integerTypeInfo}, builtin_perlinNoise2FromInteger);
+        this->runtime.FunctionsMod->DefineFunction(PLNames::ConstructorPerlinNoise2, {stringTypeInfo}, builtin_perlinNoise2FromString);
 
-        this->runtime.DefineFunction(PLNames::ConstructorPerlinNoise3, {}, builtin_perlinNoise3);
-        this->runtime.DefineFunction(PLNames::ConstructorPerlinNoise3, {integerTypeInfo}, builtin_perlinNoise3FromInteger);
-        this->runtime.DefineFunction(PLNames::ConstructorPerlinNoise3, {stringTypeInfo}, builtin_perlinNoise3FromString);
+        this->runtime.FunctionsMod->DefineFunction(PLNames::ConstructorPerlinNoise3, {}, builtin_perlinNoise3);
+        this->runtime.FunctionsMod->DefineFunction(PLNames::ConstructorPerlinNoise3, {integerTypeInfo}, builtin_perlinNoise3FromInteger);
+        this->runtime.FunctionsMod->DefineFunction(PLNames::ConstructorPerlinNoise3, {stringTypeInfo}, builtin_perlinNoise3FromString);
 
-        this->runtime.DefineFunction(PLNames::ConstructorValueNoise1, {}, builtin_valueNoise1);
-        this->runtime.DefineFunction(PLNames::ConstructorValueNoise1, {integerTypeInfo}, builtin_valueNoise1FromInteger);
-        this->runtime.DefineFunction(PLNames::ConstructorValueNoise1, {stringTypeInfo}, builtin_valueNoise1FromString);
+        this->runtime.FunctionsMod->DefineFunction(PLNames::ConstructorValueNoise1, {}, builtin_valueNoise1);
+        this->runtime.FunctionsMod->DefineFunction(PLNames::ConstructorValueNoise1, {integerTypeInfo}, builtin_valueNoise1FromInteger);
+        this->runtime.FunctionsMod->DefineFunction(PLNames::ConstructorValueNoise1, {stringTypeInfo}, builtin_valueNoise1FromString);
 
-        this->runtime.DefineFunction(PLNames::ConstructorValueNoise2, {}, builtin_valueNoise2);
-        this->runtime.DefineFunction(PLNames::ConstructorValueNoise2, {integerTypeInfo}, builtin_valueNoise2FromInteger);
-        this->runtime.DefineFunction(PLNames::ConstructorValueNoise2, {stringTypeInfo}, builtin_valueNoise2FromString);
+        this->runtime.FunctionsMod->DefineFunction(PLNames::ConstructorValueNoise2, {}, builtin_valueNoise2);
+        this->runtime.FunctionsMod->DefineFunction(PLNames::ConstructorValueNoise2, {integerTypeInfo}, builtin_valueNoise2FromInteger);
+        this->runtime.FunctionsMod->DefineFunction(PLNames::ConstructorValueNoise2, {stringTypeInfo}, builtin_valueNoise2FromString);
 
-        this->runtime.DefineFunction(PLNames::ConstructorValueNoise3, {}, builtin_valueNoise3);
-        this->runtime.DefineFunction(PLNames::ConstructorValueNoise3, {integerTypeInfo}, builtin_valueNoise3FromInteger);
-        this->runtime.DefineFunction(PLNames::ConstructorValueNoise3, {stringTypeInfo}, builtin_valueNoise3FromString);
+        this->runtime.FunctionsMod->DefineFunction(PLNames::ConstructorValueNoise3, {}, builtin_valueNoise3);
+        this->runtime.FunctionsMod->DefineFunction(PLNames::ConstructorValueNoise3, {integerTypeInfo}, builtin_valueNoise3FromInteger);
+        this->runtime.FunctionsMod->DefineFunction(PLNames::ConstructorValueNoise3, {stringTypeInfo}, builtin_valueNoise3FromString);
 
-        this->runtime.DefineFunction(PLNames::ConstructorWhiteNoise1, {}, builtin_whiteNoise1);
-        this->runtime.DefineFunction(PLNames::ConstructorWhiteNoise1, {integerTypeInfo}, builtin_whiteNoise1FromInteger);
-        this->runtime.DefineFunction(PLNames::ConstructorWhiteNoise1, {stringTypeInfo}, builtin_whiteNoise1FromString);
+        this->runtime.FunctionsMod->DefineFunction(PLNames::ConstructorWhiteNoise1, {}, builtin_whiteNoise1);
+        this->runtime.FunctionsMod->DefineFunction(PLNames::ConstructorWhiteNoise1, {integerTypeInfo}, builtin_whiteNoise1FromInteger);
+        this->runtime.FunctionsMod->DefineFunction(PLNames::ConstructorWhiteNoise1, {stringTypeInfo}, builtin_whiteNoise1FromString);
 
-        this->runtime.DefineFunction(PLNames::ConstructorWhiteNoise2, {}, builtin_whiteNoise2);
-        this->runtime.DefineFunction(PLNames::ConstructorWhiteNoise2, {integerTypeInfo}, builtin_whiteNoise2FromInteger);
-        this->runtime.DefineFunction(PLNames::ConstructorWhiteNoise2, {stringTypeInfo}, builtin_whiteNoise2FromString);
+        this->runtime.FunctionsMod->DefineFunction(PLNames::ConstructorWhiteNoise2, {}, builtin_whiteNoise2);
+        this->runtime.FunctionsMod->DefineFunction(PLNames::ConstructorWhiteNoise2, {integerTypeInfo}, builtin_whiteNoise2FromInteger);
+        this->runtime.FunctionsMod->DefineFunction(PLNames::ConstructorWhiteNoise2, {stringTypeInfo}, builtin_whiteNoise2FromString);
 
-        this->runtime.DefineFunction(PLNames::ConstructorWhiteNoise3, {}, builtin_whiteNoise3);
-        this->runtime.DefineFunction(PLNames::ConstructorWhiteNoise3, {integerTypeInfo}, builtin_whiteNoise3FromInteger);
-        this->runtime.DefineFunction(PLNames::ConstructorWhiteNoise3, {stringTypeInfo}, builtin_whiteNoise3FromString);
+        this->runtime.FunctionsMod->DefineFunction(PLNames::ConstructorWhiteNoise3, {}, builtin_whiteNoise3);
+        this->runtime.FunctionsMod->DefineFunction(PLNames::ConstructorWhiteNoise3, {integerTypeInfo}, builtin_whiteNoise3FromInteger);
+        this->runtime.FunctionsMod->DefineFunction(PLNames::ConstructorWhiteNoise3, {stringTypeInfo}, builtin_whiteNoise3FromString);
 
-        this->runtime.DefineFunction(PLNames::FunctionSetWhiteNoiseScale, {this->whiteNoise1TypeInfo, floatTypeInfo}, builtin_setWhiteNoise1Scale);
-        this->runtime.DefineFunction(PLNames::FunctionSetWhiteNoiseScale, {this->whiteNoise2TypeInfo, floatTypeInfo}, builtin_setWhiteNoise2Scale);
-        this->runtime.DefineFunction(PLNames::FunctionSetWhiteNoiseScale, {this->whiteNoise3TypeInfo, floatTypeInfo}, builtin_setWhiteNoise3Scale);
+        this->runtime.FunctionsMod->DefineFunction(PLNames::FunctionSetWhiteNoiseScale, {this->whiteNoise1TypeInfo, floatTypeInfo}, builtin_setWhiteNoise1Scale);
+        this->runtime.FunctionsMod->DefineFunction(PLNames::FunctionSetWhiteNoiseScale, {this->whiteNoise2TypeInfo, floatTypeInfo}, builtin_setWhiteNoise2Scale);
+        this->runtime.FunctionsMod->DefineFunction(PLNames::FunctionSetWhiteNoiseScale, {this->whiteNoise3TypeInfo, floatTypeInfo}, builtin_setWhiteNoise3Scale);
 
-        this->runtime.DefineFunction(PLNames::FunctionFBM, {this->field1TypeInfo, this->fbmParametersTypeInfo}, builtin_fbmField1);
-        this->runtime.DefineFunction(PLNames::FunctionFBM, {this->field2TypeInfo, this->fbmParametersTypeInfo}, builtin_fbmField2);
-        this->runtime.DefineFunction(PLNames::FunctionFBM, {this->field3TypeInfo, this->fbmParametersTypeInfo}, builtin_fbmField3);
+        this->runtime.FunctionsMod->DefineFunction(PLNames::FunctionFBM, {this->field1TypeInfo, this->fbmParametersTypeInfo}, builtin_fbmField1);
+        this->runtime.FunctionsMod->DefineFunction(PLNames::FunctionFBM, {this->field2TypeInfo, this->fbmParametersTypeInfo}, builtin_fbmField2);
+        this->runtime.FunctionsMod->DefineFunction(PLNames::FunctionFBM, {this->field3TypeInfo, this->fbmParametersTypeInfo}, builtin_fbmField3);
 
-        this->runtime.DefineFunction(PLNames::FunctionRidge, {this->field1TypeInfo}, builtin_ridgeField1);
-        this->runtime.DefineFunction(PLNames::FunctionRidge, {this->field2TypeInfo}, builtin_ridgeField2);
-        this->runtime.DefineFunction(PLNames::FunctionRidge, {this->field3TypeInfo}, builtin_ridgeField3);
+        this->runtime.FunctionsMod->DefineFunction(PLNames::FunctionRidge, {this->field1TypeInfo}, builtin_ridgeField1);
+        this->runtime.FunctionsMod->DefineFunction(PLNames::FunctionRidge, {this->field2TypeInfo}, builtin_ridgeField2);
+        this->runtime.FunctionsMod->DefineFunction(PLNames::FunctionRidge, {this->field3TypeInfo}, builtin_ridgeField3);
 
-        this->runtime.DefineFunction(PLNames::FunctionAbs, {this->field1TypeInfo}, builtin_absField1);
-        this->runtime.DefineFunction(PLNames::FunctionAbs, {this->field2TypeInfo}, builtin_absField2);
-        this->runtime.DefineFunction(PLNames::FunctionAbs, {this->field3TypeInfo}, builtin_absField3);
+        this->runtime.FunctionsMod->DefineFunction(PLNames::FunctionAbs, {this->field1TypeInfo}, builtin_absField1);
+        this->runtime.FunctionsMod->DefineFunction(PLNames::FunctionAbs, {this->field2TypeInfo}, builtin_absField2);
+        this->runtime.FunctionsMod->DefineFunction(PLNames::FunctionAbs, {this->field3TypeInfo}, builtin_absField3);
 
-        this->runtime.DefineFunction(PLNames::FunctionPow, {this->field1TypeInfo, floatTypeInfo}, builtin_powField1);
-        this->runtime.DefineFunction(PLNames::FunctionPow, {this->field2TypeInfo, floatTypeInfo}, builtin_powField2);
-        this->runtime.DefineFunction(PLNames::FunctionPow, {this->field3TypeInfo, floatTypeInfo}, builtin_powField3);
+        this->runtime.FunctionsMod->DefineFunction(PLNames::FunctionPow, {this->field1TypeInfo, floatTypeInfo}, builtin_powField1);
+        this->runtime.FunctionsMod->DefineFunction(PLNames::FunctionPow, {this->field2TypeInfo, floatTypeInfo}, builtin_powField2);
+        this->runtime.FunctionsMod->DefineFunction(PLNames::FunctionPow, {this->field3TypeInfo, floatTypeInfo}, builtin_powField3);
 
-        this->runtime.DefineFunction(PLNames::FunctionAdd, {this->field1TypeInfo, this->field1TypeInfo}, builtin_addFields1);
-        this->runtime.DefineFunction(PLNames::FunctionAdd, {this->field2TypeInfo, this->field2TypeInfo}, builtin_addFields2);
-        this->runtime.DefineFunction(PLNames::FunctionAdd, {this->field3TypeInfo, this->field3TypeInfo}, builtin_addFields3);
+        this->runtime.FunctionsMod->DefineFunction(PLNames::FunctionAdd, {this->field1TypeInfo, this->field1TypeInfo}, builtin_addFields1);
+        this->runtime.FunctionsMod->DefineFunction(PLNames::FunctionAdd, {this->field2TypeInfo, this->field2TypeInfo}, builtin_addFields2);
+        this->runtime.FunctionsMod->DefineFunction(PLNames::FunctionAdd, {this->field3TypeInfo, this->field3TypeInfo}, builtin_addFields3);
 
-        this->runtime.DefineFunction(PLNames::FunctionMul, {this->field1TypeInfo, this->field1TypeInfo}, builtin_mulFields1);
-        this->runtime.DefineFunction(PLNames::FunctionMul, {this->field2TypeInfo, this->field2TypeInfo}, builtin_mulFields2);
-        this->runtime.DefineFunction(PLNames::FunctionMul, {this->field3TypeInfo, this->field3TypeInfo}, builtin_mulFields3);
+        this->runtime.FunctionsMod->DefineFunction(PLNames::FunctionMul, {this->field1TypeInfo, this->field1TypeInfo}, builtin_mulFields1);
+        this->runtime.FunctionsMod->DefineFunction(PLNames::FunctionMul, {this->field2TypeInfo, this->field2TypeInfo}, builtin_mulFields2);
+        this->runtime.FunctionsMod->DefineFunction(PLNames::FunctionMul, {this->field3TypeInfo, this->field3TypeInfo}, builtin_mulFields3);
     }
 
     PLTypeInfo *FieldsModule::GetFBMParametersTypeInfo() const

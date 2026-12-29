@@ -28,9 +28,9 @@ namespace Planeted
     {
         this->booleanTypeInfo = this->runtime.DefineType(PLNames::TypeBool, ValueTypeEnum::Bool, nullptr);
 
-        this->runtime.DefineFunction(PLNames::ConstructorBool, {}, builtin_bool);
-        this->runtime.DefineFunction(PLNames::ConstructorBool, {this->booleanTypeInfo}, builtin_copyBool);
-        this->runtime.DefineFunction(PLNames::FunctionEq, {this->booleanTypeInfo, this->booleanTypeInfo}, builtin_eqBools);
+        this->runtime.FunctionsMod->DefineFunction(PLNames::ConstructorBool, {}, builtin_bool);
+        this->runtime.FunctionsMod->DefineFunction(PLNames::ConstructorBool, {this->booleanTypeInfo}, builtin_copyBool);
+        this->runtime.FunctionsMod->DefineFunction(PLNames::FunctionEq, {this->booleanTypeInfo, this->booleanTypeInfo}, builtin_eqBools);
     }
 
     PLTypeInfo *BooleansModule::GetBooleanTypeInfo() const
@@ -46,7 +46,7 @@ namespace Planeted
             return result;
         }
 
-        Value boolVal = this->runtime.CallFunction(PLNames::ConstructorBool, {operand});
+        Value boolVal = this->runtime.FunctionsMod->CallFunction(PLNames::ConstructorBool, {operand});
 
         if(!PLUtils::TryAsBool(boolVal, result))
         {

@@ -31,7 +31,7 @@ namespace Planeted
 
         if(initializer.IsNull())
         {
-            initializer = this->runtime.CallFunction(typeInfo->GetName(), {});
+            initializer = this->runtime.FunctionsMod->CallFunction(typeInfo->GetName(), {});
         }
         current.insert({name, {name, initializer, typeInfo}});
     }

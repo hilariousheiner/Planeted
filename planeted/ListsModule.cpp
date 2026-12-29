@@ -15,7 +15,7 @@ namespace Planeted
     {
         this->listTypeInfo = this->runtime.DefineType(PLNames::TypeList, ValueTypeEnum::List, nullptr);
 
-        this->runtime.DefineFunction(PLNames::ConstructorList, {}, builtin_list);
+        this->runtime.FunctionsMod->DefineFunction(PLNames::ConstructorList, {}, builtin_list);
     }
 
     PLTypeInfo *ListsModule::GetListTypeInfo() const

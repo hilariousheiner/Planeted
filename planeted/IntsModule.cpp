@@ -66,17 +66,17 @@ namespace Planeted
     {
         this->integerTypeInfo = this->runtime.DefineType(PLNames::TypeInt, ValueTypeEnum::Int, nullptr);
 
-        this->runtime.DefineFunction(PLNames::ConstructorInt, {}, builtin_int);
+        this->runtime.FunctionsMod->DefineFunction(PLNames::ConstructorInt, {}, builtin_int);
 
-        this->runtime.DefineFunction(PLNames::FunctionNeg, {this->integerTypeInfo}, builtin_negInt);
-        this->runtime.DefineFunction(PLNames::FunctionAdd, {this->integerTypeInfo, this->integerTypeInfo}, builtin_addInts);
-        this->runtime.DefineFunction(PLNames::FunctionMul, {this->integerTypeInfo, this->integerTypeInfo}, builtin_mulInts);
+        this->runtime.FunctionsMod->DefineFunction(PLNames::FunctionNeg, {this->integerTypeInfo}, builtin_negInt);
+        this->runtime.FunctionsMod->DefineFunction(PLNames::FunctionAdd, {this->integerTypeInfo, this->integerTypeInfo}, builtin_addInts);
+        this->runtime.FunctionsMod->DefineFunction(PLNames::FunctionMul, {this->integerTypeInfo, this->integerTypeInfo}, builtin_mulInts);
 
-        this->runtime.DefineFunction(PLNames::FunctionEq, {this->integerTypeInfo, this->integerTypeInfo}, builtin_eqInts);
-        this->runtime.DefineFunction(PLNames::FunctionGt, {this->integerTypeInfo, this->integerTypeInfo}, builtin_gtInts);
-        this->runtime.DefineFunction(PLNames::FunctionLt, {this->integerTypeInfo, this->integerTypeInfo}, builtin_ltInts);
+        this->runtime.FunctionsMod->DefineFunction(PLNames::FunctionEq, {this->integerTypeInfo, this->integerTypeInfo}, builtin_eqInts);
+        this->runtime.FunctionsMod->DefineFunction(PLNames::FunctionGt, {this->integerTypeInfo, this->integerTypeInfo}, builtin_gtInts);
+        this->runtime.FunctionsMod->DefineFunction(PLNames::FunctionLt, {this->integerTypeInfo, this->integerTypeInfo}, builtin_ltInts);
 
-        this->runtime.DefineFunction(PLNames::ConstructorBool, {this->integerTypeInfo}, builtin_boolFromInt);
+        this->runtime.FunctionsMod->DefineFunction(PLNames::ConstructorBool, {this->integerTypeInfo}, builtin_boolFromInt);
     }
 
     PLTypeInfo *IntsModule::GetIntegerTypeInfo() const

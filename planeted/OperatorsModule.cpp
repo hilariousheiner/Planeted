@@ -28,7 +28,7 @@ namespace Planeted
         std::string name = getUnaryOperatorName(op);
 
         std::vector<Value> args { operand };
-        return this->runtime.CallFunction(name, args);
+        return this->runtime.FunctionsMod->CallFunction(name, args);
     }
 
     static std::string getBinaryOperatorName(TokenTypeEnum op)
@@ -69,7 +69,7 @@ namespace Planeted
         std::string name = getBinaryOperatorName(op);
         std::vector<Value> args { left, right };
 
-        if(this->runtime.TryCallFunction(name, args, result) == false)
+        if(this->runtime.FunctionsMod->TryCallFunction(name, args, result) == false)
         {
             // try fallbacks in case no fitting overload was found
             if(name == PLNames::FunctionNe)
@@ -96,7 +96,7 @@ namespace Planeted
     Value OperatorsModule::fallbackNe(std::vector<Value> args)
     {
         bool eq;
-        if(PLUtils::TryAsBool(this->runtime.CallFunction(PLNames::FunctionEq, args), eq) == false)
+        if(PLUtils::TryAsBool(this->runtime.FunctionsMod->CallFunction(PLNames::FunctionEq, args), eq) == false)
         {
             throw std::runtime_error("result of == must be a bool");
         }
@@ -106,13 +106,13 @@ namespace Planeted
     Value OperatorsModule::fallbackGe(std::vector<Value> args)
     {
         bool eq;
-        if(PLUtils::TryAsBool(this->runtime.CallFunction(PLNames::FunctionEq, args), eq) == false)
+        if(PLUtils::TryAsBool(this->runtime.FunctionsMod->CallFunction(PLNames::FunctionEq, args), eq) == false)
         {
             throw std::runtime_error("result of == must be a bool");
         }
 
         bool gt;
-        if(PLUtils::TryAsBool(this->runtime.CallFunction(PLNames::FunctionGt, args), gt) == false)
+        if(PLUtils::TryAsBool(this->runtime.FunctionsMod->CallFunction(PLNames::FunctionGt, args), gt) == false)
         {
             throw std::runtime_error("result of > must be a bool");
         }
@@ -123,13 +123,13 @@ namespace Planeted
     Value OperatorsModule::fallbackLe(std::vector<Value> args)
     {
         bool eq;
-        if(PLUtils::TryAsBool(this->runtime.CallFunction(PLNames::FunctionEq, args), eq) == false)
+        if(PLUtils::TryAsBool(this->runtime.FunctionsMod->CallFunction(PLNames::FunctionEq, args), eq) == false)
         {
             throw std::runtime_error("result of == must be a bool");
         }
 
         bool lt;
-        if(PLUtils::TryAsBool(this->runtime.CallFunction(PLNames::FunctionLt, args), lt) == false)
+        if(PLUtils::TryAsBool(this->runtime.FunctionsMod->CallFunction(PLNames::FunctionLt, args), lt) == false)
         {
             throw std::runtime_error("result of < must be a bool");
         }

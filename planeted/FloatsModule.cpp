@@ -43,13 +43,13 @@ namespace Planeted
     {
         this->floatTypeInfo = this->runtime.DefineType(PLNames::TypeFloat, ValueTypeEnum::Bool, nullptr);
 
-        this->runtime.DefineFunction(PLNames::ConstructorFloat, {}, builtin_float);
+        this->runtime.FunctionsMod->DefineFunction(PLNames::ConstructorFloat, {}, builtin_float);
 
-        this->runtime.DefineFunction(PLNames::FunctionNeg, {this->floatTypeInfo}, builtin_negFloat);
-        this->runtime.DefineFunction(PLNames::FunctionAdd, {this->floatTypeInfo, this->floatTypeInfo}, builtin_addFloats);
-        this->runtime.DefineFunction(PLNames::FunctionMul, {this->floatTypeInfo, this->floatTypeInfo}, builtin_mulFloats);
+        this->runtime.FunctionsMod->DefineFunction(PLNames::FunctionNeg, {this->floatTypeInfo}, builtin_negFloat);
+        this->runtime.FunctionsMod->DefineFunction(PLNames::FunctionAdd, {this->floatTypeInfo, this->floatTypeInfo}, builtin_addFloats);
+        this->runtime.FunctionsMod->DefineFunction(PLNames::FunctionMul, {this->floatTypeInfo, this->floatTypeInfo}, builtin_mulFloats);
 
-        this->runtime.DefineFunction(PLNames::ConstructorBool, {this->floatTypeInfo}, builtin_boolFromFloat);
+        this->runtime.FunctionsMod->DefineFunction(PLNames::ConstructorBool, {this->floatTypeInfo}, builtin_boolFromFloat);
     }
 
     PLTypeInfo *FloatsModule::GetFloatTypeInfo() const

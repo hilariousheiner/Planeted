@@ -85,16 +85,16 @@ namespace Planeted
         PLTypeInfo *floatTypeInfo = this->runtime.FloatsMod->GetFloatTypeInfo();
         PLTypeInfo *field3TypeInfo = this->runtime.FieldsMod->GetField3TypeInfo();
 
-        this->runtime.DefineFunction(PLNames::ConstructorMesh, {}, builtin_mesh);
+        this->runtime.FunctionsMod->DefineFunction(PLNames::ConstructorMesh, {}, builtin_mesh);
 
-        this->runtime.DefineFunction(PLNames::FunctionDisplace, {this->meshTypeInfo, field3TypeInfo, floatTypeInfo}, builtin_displaceNormal);
+        this->runtime.FunctionsMod->DefineFunction(PLNames::FunctionDisplace, {this->meshTypeInfo, field3TypeInfo, floatTypeInfo}, builtin_displaceNormal);
 
-        this->runtime.DefineFunction(PLNames::FunctionSubdivide, {this->meshTypeInfo, intTypeInfo}, builtin_subdivide);
-        this->runtime.DefineFunction(PLNames::FunctionSubdivide, {tupleTypeInfo, intTypeInfo}, builtin_subdivideTuple);
+        this->runtime.FunctionsMod->DefineFunction(PLNames::FunctionSubdivide, {this->meshTypeInfo, intTypeInfo}, builtin_subdivide);
+        this->runtime.FunctionsMod->DefineFunction(PLNames::FunctionSubdivide, {tupleTypeInfo, intTypeInfo}, builtin_subdivideTuple);
 
-        this->runtime.DefineFunction(PLNames::FunctionTessellate, {this->meshTypeInfo, intTypeInfo}, builtin_tessellate);
-        this->runtime.DefineFunction(PLNames::FunctionProjectToUnitSphere, {this->meshTypeInfo}, builtin_projectToUnitSphere);
-        this->runtime.DefineFunction(PLNames::FunctionCalculateNormals, {this->meshTypeInfo}, builtin_calculateNormals);
+        this->runtime.FunctionsMod->DefineFunction(PLNames::FunctionTessellate, {this->meshTypeInfo, intTypeInfo}, builtin_tessellate);
+        this->runtime.FunctionsMod->DefineFunction(PLNames::FunctionProjectToUnitSphere, {this->meshTypeInfo}, builtin_projectToUnitSphere);
+        this->runtime.FunctionsMod->DefineFunction(PLNames::FunctionCalculateNormals, {this->meshTypeInfo}, builtin_calculateNormals);
     }
 
     PLTypeInfo *MeshModule::GetMeshTypeInfo() const

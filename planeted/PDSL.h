@@ -54,13 +54,6 @@ namespace Planeted
         PLTypeInfo *FindType(std::string name) const;
         PLTypeInfo *GetTypeInfo(const Value &value) const;
 
-        void DefineIntrinsicFunction(std::string name, BuiltinFunction::BuiltinFunctionPtr fn);
-        void DefineFunction(std::string name, const std::vector<PLTypeInfo*> &argumentTypes, BuiltinFunction::BuiltinFunctionPtr fn);
-        void DefineFunction(std::string name, std::unique_ptr<FunctionSignature> functionSignature, std::unique_ptr<IStatementASTNode> functionBody);
-
-        Value CallFunction(std::string name, const std::vector<Value> &args);
-        bool TryCallFunction(std::string name, const std::vector<Value> &args, Value &result);
-
         std::string ResolvePath(const std::string &filename) const;
 
         std::vector<std::string> FileStack;
@@ -87,10 +80,6 @@ namespace Planeted
 
     private:
         std::unordered_map<std::string, PLTypeInfo*> typeInfoTable;
-
-        std::unordered_map<std::string, BuiltinFunction::BuiltinFunctionPtr> intrinsicFunctionsTable;
-        std::unordered_map<std::string, std::vector<std::unique_ptr<AFunction>>> functionsTable;
-        AFunction *findMatchingFunction(const std::string name, const std::vector<Value> &arguments);
     };
 }
 #endif

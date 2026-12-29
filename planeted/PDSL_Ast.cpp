@@ -44,7 +44,7 @@ namespace Planeted
         {
             evaluatedArgs.push_back(arg->Eval(runtime));
         }
-        return runtime.CallFunction(this->name, evaluatedArgs);
+        return runtime.FunctionsMod->CallFunction(this->name, evaluatedArgs);
     }
 
     TupleExpression::TupleExpression(std::vector<std::unique_ptr<IExpressionASTNode>> elements)
@@ -198,6 +198,6 @@ namespace Planeted
 
     void FuncStatement::Execute(PDSL_Runtime &runtime)
     {
-        runtime.DefineFunction(this->name, std::move(this->functionSignature), std::move(this->functionBody));
+        runtime.FunctionsMod->DefineFunction(this->name, std::move(this->functionSignature), std::move(this->functionBody));
     }
 }
