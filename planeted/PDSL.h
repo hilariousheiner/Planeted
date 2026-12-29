@@ -13,6 +13,7 @@
 #include "BuiltinFunction.h"
 #include "FieldsModule.h"
 #include "FloatsModule.h"
+#include "FunctionsModule.h"
 #include "IntsModule.h"
 #include "IOModule.h"
 #include "ListsModule.h"
@@ -71,6 +72,7 @@ namespace Planeted
         bool PrintTokensFlag = false;
 
         std::unique_ptr<VariablesModule> VariablesMod;
+        std::unique_ptr<FunctionsModule> FunctionsMod;
 
         std::unique_ptr<BooleansModule> BooleansMod;
         std::unique_ptr<FieldsModule> FieldsMod;
