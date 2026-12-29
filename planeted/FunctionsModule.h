@@ -1,0 +1,9 @@
+#ifndef PLANETED_FUNCTIONSMODULE_H
+#define PLANETED_FUNCTIONSMODULE_H
+
+namespace Planeted
+{
+
+}
+
+#endif // PLANETED_FUNCTIONSMODULE_H
