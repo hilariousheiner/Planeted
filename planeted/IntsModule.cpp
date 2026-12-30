@@ -64,7 +64,7 @@ namespace Planeted
     IntsModule::IntsModule(PDSL_Runtime &runtime)
         : APLModule(runtime)
     {
-        this->integerTypeInfo = this->runtime.DefineType(PLNames::TypeInt, ValueTypeEnum::Int, nullptr);
+        this->integerTypeInfo = this->runtime.TypesMod->DefineType(PLNames::TypeInt, ValueTypeEnum::Int, nullptr);
 
         this->runtime.FunctionsMod->DefineFunction(PLNames::ConstructorInt, {}, builtin_int);
 

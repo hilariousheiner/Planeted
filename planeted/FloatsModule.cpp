@@ -41,7 +41,7 @@ namespace Planeted
     FloatsModule::FloatsModule(PDSL_Runtime &runtime)
         : APLModule(runtime)
     {
-        this->floatTypeInfo = this->runtime.DefineType(PLNames::TypeFloat, ValueTypeEnum::Bool, nullptr);
+        this->floatTypeInfo = this->runtime.TypesMod->DefineType(PLNames::TypeFloat, ValueTypeEnum::Bool, nullptr);
 
         this->runtime.FunctionsMod->DefineFunction(PLNames::ConstructorFloat, {}, builtin_float);
 

@@ -51,10 +51,6 @@ namespace Planeted
         void PushScope();
         void PopScope();
 
-        PLTypeInfo *DefineType(std::string name, ValueTypeEnum valueType, PLTypeInfo *baseType);
-        PLTypeInfo *FindType(std::string name) const;
-        PLTypeInfo *GetTypeInfo(const Value &value) const;
-
         std::string ResolvePath(const std::string &filename) const;
 
         std::vector<std::string> FileStack;
@@ -79,9 +75,6 @@ namespace Planeted
         std::unique_ptr<OperatorsModule> OperatorsMod;
         std::unique_ptr<StringsModule> StringsMod;
         std::unique_ptr<TuplesModule> TuplesMod;
-
-    private:
-        std::unordered_map<std::string, PLTypeInfo*> typeInfoTable;
     };
 }
 #endif

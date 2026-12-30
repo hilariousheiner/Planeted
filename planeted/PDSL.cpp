@@ -29,27 +29,11 @@ namespace Planeted
         return PDSL_Load(args[0].ToString(), runtime);
     }
 
-    static Value intrinsic_typeof(PDSL_Runtime &runtime, const std::vector<Value> &args)
-    {
-        PLUtils::ExpectArgsCount(args, 1, PLNames::FunctionTypeof);
-        if(args[0].IsNull())
-        {
-            throw std::runtime_error("argument of typeof cannot be null!");
-        }
-
-        PLTypeInfo *typeInfo = runtime.GetTypeInfo(args[0]);
-        if(typeInfo == nullptr)
-        {
-            throw std::runtime_error("couldn't determine type of value: " + args[0].ToString());
-        }
-        return Value(typeInfo->ToString());
-    }
-
     PDSL_Runtime::PDSL_Runtime()
     {
-        this->TypesMod = std::make_unique<TypesModule>(*this);
         this->VariablesMod = std::make_unique<VariablesModule>(*this);
         this->FunctionsMod = std::make_unique<FunctionsModule>(*this);
+        this->TypesMod = std::make_unique<TypesModule>(*this);
         this->OperatorsMod = std::make_unique<OperatorsModule>(*this);
 
         this->BooleansMod = std::make_unique<BooleansModule>(*this);
@@ -62,7 +46,6 @@ namespace Planeted
         this->FunctionsMod->DefineIntrinsicFunction(PLNames::FunctionSetDebugFlag, intrinsic_setDebugFlag);
         this->FunctionsMod->DefineIntrinsicFunction(PLNames::FunctionLog, intrinsic_log);
         this->FunctionsMod->DefineIntrinsicFunction(PLNames::FunctionLoad, intrinsic_load);
-        this->FunctionsMod->DefineIntrinsicFunction(PLNames::FunctionTypeof, intrinsic_typeof);
 
         this->FieldsMod = std::make_unique<FieldsModule>(*this);
         this->MeshMod = std::make_unique<MeshModule>(*this);
@@ -78,71 +61,6 @@ namespace Planeted
         this->VariablesMod->PopScope();
     }
 
-    PLTypeInfo *PDSL_Runtime::DefineType(std::string name, ValueTypeEnum valueType, PLTypeInfo *baseType)
-    {
-        PLTypeInfo *result = new PLTypeInfo(name, valueType, baseType);
-
-        this->typeInfoTable[name] = result;
-
-        return result;
-    }
-
-    PLTypeInfo *PDSL_Runtime::FindType(std::string name) const
-    {
-        PLTypeInfo *result = nullptr;
-
-        std::unordered_map<std::string, PLTypeInfo*>::const_iterator it = this->typeInfoTable.find(name);
-        if(it != this->typeInfoTable.end())
-        {
-            result = it->second;
-        }
-        return result;
-    }
-
-    PLTypeInfo *PDSL_Runtime::GetTypeInfo(const Value &value) const
-    {
-        PLTypeInfo *result = nullptr;
-
-        switch(value.GetValueType())
-        {
-        case ValueTypeEnum::Bool:
-            return this->BooleansMod->GetBooleanTypeInfo();
-            break;
-        case ValueTypeEnum::FBMParameters:
-            return this->FieldsMod->GetFBMParametersTypeInfo();
-            break;
-        case ValueTypeEnum::Field:
-            {
-                FieldValue fieldValue;
-                if(PLUtils::TryAsField(value, fieldValue))
-                {
-                    result = fieldValue.GetTypeInfo(*this);
-                }
-            }
-            break;
-        case ValueTypeEnum::Float:
-            return this->FloatsMod->GetFloatTypeInfo();
-            break;
-        case ValueTypeEnum::Int:
-            return this->IntsMod->GetIntegerTypeInfo();
-            break;
-        case ValueTypeEnum::List:
-            return this->ListsMod->GetListTypeInfo();
-            break;
-        case ValueTypeEnum::Mesh:
-            return this->MeshMod->GetMeshTypeInfo();
-            break;
-        case ValueTypeEnum::String:
-            result = this->StringsMod->GetStringTypeInfo();
-            break;
-        case ValueTypeEnum::Tuple:
-            result = this->TuplesMod->GetTupleTypeInfo();
-            break;
-        default:
-            break;
-        }
-        return result;
-    }
 
     std::string PDSL_Runtime::ResolvePath(const std::string &filename) const
     {

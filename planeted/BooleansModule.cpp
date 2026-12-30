@@ -26,7 +26,7 @@ namespace Planeted
     BooleansModule::BooleansModule(PDSL_Runtime &runtime)
         : APLModule(runtime)
     {
-        this->booleanTypeInfo = this->runtime.DefineType(PLNames::TypeBool, ValueTypeEnum::Bool, nullptr);
+        this->booleanTypeInfo = this->runtime.TypesMod->DefineType(PLNames::TypeBool, ValueTypeEnum::Bool, nullptr);
 
         this->runtime.FunctionsMod->DefineFunction(PLNames::ConstructorBool, {}, builtin_bool);
         this->runtime.FunctionsMod->DefineFunction(PLNames::ConstructorBool, {this->booleanTypeInfo}, builtin_copyBool);

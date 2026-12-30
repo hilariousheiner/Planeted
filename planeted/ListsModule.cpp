@@ -13,7 +13,7 @@ namespace Planeted
     ListsModule::ListsModule(PDSL_Runtime &runtime)
         : APLModule(runtime)
     {
-        this->listTypeInfo = this->runtime.DefineType(PLNames::TypeList, ValueTypeEnum::List, nullptr);
+        this->listTypeInfo = this->runtime.TypesMod->DefineType(PLNames::TypeList, ValueTypeEnum::List, nullptr);
 
         this->runtime.FunctionsMod->DefineFunction(PLNames::ConstructorList, {}, builtin_list);
     }

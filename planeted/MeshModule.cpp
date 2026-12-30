@@ -78,7 +78,7 @@ namespace Planeted
     MeshModule::MeshModule(PDSL_Runtime &runtime)
         : APLModule(runtime)
     {
-        this->meshTypeInfo = this->runtime.DefineType(PLNames::TypeMesh, ValueTypeEnum::Mesh, nullptr);
+        this->meshTypeInfo = this->runtime.TypesMod->DefineType(PLNames::TypeMesh, ValueTypeEnum::Mesh, nullptr);
 
         PLTypeInfo *intTypeInfo = this->runtime.IntsMod->GetIntegerTypeInfo();
         PLTypeInfo *tupleTypeInfo = this->runtime.TuplesMod->GetTupleTypeInfo();

@@ -38,7 +38,7 @@ namespace Planeted
 
     void VariablesModule::DeclareVariable(std::string name, std::string typeName, Value initializer)
     {
-        PLTypeInfo *typeInfo = this->runtime.FindType(typeName);
+        PLTypeInfo *typeInfo = this->runtime.TypesMod->FindType(typeName);
         if(typeInfo == nullptr)
         {
             throw std::runtime_error("Error: " + typeName + " does not denote a type.");
@@ -67,7 +67,7 @@ namespace Planeted
             if (it != env->end())
             {
                 PLTypeInfo* variableType = it->second.Type;
-                PLTypeInfo* valueType = this->runtime.GetTypeInfo(value);
+                PLTypeInfo* valueType = this->runtime.TypesMod->GetTypeInfo(value);
                 if(variableType == valueType)
                 {
                     it->second.value = value;

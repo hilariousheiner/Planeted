@@ -16,7 +16,7 @@ namespace Planeted
 
         for (size_t i = 0; i < arguments.size(); i++)
         {
-            PLTypeInfo* argumentType = runtime.GetTypeInfo(arguments[i]);
+            PLTypeInfo* argumentType = runtime.TypesMod->GetTypeInfo(arguments[i]);
             PLTypeInfo* parameterType = argumentTypes[i];
 
             if(!argumentType->IsDerivedFrom(parameterType))

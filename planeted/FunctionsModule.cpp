@@ -28,7 +28,7 @@ namespace Planeted
 
         for(size_t i = 0; i < functionSignature->ParametersList.size(); i++)
         {
-            argumentTypes.push_back(this->runtime.FindType(functionSignature->ParametersList[i]->TypeName));
+            argumentTypes.push_back(this->runtime.TypesMod->FindType(functionSignature->ParametersList[i]->TypeName));
             argumentNames.push_back(functionSignature->ParametersList[i]->Name);
         }
 

@@ -577,16 +577,16 @@ namespace Planeted
 	FieldsModule::FieldsModule(PDSL_Runtime &runtime)
         : APLModule(runtime)
     {
-        this->fbmParametersTypeInfo = this->runtime.DefineType(PLNames::TypeFBMParameters, ValueTypeEnum::FBMParameters, nullptr);
+        this->fbmParametersTypeInfo = this->runtime.TypesMod->DefineType(PLNames::TypeFBMParameters, ValueTypeEnum::FBMParameters, nullptr);
 
-        this->fieldTypeInfo = this->runtime.DefineType(PLNames::TypeField, ValueTypeEnum::Field, nullptr);
-        this->field1TypeInfo = this->runtime.DefineType(PLNames::TypeField1, ValueTypeEnum::Field, this->fieldTypeInfo);
-        this->field2TypeInfo = this->runtime.DefineType(PLNames::TypeField2, ValueTypeEnum::Field, this->fieldTypeInfo);
-        this->field3TypeInfo = this->runtime.DefineType(PLNames::TypeField3, ValueTypeEnum::Field, this->fieldTypeInfo);
+        this->fieldTypeInfo = this->runtime.TypesMod->DefineType(PLNames::TypeField, ValueTypeEnum::Field, nullptr);
+        this->field1TypeInfo = this->runtime.TypesMod->DefineType(PLNames::TypeField1, ValueTypeEnum::Field, this->fieldTypeInfo);
+        this->field2TypeInfo = this->runtime.TypesMod->DefineType(PLNames::TypeField2, ValueTypeEnum::Field, this->fieldTypeInfo);
+        this->field3TypeInfo = this->runtime.TypesMod->DefineType(PLNames::TypeField3, ValueTypeEnum::Field, this->fieldTypeInfo);
 
-        this->whiteNoise1TypeInfo = this->runtime.DefineType(PLNames::TypeWhiteNoise1, ValueTypeEnum::Field, this->field1TypeInfo);
-        this->whiteNoise2TypeInfo = this->runtime.DefineType(PLNames::TypeWhiteNoise2, ValueTypeEnum::Field, this->field2TypeInfo);
-        this->whiteNoise3TypeInfo = this->runtime.DefineType(PLNames::TypeWhiteNoise3, ValueTypeEnum::Field, this->field3TypeInfo);
+        this->whiteNoise1TypeInfo = this->runtime.TypesMod->DefineType(PLNames::TypeWhiteNoise1, ValueTypeEnum::Field, this->field1TypeInfo);
+        this->whiteNoise2TypeInfo = this->runtime.TypesMod->DefineType(PLNames::TypeWhiteNoise2, ValueTypeEnum::Field, this->field2TypeInfo);
+        this->whiteNoise3TypeInfo = this->runtime.TypesMod->DefineType(PLNames::TypeWhiteNoise3, ValueTypeEnum::Field, this->field3TypeInfo);
 
         PLTypeInfo *integerTypeInfo = this->runtime.IntsMod->GetIntegerTypeInfo();
         PLTypeInfo *stringTypeInfo = this->runtime.StringsMod->GetStringTypeInfo();

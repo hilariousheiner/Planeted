@@ -11,7 +11,7 @@ namespace Planeted
 
             for(size_t i = 0; i < valueList.size(); i++)
             {
-                result.push_back(runtime.GetTypeInfo(valueList[i]));
+                result.push_back(runtime.TypesMod->GetTypeInfo(valueList[i]));
             }
             return result;
         }

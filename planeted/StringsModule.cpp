@@ -34,7 +34,7 @@ namespace Planeted
     StringsModule::StringsModule(PDSL_Runtime &runtime)
         : APLModule(runtime)
     {
-        this->stringTypeInfo = this->runtime.DefineType(PLNames::TypeString, ValueTypeEnum::String, nullptr);
+        this->stringTypeInfo = this->runtime.TypesMod->DefineType(PLNames::TypeString, ValueTypeEnum::String, nullptr);
 
         this->runtime.FunctionsMod->DefineFunction(PLNames::FunctionAdd, {this->stringTypeInfo, this->stringTypeInfo}, builtin_addStrings);
         this->runtime.FunctionsMod->DefineIntrinsicFunction(PLNames::ConstructorString, intrinsic_toString);
