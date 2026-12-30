@@ -22,6 +22,7 @@
 #include "PDSL_Ast.h"
 #include "StringsModule.h"
 #include "TuplesModule.h"
+#include "TypesModule.h"
 #include "Utils.h"
 #include "VariablesModule.h"
 
@@ -64,6 +65,7 @@ namespace Planeted
         bool DebugFlag = false;
         bool PrintTokensFlag = false;
 
+        std::unique_ptr<TypesModule> TypesMod;
         std::unique_ptr<VariablesModule> VariablesMod;
         std::unique_ptr<FunctionsModule> FunctionsMod;
 
